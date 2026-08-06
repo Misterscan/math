@@ -1,0 +1,48 @@
+// Turn raw assessment data into a useful statistical report.
+allow "../main.sesi" in with {mean, median, percentile, sampleStandardDeviation, weightedMean, correlation, min, max}
+
+let scores = [72, 88, 91, 65, 79, 94, 83, 77]
+let study_hours = [3, 6, 7, 2, 4, 8, 5, 4]
+let category_scores = [86, 92, 78]
+let category_weights = [0.30, 0.50, 0.20]
+
+let passing_score = 70
+let upper_quartile = scores | percentile(75)
+let study_score_correlation = study_hours | correlation(scores)
+
+let report = {
+    "count": scores | length,
+    "minimum": scores | min,
+    "maximum": scores | max,
+    "mean": scores | mean,
+    "median": scores | median,
+    "upperQuartile": upper_quartile,
+    "sampleStandardDeviation": scores | sampleStandardDeviation,
+    "weightedCourseGrade": category_scores | weightedMean(category_weights),
+    "studyScoreCorrelation": study_score_correlation
+}
+
+print "ASSESSMENT REPORT"
+print report | to_json
+
+let passing_count = 0
+let upper_quartile_scores = []
+for score in scores {
+    if score >= passing_score {
+        passing_count = passing_count + 1
+    }
+    if score >= upper_quartile {
+        upper_quartile_scores | push(score)
+    }
+}
+
+print "Passing:" passing_count "of" scores | length
+print "Scores in the upper quartile:" upper_quartile_scores
+
+if study_score_correlation >= 0.7 {
+    print "Interpretation: study time has a strong positive relationship with scores."
+} else if study_score_correlation >= 0.4 {
+    print "Interpretation: study time has a moderate positive relationship with scores."
+} else {
+    print "Interpretation: this sample does not show a strong study-time relationship."
+}

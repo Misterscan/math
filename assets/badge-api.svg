@@ -1,0 +1,10 @@
+<svg width="160" height="32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="160" height="32" fill="#111827" ry="8" rx="8" />
+  <rect x="0" y="0" width="48" height="32" fill="#374151" ry="8" rx="8" />
+  <rect x="40" y="0" width="8" height="32" fill="#374151" />
+  <rect x="48" y="0" width="112" height="32" fill="#7c3aed" ry="8" rx="8" />
+  <rect x="48" y="0" width="8" height="32" fill="#7c3aed" />
+  <rect x="0" y="0" width="160" height="15" fill="#ffffff" ry="8" rx="8" opacity="0.08" />
+  <text x="12" y="21" font-size="14" fill="#ffffff" font-weight="600" font-family="system-ui, sans-serif">API</text>
+  <text x="60" y="21" font-size="14" fill="#ffffff" font-weight="700" font-family="system-ui, sans-serif">180 exports</text>
+</svg>

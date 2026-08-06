@@ -1,0 +1,35 @@
+// Build a complete order total by composing named exports.
+allow "../main.sesi" in with {accumulate, multiply, subtract, add, round, clamp, divide}
+allow "money" in with {money}
+
+let item_prices = [29.99, 15.50, 8.25]
+let requested_discount_percent = 10
+let tax_percent = 8.875
+let spending_limit = 55
+
+// Never permit a discount outside the business-supported 0–25% range.
+let discount_percent = requested_discount_percent | clamp(0, 25)
+let subtotal = item_prices | accumulate
+let discount = subtotal | multiply(discount_percent | divide(100))
+let discounted_subtotal = subtotal | subtract(discount)
+let tax = discounted_subtotal | multiply(tax_percent | divide(100))
+let total = discounted_subtotal | add(tax)
+
+let summary = {
+    "items": item_prices | length,
+    "subtotal": subtotal | money,
+    "discountPercent": discount_percent,
+    "discount": discount | money,
+    "tax": tax | money,
+    "total": total | money
+}
+
+print "ORDER SUMMARY"
+print summary | to_json
+
+if total <= spending_limit {
+    print "Approved: order is within the" spending_limit "budget."
+} else {
+    let over_budget = total | subtract(spending_limit) | money
+    print "Review required: order is over budget by" over_budget
+}

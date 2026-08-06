@@ -1,0 +1,40 @@
+// Use matrix exports for a tiny linear model, then transform a complex signal.
+allow "../main.sesi" in with {mat_dot, mat_transpose, mat_scale, mat_mse, complexNumber, complexMultiply, complexMagnitude, complexConjugate}
+
+// Each row is [hours studied, practice tests completed].
+let samples = [[1, 2], [3, 4], [5, 1]]
+let weights = [[0.5], [1.5]]
+let expected = [[3.5], [7.5], [4.0]]
+
+let predictions = samples | mat_dot(weights)
+let doubled_weights = weights | mat_scale(2)
+let feature_columns = samples | mat_transpose
+let error = predictions | mat_mse(expected)
+
+let model_report = {
+    "samples": samples,
+    "featureColumns": feature_columns,
+    "weights": weights,
+    "doubledWeights": doubled_weights,
+    "predictions": predictions,
+    "meanSquaredError": error
+}
+
+print "LINEAR MODEL"
+print model_report | to_json
+
+// Multiplying by i rotates a complex number 90 degrees counterclockwise.
+let signal = 3 | complexNumber(4)
+let imaginary_unit = 0 | complexNumber(1)
+let rotated_signal = signal | complexMultiply(imaginary_unit)
+let recovered_signal = rotated_signal | complexMultiply(imaginary_unit | complexConjugate)
+
+let signal_report = {
+    "input": signal,
+    "magnitude": signal | complexMagnitude,
+    "rotated": rotated_signal,
+    "recovered": recovered_signal
+}
+
+print "COMPLEX SIGNAL"
+print signal_report | to_json

@@ -1,0 +1,14 @@
+{
+  "name": "@Misterscan/math",
+  "version": "1.0.0",
+  "description": "Math library for Sesi.",
+  "license": "MIT",
+  "author": "Misterscan",
+  "private": true,
+  "scripts": {
+    "sesi": "sesi --cli -l",
+    "eval": "sesi -e",
+    "help": "sesi -h",
+    "lint": "sesi --cli bin/lint.sesi"
+  }
+}

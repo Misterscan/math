@@ -1,0 +1,38 @@
+// Estimate usable land and derive a path between two surveyed points.
+allow "../main.sesi" in with {rectangleArea, circleArea, subtract, distance, midpoint, lineEquation, percentChange}
+
+let lot_width = 40
+let lot_depth = 25
+let garden_radius = 4
+let previous_usable_area = 900
+
+let lot_area = lot_width | rectangleArea(lot_depth)
+let garden_area = garden_radius | circleArea
+let usable_area = lot_area | subtract(garden_area)
+let usable_area_change = previous_usable_area | percentChange(usable_area)
+
+let gate = [2, 3]
+let entrance = [34, 20]
+let path_length = distance(gate[0], gate[1], entrance[0], entrance[1])
+let path_center = midpoint(gate[0], gate[1], entrance[0], entrance[1])
+let path_line = lineEquation(gate[0], gate[1], entrance[0], entrance[1])
+
+let site_plan = {
+    "lotArea": lot_area,
+    "gardenArea": garden_area,
+    "usableArea": usable_area,
+    "usableAreaChangePercent": usable_area_change,
+    "pathLength": path_length,
+    "pathMidpoint": path_center,
+    "pathSlope": path_line.slope,
+    "pathYIntercept": path_line.yIntercept
+}
+
+print "SITE PLAN"
+print site_plan | to_json
+
+if usable_area >= 925 {
+    print "Decision: the plan meets the 925-square-unit usable-area requirement."
+} else {
+    print "Decision: revise the garden or lot dimensions."
+}

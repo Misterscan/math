@@ -1,0 +1,1930 @@
+/*
+    Math Library for Sesi Programming Language
+    Provides a set of mathematical functions and constants for various calculations.
+    Designed to keep "std//math" contained and organized, allowing for easy access to common mathematical operations."
+    
+    Includes basic arithmetic, trigonometric functions, logarithmic functions,
+    matrix operations, and more.
+    This library is designed to be used in Sesi scripts and can be imported as needed.
+
+    Feel free to extend this library with additional mathematical functions as required.
+    Note: Some functions may require additional error handling for edge cases.
+*/
+allow "std/math" in with Math
+allow "helpers/safe" in with Safe
+allow "std/base64" in with Base64
+allow "std/terminal" in with {color}
+
+// Basic math
+
+// Convert a value to a number, if possible. If the value is not a number, return 0.
+export fn n(value: any) -> number {
+    return num(value)
+}
+
+// Constants and special values
+export let infinity = 1 / 0
+export let negInfinity = -1 / 0
+export let NaN = 0 / 0
+export let PI = Math.PI // Return the value of pi (π), which is approximately 3.14159.
+export let E = Math.E // Return the value of Euler's number (e), which is approximately 2.71828.
+export let tau = 2 * Math.PI // Return the value of tau (τ), which is approximately 6.28318.
+export let phi = (1 + Math.sqrt(5)) / 2 // The golden ratio (φ).
+export let sqrt2 = Math.sqrt(2) // The square root of 2.
+export let ln2 = Math.log(2) // The natural logarithm of 2.
+export let ln10 = Math.log(10) // The natural logarithm of 10.
+export let epsilon = 0.000000000001 // Default scale for approximate comparisons.
+export let speedOfLight = 299792458 // Speed of light in vacuum, in metres per second.
+export let gravitationalConstant = 0.0000000000667430 // G in m^3 kg^-1 s^-2.
+
+// Check if a value is NaN (Not a Number).
+export fn isNaN(value: any) -> bool {
+    if is_null(value) {
+        return true
+    }
+    if is_number(value) {
+        return value != value
+    }
+    let nVal = num(value)
+    return is_null(nVal)
+}
+
+// Get the ceiling value of a number.
+export fn ceil(value: any) -> number {
+    return Math.ceil(n(value))
+}
+
+// Get the floor value of a number.
+export fn floor(value: any) -> number {
+    return Math.floor(n(value))
+}
+
+// Check if a value is an integer.
+export fn isInteger(value: any) -> bool {
+    return n(value) == floor(n(value))
+}
+
+// Check if a value is a float.
+export fn isFloat(value: any) -> bool {
+    return n(value) != floor(n(value))
+}
+
+// Check if a value is a number.
+export fn isNumber(value: any) -> bool {
+    return is_number(value)
+}
+
+// Check if a value is a positive number.
+export fn isPositive(value: any) -> bool {
+    return isNumber(value) && n(value) > 0
+}
+
+// Check if a value is a negative number.
+export fn isNegative(value: any) -> bool {
+    return isNumber(value) && n(value) < 0
+}
+
+// Check if the value is a rational number (i.e., can be expressed as a fraction of two integers).
+export fn isRational(value: any) -> bool {
+    return isNumber(value) && !isNaN(value) && value != infinity && value != negInfinity
+}
+
+// Check if the value is an irrational number.
+export fn isIrrational(value: any) -> bool {
+    return !isRational(value)
+}
+
+// Checks if the value is even.
+export fn isEven(value: any) -> bool {
+    return isInteger(value) && (n(value) % 2 == 0)
+}
+
+// Checks if the value is odd.
+export fn isOdd(value: any) -> bool {
+    return isInteger(value) && (n(value) % 2 != 0)
+}
+
+// Add two numbers and return the result.
+export fn add(a: any, b: any) -> number {
+    return n(a) + n(b)
+}
+
+// Subtract two numbers and return the result.
+export fn subtract(a: any, b: any) -> number {
+    return n(a) - n(b)
+}
+
+// Multiply two numbers and return the result.
+export fn multiply(a: any, b: any) -> number {
+    return n(a) * n(b)
+}
+
+// Divide two numbers and return the result. If the divisor is zero, print an error message and return 0.
+export fn divide(a: any, b: any) -> number {
+    if n(b) == 0 {
+        print color("Error: Division by zero", "red")
+        return 0
+    }
+    return n(a) / n(b)
+}
+
+// Square a number and return the result.
+export fn square(a: any) -> number {
+    return n(a) * n(a)
+}
+
+// Cube a number and return the result.
+export fn cube(a: any) -> number {
+    return n(a) * n(a) * n(a)
+}
+
+// Calculate the square root of a number and return the result. If the number is negative, print an error message and return 0.
+export fn square_root(a: any) -> number {
+    if n(a) < 0 {
+        print color("Error: Cannot compute square root of negative number", "red")
+        return 0
+    }
+    return Math.sqrt(n(a))
+}
+
+// Power and exponentiation functions
+// Raise a number to a power and return the result.
+export fn power(a: any, b: any) -> number {
+    return Math.pow(n(a), n(b))
+} // For compatibility with other languages, this is the same as exponent().
+export fn exponent(base: any, exp: any) -> number {
+    return Math.pow(n(base), n(exp))
+}
+
+// Calculate the factorial of a number. If the number is negative, print an error message and return 0.
+export fn factor(n_val: any) -> number {
+    let val = n(n_val)
+    if val < 0 {
+        print color("Error: Factorial of negative number is undefined", "red")
+        return 0
+    }
+    if val == 0 {
+        return 1
+    }
+    let result = 1
+    let i = 1
+    while i <= val {
+        result = multiply(result, i)
+        i = i + 1
+    }
+    return result
+}
+
+// Return the Euler's number raised to the power of a given number.
+export fn exp(value: any) -> number {
+    return Math.exp(n(value))
+}
+
+// Return the absolute value of a number.
+export fn abs(value: any) -> number {
+    return Math.abs(n(value))
+}
+
+// Trigonometric functions
+
+// Return the cosine of an angle in radians.
+export fn cos(angle: any) -> number {
+    return Math.cos(n(angle))
+}
+
+// Return the sine of an angle in radians.
+export fn sin(angle: any) -> number {
+    return Math.sin(n(angle))
+}
+
+// Return the tangent of an angle in radians.
+export fn tan(angle: any) -> number {
+    return Math.tan(n(angle))
+}
+// Convert radians to degrees.
+export fn deg(radians: any) -> number {
+    return n(radians) * (180 / Math.PI)
+}
+// Convert degrees to radians.
+export fn rad(degrees: any) -> number {
+    return n(degrees) * (Math.PI / 180)
+}
+
+// Logarithmic functions
+
+// Return the natural logarithm (base e) of a number. If the number is less than or equal to zero, print an error message and return 0.
+export fn log(value: any) -> number {
+    if n(value) <= 0 {
+        print color("Error: Cannot compute logarithm of non-positive number", "red")
+        return 0
+    }
+    return Math.log(n(value))
+}
+
+// Accumulate the sum of an array of numbers and return the result.
+export fn accumulate(arr: array) -> number {
+    let sum = 0
+    let i = 0
+    while i < len(arr) {
+        sum = sum + arr[i]
+        i = i + 1
+    }
+    return sum
+}
+
+// Calculate the mean (average) of an array of numbers. If the array is empty, print an error message and return 0.
+export fn mean(arr: array) -> number {
+    if len(arr) == 0 {
+        print color("Error: Cannot compute mean of empty array", "red")
+        return 0
+    }
+    return accumulate(arr) / len(arr)
+}
+
+// Calculate the median of an array of numbers. If the array is empty, print an error message and return 0.
+export fn median(arr: array) -> number {
+    if len(arr) == 0 {
+        print color("Error: Cannot compute median of empty array", "red")
+        return 0
+    }
+    let sorted = sort(arr)
+    let mid = floor(len(sorted) / 2)
+    if len(sorted) % 2 == 0 {
+        return (sorted[mid - 1] + sorted[mid]) / 2
+    } else {
+        return sorted[mid]
+    }
+}
+
+// Calculate the mode of an array of numbers. If the array is empty, print an error message and return 0.
+export fn mode(arr: array) -> number {
+    if len(arr) == 0 {
+        print color("Error: Cannot compute mode of empty array", "red")
+        return 0
+    }
+    let frequency = {}
+    let i = 0
+    while i < len(arr) {
+        let item_key = str(arr[i])
+        if frequency[item_key] == null {
+            frequency[item_key] = 1
+        } else {
+            frequency[item_key] = frequency[item_key] + 1
+        }
+        i = i + 1
+    }
+    let maxFreq = 0
+    let modeValue = arr[0]
+    let dictKeys = keys(frequency)
+    let k = 0
+    while k < len(dictKeys) {
+        let key = dictKeys[k]
+        let count = frequency[key]
+        if count > maxFreq {
+            maxFreq = count
+            modeValue = key
+        }
+        k = k + 1
+    }
+    return n(modeValue)
+}
+
+// Calculate the minimum value in an array of numbers. If the array is empty, print an error message and return 0.
+export fn min(arr: array) -> number {
+    if len(arr) == 0 {
+        print color("Error: Cannot compute min of empty array", "red")
+        return 0
+    }
+    let min_val = arr[0]
+    let i = 1
+    while i < len(arr) {
+        if arr[i] < min_val {
+            min_val = arr[i]
+        }
+        i = i + 1
+    }
+    return min_val
+}
+
+// Calculate the maximum value in an array of numbers. If the array is empty, print an error message and return 0.
+export fn max(arr: array) -> number {
+    if len(arr) == 0 {
+        print color("Error: Cannot compute max of empty array", "red")
+        return 0
+    }
+    let max_val = arr[0]
+    let i = 1
+    while i < len(arr) {
+        if arr[i] > max_val {
+            max_val = arr[i]
+        }
+        i = i + 1
+    }
+    return max_val
+}
+
+// Calculate the range (max - min) of an array of numbers. If the array is empty, print an error message and return 0.
+export fn range(arr: array) -> number {
+    if len(arr) == 0 {
+        print color("Error: Cannot compute range of empty array", "red")
+        return 0
+    }
+    return max(arr) - min(arr)
+}
+
+// Calculate the modulus of two numbers. If the divisor is zero, print an error message and return 0.
+export fn mod(a: any, b: any) -> number {
+    if n(b) == 0 {
+        print color("Error: Modulus by zero", "red")
+        return 0
+    }
+    return n(a) % n(b)
+}
+
+// Calculate the greatest common divisor (GCD) of two numbers using the Euclidean algorithm. If either number is negative, print an error message and return 0.
+export fn gcd(a: any, b: any) -> number {
+    let num_a = abs(n(a))
+    let num_b = abs(n(b))
+    if num_a == 0 && num_b == 0 {
+        print color("Error: GCD of zero is undefined", "red")
+        return 0
+    }
+    while num_b != 0 {
+        let temp = num_b
+        num_b = mod(num_a, num_b)
+        num_a = temp
+    }
+    return num_a
+}
+
+// Calcuate the clamp of a value between a minimum and maximum value. If the value is less than the minimum, return the minimum. If the value is greater than the maximum, return the maximum. Otherwise, return the value.
+export fn clamp(value: any, min_val: any, max_val: any) -> number {
+    if n(value) < n(min_val) {
+        return n(min_val)
+    } else if n(value) > n(max_val) {
+        return n(max_val)
+    }
+    return n(value)
+}
+
+// Round a value to the nearest integer. If the value is exactly halfway between two integers, round away from zero.
+export fn round(value: any) -> number {
+    if value >= 0 {
+        return floor(n(value + 0.5))
+    } else {
+        return ceil(n(value - 0.5))
+    }
+}
+
+// Numeric utilities
+
+// Return -1, 0, or 1 according to the sign of a number.
+export fn sign(value: any) -> number {
+    let val = n(value)
+    if val < 0 {
+        return -1
+    }
+    if val > 0 {
+        return 1
+    }
+    return 0
+}
+
+// Remove the fractional part of a number by rounding toward zero.
+export fn trunc(value: any) -> number {
+    if n(value) < 0 {
+        return ceil(n(value))
+    }
+    return floor(n(value))
+}
+
+// Return the signed fractional part of a number.
+export fn fractionalPart(value: any) -> number {
+    return n(value) - trunc(value)
+}
+
+// Compare two values using an absolute tolerance.
+export fn approxEqual(a: any, b: any, tolerance: any) -> bool {
+    return abs(n(a) - n(b)) <= abs(n(tolerance))
+}
+
+// Linearly interpolate between start and end. A t of 0 returns start and 1 returns end.
+export fn lerp(start: any, end: any, t: any) -> number {
+    return n(start) + (n(end) - n(start)) * n(t)
+}
+
+// Find the interpolation parameter of value within the interval [start, end].
+export fn inverseLerp(start: any, end: any, value: any) -> number {
+    if n(start) == n(end) {
+        print color("Error: Cannot inverse-lerp over a zero-width interval", "red")
+        return 0
+    }
+    return (n(value) - n(start)) / (n(end) - n(start))
+}
+
+// Map a value from one numeric interval to another.
+export fn mapRange(value: any, inMin: any, inMax: any, outMin: any, outMax: any) -> number {
+    return lerp(outMin, outMax, inverseLerp(inMin, inMax, value))
+}
+
+// Calculate percentage change from an old value to a new value.
+export fn percentChange(oldValue: any, newValue: any) -> number {
+    if n(oldValue) == 0 {
+        print color("Error: Percentage change is undefined from a zero baseline", "red")
+        return 0
+    }
+    return ((n(newValue) - n(oldValue)) / abs(n(oldValue))) * 100
+}
+
+// Calculate the real nth root of a value. Negative values require an odd integer degree.
+export fn nthRoot(value: any, degree: any) -> number {
+    let val = n(value)
+    let root = n(degree)
+    if root == 0 {
+        print color("Error: Zeroth root is undefined", "red")
+        return 0
+    }
+    if val < 0 {
+        if !isInteger(root) || isEven(root) {
+            print color("Error: Negative values require an odd integer root", "red")
+            return 0
+        }
+        return 0 - power(abs(val), 1 / root)
+    }
+    return power(val, 1 / root)
+}
+
+export fn cubeRoot(value: any) -> number {
+    return nthRoot(value, 3)
+}
+
+// Trigonometric reciprocal and hyperbolic functions
+
+export fn sec(angle: any) -> number {
+    let denominator = cos(angle)
+    if approxEqual(denominator, 0, epsilon) {
+        print color("Error: Secant is undefined where cosine is zero", "red")
+        return 0
+    }
+    return 1 / denominator
+}
+
+export fn csc(angle: any) -> number {
+    let denominator = sin(angle)
+    if approxEqual(denominator, 0, epsilon) {
+        print color("Error: Cosecant is undefined where sine is zero", "red")
+        return 0
+    }
+    return 1 / denominator
+}
+
+export fn cot(angle: any) -> number {
+    let denominator = tan(angle)
+    if approxEqual(denominator, 0, epsilon) {
+        print color("Error: Cotangent is undefined where tangent is zero", "red")
+        return 0
+    }
+    return 1 / denominator
+}
+
+export fn sinh(value: any) -> number {
+    return (exp(n(value)) - exp(0 - n(value))) / 2
+}
+
+export fn cosh(value: any) -> number {
+    return (exp(n(value)) + exp(0 - n(value))) / 2
+}
+
+export fn tanh(value: any) -> number {
+    return sinh(value) / cosh(value)
+}
+
+// Logarithms in arbitrary and commonly used bases.
+export fn logBase(value: any, base: any) -> number {
+    if n(value) <= 0 || n(base) <= 0 || n(base) == 1 {
+        print color("Error: Logarithm requires value > 0, base > 0, and base != 1", "red")
+        return 0
+    }
+    return log(value) / log(base)
+}
+
+export fn log2(value: any) -> number {
+    return logBase(value, 2)
+}
+
+export fn log10(value: any) -> number {
+    return logBase(value, 10)
+}
+
+// Number theory and combinatorics
+
+// Calculate the least common multiple. lcm(0, b) is 0.
+export fn lcm(a: any, b: any) -> number {
+    let numA = trunc(a)
+    let numB = trunc(b)
+    if numA == 0 || numB == 0 {
+        return 0
+    }
+    return abs((numA / gcd(numA, numB)) * numB)
+}
+
+// Determine whether an integer is prime using trial division up to its square root.
+export fn isPrime(value: any) -> bool {
+    let val = n(value)
+    if !isInteger(val) || val < 2 {
+        return false
+    }
+    if val == 2 {
+        return true
+    }
+    if isEven(val) {
+        return false
+    }
+    let divisor = 3
+    while divisor * divisor <= val {
+        if val % divisor == 0 {
+            return false
+        }
+        divisor = divisor + 2
+    }
+    return true
+}
+
+// Return the prime factors of a positive integer, including repetitions.
+export fn primeFactors(value: any) -> array {
+    let val = abs(trunc(value))
+    let factors = []
+    if val < 2 {
+        return factors
+    }
+    let divisor = 2
+    while divisor * divisor <= val {
+        while val % divisor == 0 {
+            push(factors, divisor)
+            val = val / divisor
+        }
+        if divisor == 2 {
+            divisor = 3
+        } else {
+            divisor = divisor + 2
+        }
+    }
+    if val > 1 {
+        push(factors, val)
+    }
+    return factors
+}
+
+// Return every positive divisor of an integer in ascending order.
+export fn divisors(value: any) -> array {
+    let val = abs(trunc(value))
+    let result = []
+    if val == 0 {
+        print color("Error: Zero has infinitely many divisors", "red")
+        return result
+    }
+    let candidate = 1
+    while candidate <= val {
+        if val % candidate == 0 {
+            push(result, candidate)
+        }
+        candidate = candidate + 1
+    }
+    return result
+}
+
+// Euler's totient: count positive integers up to n that are coprime with n.
+export fn totient(value: any) -> number {
+    let val = abs(trunc(value))
+    if val == 0 {
+        return 0
+    }
+    let count = 0
+    let candidate = 1
+    while candidate <= val {
+        if gcd(candidate, val) == 1 {
+            count = count + 1
+        }
+        candidate = candidate + 1
+    }
+    return count
+}
+
+// Count ordered selections of r objects from n objects.
+export fn permutations(total: any, selected: any) -> number {
+    let totalN = n(total)
+    let selectedN = n(selected)
+    if !isInteger(totalN) || !isInteger(selectedN) || totalN < 0 || selectedN < 0 || selectedN > totalN {
+        print color("Error: Permutations require integers with 0 <= selected <= total", "red")
+        return 0
+    }
+    let result = 1
+    let i = 0
+    while i < selectedN {
+        result = result * (totalN - i)
+        i = i + 1
+    }
+    return result
+}
+
+// Count unordered selections of r objects from n objects.
+export fn combinations(total: any, selected: any) -> number {
+    let totalN = n(total)
+    let selectedN = n(selected)
+    if !isInteger(totalN) || !isInteger(selectedN) || totalN < 0 || selectedN < 0 || selectedN > totalN {
+        print color("Error: Combinations require integers with 0 <= selected <= total", "red")
+        return 0
+    }
+    if selectedN > totalN - selectedN {
+        selectedN = totalN - selectedN
+    }
+    let result = 1
+    let i = 1
+    while i <= selectedN {
+        result = result * (totalN - selectedN + i) / i
+        i = i + 1
+    }
+    return result
+}
+
+// Sequences and series
+
+export fn fibonacci(index: any) -> number {
+    let target = n(index)
+    if !isInteger(target) || target < 0 {
+        print color("Error: Fibonacci index must be a non-negative integer", "red")
+        return 0
+    }
+    let previous = 0
+    let current = 1
+    let i = 0
+    while i < target {
+        let next = previous + current
+        previous = current
+        current = next
+        i = i + 1
+    }
+    return previous
+}
+
+export fn arithmeticTerm(first: any, difference: any, index: any) -> number {
+    if n(index) < 1 || !isInteger(index) {
+        print color("Error: Sequence index must be a positive integer", "red")
+        return 0
+    }
+    return n(first) + (n(index) - 1) * n(difference)
+}
+
+export fn arithmeticSum(first: any, difference: any, terms: any) -> number {
+    if n(terms) < 0 || !isInteger(terms) {
+        print color("Error: Number of terms must be a non-negative integer", "red")
+        return 0
+    }
+    return n(terms) * (2 * n(first) + (n(terms) - 1) * n(difference)) / 2
+}
+
+export fn geometricTerm(first: any, ratio: any, index: any) -> number {
+    if n(index) < 1 || !isInteger(index) {
+        print color("Error: Sequence index must be a positive integer", "red")
+        return 0
+    }
+    return n(first) * power(n(ratio), n(index) - 1)
+}
+
+export fn geometricSum(first: any, ratio: any, terms: any) -> number {
+    if n(terms) < 0 || !isInteger(terms) {
+        print color("Error: Number of terms must be a non-negative integer", "red")
+        return 0
+    }
+    if n(ratio) == 1 {
+        return n(first) * n(terms)
+    }
+    return n(first) * (1 - power(n(ratio), n(terms))) / (1 - n(ratio))
+}
+
+// Descriptive statistics and probability helpers
+
+export fn product(arr: array) -> number {
+    let result = 1
+    let i = 0
+    while i < len(arr) {
+        result = result * n(arr[i])
+        i = i + 1
+    }
+    return result
+}
+
+// Population variance (divides by N).
+export fn variance(arr: array) -> number {
+    if len(arr) == 0 {
+        print color("Error: Cannot compute variance of empty array", "red")
+        return 0
+    }
+    let center = mean(arr)
+    let total = 0
+    let i = 0
+    while i < len(arr) {
+        total = total + square(n(arr[i]) - center)
+        i = i + 1
+    }
+    return total / len(arr)
+}
+
+// Sample variance (divides by N - 1).
+export fn sampleVariance(arr: array) -> number {
+    if len(arr) < 2 {
+        print color("Error: Sample variance requires at least two values", "red")
+        return 0
+    }
+    return variance(arr) * len(arr) / (len(arr) - 1)
+}
+
+export fn standardDeviation(arr: array) -> number {
+    return square_root(variance(arr))
+}
+
+export fn sampleStandardDeviation(arr: array) -> number {
+    return square_root(sampleVariance(arr))
+}
+
+// Return a percentile using linear interpolation between adjacent sorted values.
+export fn percentile(arr: array, percent: any) -> number {
+    if len(arr) == 0 {
+        print color("Error: Cannot compute percentile of empty array", "red")
+        return 0
+    }
+    if n(percent) < 0 || n(percent) > 100 {
+        print color("Error: Percentile must be between 0 and 100", "red")
+        return 0
+    }
+    let sorted = sort(arr)
+    let position = (n(percent) / 100) * (len(sorted) - 1)
+    let lower = floor(position)
+    let upper = ceil(position)
+    if lower == upper {
+        return n(sorted[lower])
+    }
+    return lerp(sorted[lower], sorted[upper], position - lower)
+}
+
+export fn weightedMean(values: array, weights: array) -> number {
+    if len(values) == 0 || len(values) != len(weights) {
+        print color("Error: Values and weights must be non-empty arrays of equal length", "red")
+        return 0
+    }
+    let weightedTotal = 0
+    let weightTotal = 0
+    let i = 0
+    while i < len(values) {
+        weightedTotal = weightedTotal + n(values[i]) * n(weights[i])
+        weightTotal = weightTotal + n(weights[i])
+        i = i + 1
+    }
+    if weightTotal == 0 {
+        print color("Error: Weight total cannot be zero", "red")
+        return 0
+    }
+    return weightedTotal / weightTotal
+}
+
+// Population covariance of two equal-length datasets.
+export fn covariance(a: array, b: array) -> number {
+    if len(a) == 0 || len(a) != len(b) {
+        print color("Error: Covariance requires non-empty arrays of equal length", "red")
+        return 0
+    }
+    let meanA = mean(a)
+    let meanB = mean(b)
+    let total = 0
+    let i = 0
+    while i < len(a) {
+        total = total + (n(a[i]) - meanA) * (n(b[i]) - meanB)
+        i = i + 1
+    }
+    return total / len(a)
+}
+
+// Pearson correlation coefficient in the interval [-1, 1].
+export fn correlation(a: array, b: array) -> number {
+    if len(a) == 0 || len(a) != len(b) {
+        print color("Error: Correlation requires non-empty arrays of equal length", "red")
+        return 0
+    }
+    let spread = standardDeviation(a) * standardDeviation(b)
+    if spread == 0 {
+        print color("Error: Correlation is undefined for a constant dataset", "red")
+        return 0
+    }
+    return covariance(a, b) / spread
+}
+
+// Algebra and analytic geometry
+
+export fn discriminant(a: any, b: any, c: any) -> number {
+    return square(n(b)) - 4 * n(a) * n(c)
+}
+
+// Solve ax^2 + bx + c = 0 over the real numbers.
+export fn quadraticRoots(a: any, b: any, c: any) -> array {
+    let coefficientA = n(a)
+    let coefficientB = n(b)
+    let coefficientC = n(c)
+    if coefficientA == 0 {
+        if coefficientB == 0 {
+            print color("Error: Equation has no unique solution", "red")
+            return []
+        }
+        return [(0 - coefficientC) / coefficientB]
+    }
+    let delta = discriminant(coefficientA, coefficientB, coefficientC)
+    if delta < 0 {
+        return []
+    }
+    if delta == 0 {
+        return [(0 - coefficientB) / (2 * coefficientA)]
+    }
+    let rootDelta = square_root(delta)
+    return [((0 - coefficientB) + rootDelta) / (2 * coefficientA), ((0 - coefficientB) - rootDelta) / (2 * coefficientA)]
+}
+
+export fn hypotenuse(a: any, b: any) -> number {
+    return square_root(square(a) + square(b))
+}
+
+export fn distance3D(x1: any, y1: any, z1: any, x2: any, y2: any, z2: any) -> number {
+    return square_root(square(n(x2) - n(x1)) + square(n(y2) - n(y1)) + square(n(z2) - n(z1)))
+}
+
+export fn circleCircumference(radius: any) -> number {
+    return tau * n(radius)
+}
+
+export fn sphereSurfaceArea(radius: any) -> number {
+    return 4 * PI * square(radius)
+}
+
+export fn sphereVolume(radius: any) -> number {
+    return (4 / 3) * PI * cube(radius)
+}
+
+export fn cylinderVolume(radius: any, height: any) -> number {
+    return PI * square(radius) * n(height)
+}
+
+export fn coneVolume(radius: any, height: any) -> number {
+    return cylinderVolume(radius, height) / 3
+}
+
+export fn rectangularPrismVolume(length: any, width: any, height: any) -> number {
+    return n(length) * n(width) * n(height)
+}
+
+// Finance and growth formulas
+
+export fn simpleInterest(principal: any, annualRate: any, years: any) -> number {
+    return n(principal) * (n(annualRate) / 100) * n(years)
+}
+
+export fn compoundAmount(principal: any, annualRate: any, compoundsPerYear: any, years: any) -> number {
+    if n(compoundsPerYear) <= 0 {
+        print color("Error: Compounding frequency must be positive", "red")
+        return 0
+    }
+    return n(principal) * power(1 + (n(annualRate) / 100) / n(compoundsPerYear), n(compoundsPerYear) * n(years))
+}
+
+export fn continuousCompoundAmount(principal: any, annualRate: any, years: any) -> number {
+    return n(principal) * exp((n(annualRate) / 100) * n(years))
+}
+
+// Classical and relativistic physics formulas
+
+export fn kineticEnergy(mass: any, velocity: any) -> number {
+    return n(mass) * square(velocity) / 2
+}
+
+export fn momentum(mass: any, velocity: any) -> number {
+    return n(mass) * n(velocity)
+}
+
+export fn massEnergy(mass: any) -> number {
+    return n(mass) * square(speedOfLight)
+}
+
+export fn gravitationalPotentialEnergy(mass1: any, mass2: any, distanceValue: any) -> number {
+    if n(distanceValue) == 0 {
+        print color("Error: Gravitational potential energy is undefined at zero distance", "red")
+        return 0
+    }
+    return 0 - (gravitationalConstant * n(mass1) * n(mass2)) / n(distanceValue)
+}
+
+// Tax and financial calculations
+
+// Calculate the tax amount for a given amount and tax rate. The tax rate should be provided as a percentage (e.g., 5 for 5%).
+fn getTax(amount: any, taxRate: any) -> number {
+    return n(amount) * (n(taxRate) / 100)
+}
+
+// Calculate the local tax for a given amount and city. The function checks for known cities and their tax rates, and if the city is not recognized, it attempts to retrieve the tax rate using a model. If the model fails, it returns null.
+export fn getLocalTax(amount: any, city: string) -> any {
+    let localTaxRate = 0
+    if city == "New York" || city == "NYC" || city == "New York City" || city == "NY" || city == "Brooklyn" || city == "Queens" || city == "Bronx" || city == "Staten Island" || city == "Manhattan" || city == "nyc" || city == "new york" || city == "new york city" || city == "ny" {
+        localTaxRate = 8.875
+    } else if city == "Los Angeles" || city == "LA" || city == "los angeles" || city == "la"{
+        localTaxRate = 9.5
+    } else if city == "Chicago" || city == "chicago" || city == "Chi" || city == "chi" {
+        localTaxRate = 10.25
+    } else if city == "Houston" || city == "houston" || city == "HTX" || city == "htx" {
+        localTaxRate = 8.25
+    } else if city == "Phoenix" || city == "phoenix" {
+        localTaxRate = 8.6
+    } else {
+        try {
+            localTaxRate = n(model("gemini-3.5-flash-lite") {search, thinking: "medium"} {"What is the local sales tax rate for "city"? Return only the numeric value as a float. Nothing else."})
+        } catch {
+            print color("Error: Unable to retrieve local tax rate for " + city, "red")
+            return null
+        } 
+    }
+    return getTax(n(amount), localTaxRate)
+}
+
+// Calculate the total amount including tax for a given amount and city. It uses the getLocalTax function to determine the tax amount and adds it to the original amount.
+export fn getTotalWithTax(amount: any, city: string) -> number {
+    return n(amount) + getLocalTax(n(amount), city)
+}
+
+// Graphing and plotting functions
+
+// Calculate the slope of a line given two points (x1, y1) and (x2, y2). If the line is vertical (x1 == x2), print an error message and return null.
+export fn slope(x1: any, y1: any, x2: any, y2: any) -> any {
+    if n(x1) == n(x2) {
+        print color("Error: Slope is undefined for vertical line (x1 == x2)", "red")
+        return null
+    }
+    return divide(subtract(n(y2), n(y1)), subtract(n(x2), n(x1)))
+}
+
+// Calculate the y-intercept of a line given the slope and a point (x, y) on the line.
+export fn yIntercept(slope: any, x: any, y: any) -> number {
+    return subtract(n(y), multiply(n(slope), n(x)))
+}
+
+// Calculate the distance between two points (x1, y1) and (x2, y2) using the Euclidean distance formula.
+export fn distance(x1: any, y1: any, x2: any, y2: any) -> number {
+    return square_root(add(square(subtract(n(x2), n(x1))), square(subtract(n(y2), n(y1)))))
+}
+
+// Calculate the midpoint between two points (x1, y1) and (x2, y2). Returns an array containing the x and y coordinates of the midpoint.
+export fn midpoint(x1: any, y1: any, x2: any, y2: any) -> array {
+    return [divide(add(n(x1), n(x2)), 2), divide(add(n(y1), n(y2)), 2)]
+}
+
+// Calculate the equation of a line given two points (x1, y1) and (x2, y2). Returns an object containing the slope and y-intercept.
+export fn lineEquation(x1: any, y1: any, x2: any, y2: any) -> object {
+    let m = slope(n(x1), n(y1), n(x2), n(y2))
+    let b = null
+    if !is_null(m) {
+        b = yIntercept(m, n(x1), n(y1))
+    }
+    return {"slope": m, "yIntercept": b}
+}
+
+// Calculate the area of a triangle given its base and height.
+export fn triangleArea(base: any, height: any) -> number {
+    return divide(multiply(n(base), n(height)), 2)
+}
+
+// Calculate the area of a rectangle given its width and height.
+export fn rectangleArea(width: any, height: any) -> number {
+    return multiply(n(width), n(height))
+}
+
+// Calculate the area of a parallelogram given its base and height.
+// This is similar to the rectangle area calculation, but it is included for completeness and clarity in geometric calculations.
+export fn parallelogramArea(base: any, height: any) -> number {
+    return multiply(n(base), n(height))
+}
+
+// Calculate the area of a circle given its radius.
+export fn circleArea(radius: any) -> number {
+    return multiply(PI, square(n(radius)))
+}
+
+// Calculate the area of a square given its side length.
+export fn squareArea(side: any) -> number {
+    return square(n(side))
+}
+
+// Calculate the area of a trapezoid given its bases and height.
+export fn trapezoidArea(base1: any, base2: any, height: any) -> number {
+    return divide(multiply(add(n(base1), n(base2)), n(height)), 2)
+}
+
+// Calculate the area of a regular polygon given its number of sides and side length.
+export fn regularPolygonArea(sides: any, sideLength: any) -> number {
+    if n(sides) < 3 {
+        print color("Error: A polygon must have at least 3 sides", "red")
+        return 0
+    }
+    let perimeter = multiply(n(sides), n(sideLength))
+    let apothem = divide(n(sideLength), (2 * tan(divide(PI, n(sides)))))
+    return divide(multiply(perimeter, apothem), 2)
+}
+
+// Calculate the area of an ellipse given its semi-major axis (a) and semi-minor axis (b).
+export fn ellipseArea(a: any, b: any) -> number {
+    return multiply(PI, multiply(n(a), n(b)))
+}
+
+// Calculate the area of a sector of a circle given its radius and central angle in degrees.
+export fn sectorArea(radius: any, angle: any) -> number {
+    return multiply(divide(n(angle), 360), circleArea(n(radius)))
+}
+
+// Calculate the area of a rhombus given its diagonals.
+export fn rhombusArea(diagonal1: any, diagonal2: any) -> number {
+    return divide(multiply(n(diagonal1), n(diagonal2)), 2)
+}
+
+
+// Calculate the area of a kite given its diagonals.
+export fn kiteArea(diagonal1: any, diagonal2: any) -> number {
+    return divide(multiply(n(diagonal1), n(diagonal2)), 2)
+}
+
+// Calculate the area of a regular hexagon given its side length.
+export fn hexagonArea(side: any) -> number {
+    return multiply(multiply(3, divide(square_root(3), 2)), square(n(side)))
+}
+
+// Calculate the area of a regular octagon given its side length.
+export fn octagonArea(side: any) -> number {
+    return multiply(multiply(2, (add(1, square_root(2)))), square(n(side)))
+}
+
+// Calculate the area of a regular pentagon given its side length.
+export fn pentagonArea(side: any) -> number {
+    return multiply((1 / 4) * square_root(5 * (5 + 2 * square_root(5))), square(n(side)))
+}
+
+// Calculate the area of a regular heptagon given its side length.
+export fn heptagonArea(side: any) -> number {
+    return multiply((7 / 4) * square(n(side)) * (1 / tan(divide(PI, 7))), 1)
+}
+
+// Calculate the area of a regular decagon given its side length.
+export fn decagonArea(side: any) -> number {
+    return multiply((5 / 2) * square(n(side)) * (1 / tan(divide(PI, 10))), 1)
+}
+
+// Drawing using ASCII art
+
+// Draw a simple ASCII art representation of a square given its side length. The function prints the square to the console.
+export fn drawSquare(side: any) {
+    let s = n(side)
+    if s < 1 {
+        print color("Error: Side length must be at least 1", "red")
+        return
+    }
+    let i = 0
+    while i < s {
+        let j = 0
+        let line = ""
+        while j < s {
+            line = line + "* "
+            j = j + 1
+        }
+        print line
+        i = i + 1
+    }
+}
+
+// Draw a simple ASCII art representation of a triangle given its height. The function prints the triangle to the console.
+export fn drawTriangle(height: any) {
+    let h = n(height)
+    if h < 1 {
+        print color("Error: Height must be at least 1", "red")
+        return
+    }
+    let i = 0
+    while i < h {
+        let j = 0
+        let line = ""
+        while j < h - i - 1 {
+            line = line + " "
+            j = j + 1
+        }
+        j = 0
+        while j < (2 * i + 1) {
+            line = line + "*"
+            j = j + 1
+        }
+        print line
+        i = i + 1
+    }
+}
+
+// Draw a simple ASCII art representation of a circle given its radius. The function prints the circle to the console.
+export fn drawCircle(radius: any) {
+    let r = n(radius)
+    if r < 1 {
+        print color("Error: Radius must be at least 1", "red")
+        return
+    }
+    let i = -r
+    while i <= r {
+        let j = -r
+        let line = ""
+        while j <= r {
+            if (i * i + j * j) <= (r * r) {
+                line = line + "*"
+            } else {
+                line = line + " "
+            }
+            j = j + 1
+        }
+        print line
+        i = i + 1
+    }
+}
+
+// Draw a simple ASCII art representation of a rectangle given its width and height. The function prints the rectangle to the console.
+export fn drawRectangle(width: any, height: any) {
+    let w = n(width)
+    let h = n(height)
+    if w < 1 || h < 1 {
+        print color("Error: Width and height must be at least 1", "red")
+        return
+    }
+    let i = 0
+    while i < h {
+        let j = 0
+        let line = ""
+        while j < w {
+            line = line + "* "
+            j = j + 1
+        }
+        print line
+        i = i + 1
+    }
+}
+
+// Draw a simple ASCII art representation of a diamond given its height. The function prints the diamond to the console.
+export fn drawDiamond(height: any) {
+    let h = n(height)
+    if h < 1 {
+        print color("Error: Height must be at least 1", "red")
+        return
+    }
+    let i = 0
+    while i < h {
+        let j = 0
+        let line = ""
+        while j < h - i - 1 {
+            line = line + " "
+            j = j + 1
+        }
+        j = 0
+        while j < (2 * i + 1) {
+            line = line + "*"
+            j = j + 1
+        }
+        print line
+        i = i + 1
+    }
+    i = h - 2
+    while i >= 0 {  
+        let j = 0
+        let line = ""
+        while j < h - i - 1 {
+            line = line + " "
+            j = j + 1
+        }
+        j = 0
+        while j < (2 * i + 1) {
+            line = line + "*"
+            j = j + 1
+        }
+        print line
+        i = i - 1
+    }
+}
+
+// Draw a simple ASCII art representation of a parallelogram given its width and height. The function prints the parallelogram to the console.
+export fn drawParallelogram(width: any, height: any) {
+    let w = n(width)
+    let h = n(height)
+    if w < 1 || h < 1 {
+        print color("Error: Width and height must be at least 1", "red")
+        return
+    }
+    let i = 0
+    while i < h {
+        let j = 0
+        let line = ""
+        while j < i {
+            line = line + " "
+            j = j + 1
+        }
+        j = 0
+        while j < w {
+            line = line + "* "
+            j = j + 1
+        }
+        print line
+        i = i + 1
+    }
+}
+
+// Draw a simple ASCII art representation of a trapezoid given its top width, bottom width, and height. The function prints the trapezoid to the console.
+export fn drawTrapezoid(topWidth: any, bottomWidth: any, height: any) {
+    let tw = n(topWidth)
+    let bw = n(bottomWidth)
+    let h = n(height)
+    if tw < 1 || bw < 1 || h < 1 {
+        print color("Error: Top width, bottom width, and height must be at least 1", "red")
+        return
+    }
+    let trapSlope = slope(0, tw, h - 1, bw)
+    let i = 0
+    while i < h {
+        let currentWidth = add(tw, multiply(trapSlope, i))
+        let j = 0
+        let line = ""
+        while j < currentWidth {
+            line = line + "* "
+            j = j + 1
+        }
+        print line
+        i = i + 1
+    }
+}
+
+// Draw a simple ASCII art representation of a hexagon given its side length. The function prints the hexagon to the console.
+export fn drawHexagon(side: any) {
+    let s = n(side)
+    if s < 1 {
+        print color("Error: Side length must be at least 1", "red")
+        return
+    }
+    // Top expanding section
+    let i = 0
+    while i < s - 1 {
+        let j = 0
+        let line = ""
+        while j < s - i - 1 {
+            line = line + " "
+            j = j + 1
+        }
+        j = 0
+        while j < s + 2 * i {
+            line = line + "*"
+            j = j + 1
+        }
+        print line
+        i = i + 1
+    }
+    // Middle straight section
+    let m = 0
+    while m < s {
+        let j = 0
+        let line = ""
+        while j < s + 2 * (s - 1) {
+            line = line + "*"
+            j = j + 1
+        }
+        print line
+        m = m + 1
+    }
+    // Bottom contracting section
+    i = s - 2
+    while i >= 0 {
+        let j = 0
+        let line = ""
+        while j < s - i - 1 {
+            line = line + " "
+            j = j + 1
+        }
+        j = 0
+        while j < s + 2 * i {
+            line = line + "*"
+            j = j + 1
+        }
+        print line
+        i = i - 1
+    }
+}
+
+// Draw a simple ASCII art representation of an octagon given its side length. The function prints the octagon to the console.
+export fn drawOctagon(side: any) {
+    let s = n(side)
+    if s < 1 {
+        print color("Error: Side length must be at least 1", "red")
+        return
+    }
+    // Top sloped section
+    let i = 0
+    while i < s - 1 {
+        let j = 0
+        let line = ""
+        while j < s - i - 1 {
+            line = line + " "
+            j = j + 1
+        }
+        j = 0
+        while j < s + 2 * i {
+            line = line + "*"
+            j = j + 1
+        }
+        print line
+        i = i + 1
+    }
+    // Middle vertical section (s + 1 rows for octagon)
+    let m = 0
+    while m < s + 1 {
+        let j = 0
+        let line = ""
+        while j < s + 2 * (s - 1) {
+            line = line + "*"
+            j = j + 1
+        }
+        print line
+        m = m + 1
+    }
+    // Bottom sloped section
+    i = s - 2
+    while i >= 0 {
+        let j = 0
+        let line = ""
+        while j < s - i - 1 {
+            line = line + " "
+            j = j + 1
+        }
+        j = 0
+        while j < s + 2 * i {
+            line = line + "*"
+            j = j + 1
+        }
+        print line
+        i = i - 1
+    }
+}
+
+// Draw a simple ASCII art representation of a pentagon given its side length. The function prints the pentagon to the console.
+export fn drawPentagon(side: any) {
+    let s = n(side)
+    if s < 1 {
+        print color("Error: Side length must be at least 1", "red")
+        return
+    }
+    // Top triangular roof section
+    let i = 0
+    while i < s {
+        let j = 0
+        let line = ""
+        while j < s - i - 1 {
+            line = line + " "
+            j = j + 1
+        }
+        j = 0
+        while j < 2 * i + 1 {
+            line = line + "*"
+            j = j + 1
+        }
+        print line
+        i = i + 1
+    }
+    // Bottom rectangular base section
+    let b = 0
+    while b < s {
+        let j = 0
+        let line = ""
+        while j < 2 * s - 1 {
+            line = line + "*"
+            j = j + 1
+        }
+        print line
+        b = b + 1
+    }
+}
+
+// Draw a simple ASCII art representation of a heptagon given its side length. The function prints the heptagon to the console.
+export fn drawHeptagon(side: any) {
+    let s = n(side)
+    if s < 1 {
+        print color("Error: Side length must be at least 1", "red")
+        return
+    }
+    // Top triangular roof section
+    let i = 0
+    while i < s {
+        let j = 0
+        let line = ""
+        while j < 2 * s - 2 - i {
+            line = line + " "
+            j = j + 1
+        }
+        j = 0
+        while j < 2 * i + 1 {
+            line = line + "*"
+            j = j + 1
+        }
+        print line
+        i = i + 1
+    }
+    // Middle expanding shoulders section
+    let m = 1
+    while m < s {
+        let j = 0
+        let line = ""
+        while j < s - 1 - m {
+            line = line + " "
+            j = j + 1
+        }
+        j = 0
+        while j < 2 * s - 1 + 2 * m {
+            line = line + "*"
+            j = j + 1
+        }
+        print line
+        m = m + 1
+    }
+    // Bottom straight base section
+    let b = 0
+    while b < s {
+        let j = 0
+        let line = ""
+        while j < 4 * s - 3 {
+            line = line + "*"
+            j = j + 1
+        }
+        print line
+        b = b + 1
+    }
+}
+
+// Neural network activation functions
+
+// Sigmoid activation function and its derivative
+export fn sigmoid(x: any) -> number {
+    return 1 / (1 + exp(0 - n(x)))
+}
+
+// Derivative of the sigmoid function, which is used in backpropagation for neural networks.
+export fn dsigmoid(y: any) -> number {
+    return n(y) * (1 - n(y))
+}
+
+// Get the size of a file in bytes. If the value is a number, return it formatted. If it's a string (file path), read the file and return its size in bytes.
+export fn getBytes(value: any) -> string { 
+    let bytesNum = 0
+    if isNumber(value) {
+        bytesNum = value
+    } else if is_string(value) {
+        let content = Safe.readFile(value, "text")
+        bytesNum = len(content)
+    }
+    return str(bytesNum) + " B"
+}
+
+// Get the size of a file in kilobytes (KB). If the value is a number, divide it by 1024. If it's a string (file path), read the file and return its size in KB.
+export fn getKB(value: any) -> string {
+    let bytesNum = 0
+    if isNumber(value) {
+        bytesNum = value
+    } else if is_string(value) {
+        let content = Safe.readFile(value, "text")
+        bytesNum = len(content)
+    }
+    return str(divide(bytesNum, 1024)) + " KB"
+}
+
+// Get the size of a file in megabytes (MB). If the value is a number, divide it by 1048576. If it's a string (file path), read the file and return its size in MB.
+export fn getMB(value: any) -> string {
+    let bytesNum = 0
+    if isNumber(value) {
+        bytesNum = value
+    } else if is_string(value) {
+        let content = Safe.readFile(value, "text")
+        bytesNum = len(content)
+    }
+    return str(divide(bytesNum, 1048576)) + " MB"
+}
+
+// Get the size of a file in gigabytes (GB). If the value is a number, divide it by 1073741824. If it's a string (file path), read the file and return its size in GB.
+export fn getGB(value: any) -> string {
+    let bytesNum = 0
+    if isNumber(value) {
+        bytesNum = value
+    } else if is_string(value) {
+        let content = Safe.readFile(value, "text")
+        bytesNum = len(content)
+    }
+    return str(divide(bytesNum, 1073741824)) + " GB"
+}
+
+// Get the size of a file in terabytes (TB). If the value is a number, divide it by 1099511627776. If it's a string (file path), read the file and return its size in TB.
+export fn getTB(value: any) -> string {
+    let bytesNum = 0
+    if isNumber(value) {
+        bytesNum = value
+    } else if is_string(value) {
+        let content = Safe.readFile(value, "text")
+        bytesNum = len(content)
+    }
+    return str(divide(bytesNum, 1099511627776)) + " TB"
+}
+
+// Convert a file to bytes. If the input is a string (file path), read the file and return its contents as an array of bytes with the file size. If the input is already an array, return it as is.
+export fn fileInBytes(file: any) -> any {
+    if is_array(file) {
+        return file + "\n\n" + str(len(file)) + " B"
+    }
+    try {
+        file = Safe.readFile(file, "base64")
+        let fileBytes = Base64.decode(file, "bytes")
+        let fileSize = len(fileBytes)
+        return fileBytes + "\n\nFile size in bytes: " + str(fileSize) + " B"
+    } catch (e) {
+        print color("Error reading file: " + str(e), "red")
+        return []
+    }
+}
+
+// Matrix operations
+
+// Create a matrix with the specified number of rows and columns. If is_random is true, fill the matrix with random values between -1 and 1. Otherwise, fill it with zeros.
+export fn mat_create(rows: any, cols: any, is_random: bool) -> array {
+    let mat = []
+    let r = 0
+    while r < n(rows) {
+        let row = []
+        let c = 0
+        while c < n(cols) {
+            let val = 0.0
+            if is_random {
+                val = (random() * 2) - 1 // Random float between -1 and 1
+            }
+            push(row, val)
+            c = c + 1
+        }
+        push(mat, row)
+        r = r + 1
+    }
+    return mat
+}
+
+// Create a random matrix in [-limit, limit]. This lets callers choose an
+// initialization scale appropriate for the layer's fan-in and fan-out.
+export fn mat_create_scaled(rows: any, cols: any, limit: any) -> array {
+    let mat = []
+    let r = 0
+    while r < n(rows) {
+        let row = []
+        let c = 0
+        while c < n(cols) {
+            push(row, ((random() * 2) - 1) * n(limit))
+            c = c + 1
+        }
+        push(mat, row)
+        r = r + 1
+    }
+    return mat
+}
+
+/* 
+    Matrix operations: 
+        transpose, dot product, addition, subtraction, 
+        element-wise multiplication, scaling, sigmoid activation, 
+        derivative of sigmoid, sum of rows, mean squared error. 
+*/
+// Transpose a matrix.
+export fn mat_transpose(a: array) -> array {
+    return matrix_transpose(a)
+}
+
+// Perform matrix multiplication (dot product) of two matrices.
+export fn mat_dot(a: array, b: array) -> array {
+    return matrix_dot(a, b)
+}
+
+// Add two matrices element-wise.
+export fn mat_add(a: array, b: array) -> array {
+    return matrix_add(a, b)
+}
+
+// Subtract two matrices element-wise.
+export fn mat_sub(a: array, b: array) -> array {
+    return matrix_sub(a, b)
+}
+
+// Multiply two matrices element-wise.
+export fn mat_mul_elements(a: array, b: array) -> array {
+    return matrix_mul_elements(a, b)
+}
+
+// Scale a matrix by a scalar value.
+export fn mat_scale(a: array, scalar: number) -> array {
+    return matrix_scale(a, scalar)
+}
+
+// Apply the sigmoid activation function to each element of a matrix.
+export fn mat_sigmoid(a: array) -> array {
+    return matrix_sigmoid(a)
+}
+
+// Apply the derivative of the sigmoid function to each element of a matrix.
+export fn mat_dsigmoid(a: array) -> array {
+    return matrix_dsigmoid(a)
+}
+
+// Sum the rows of a matrix and return an array containing the sum of each row.
+export fn mat_sum_rows(a: array) -> array {
+    return matrix_sum_rows(a)
+}
+
+// Calculate the mean squared error (MSE) between two matrices. This function computes the average of the squared differences between corresponding elements of the two matrices.
+export fn mat_mse(a: array, b: array) -> number {
+    return matrix_mse(a, b)
+}
+
+// Complex math theories and functions
+// Create a complex number from real and imaginary parts.
+export fn complexNumber(real: any, imaginary: any) -> object {
+    return {"real": n(real), "imaginary": n(imaginary)}
+}
+
+// Add two complex numbers.
+export fn complexAdd(a: object, b: object) -> object {
+    return {"real": add(n(a.real), n(b.real)), "imaginary": add(n(a.imaginary), n(b.imaginary))}
+}
+
+// Subtract two complex numbers.
+export fn complexSubtract(a: object, b: object) -> object {
+    return {"real": subtract(n(a.real), n(b.real)), "imaginary": subtract(n(a.imaginary), n(b.imaginary))}
+}
+
+// Multiply two complex numbers.
+export fn complexMultiply(a: object, b: object) -> object {
+    return {
+        "real": subtract(multiply(n(a.real), n(b.real)), multiply(n(a.imaginary), n(b.imaginary))),
+        "imaginary": add(multiply(n(a.real), n(b.imaginary)), multiply(n(a.imaginary), n(b.real)))
+    }
+}
+
+// Divide two complex numbers.
+export fn complexDivide(a: object, b: object) -> object {
+    let denominator = 0
+    denominator = add(square(n(b.real)), square(n(b.imaginary)))
+    return {
+        "real": divide(add(multiply(n(a.real), n(b.real)), multiply(n(a.imaginary), n(b.imaginary))), denominator),
+        "imaginary": divide(subtract(multiply(n(a.imaginary), n(b.real)), multiply(n(a.real), n(b.imaginary))), denominator)
+    }
+}
+
+// Calculate the magnitude of a complex number.
+export fn complexMagnitude(a: object) -> number {
+    return square_root(add(square(n(a.real)), square(n(a.imaginary))))
+}
+
+// Calculate the conjugate of a complex number.
+export fn complexConjugate(a: object) -> object {
+    return {"real": n(a.real), "imaginary": multiply(n(a.imaginary), -1)}
+}
+
+// Calculate the relativistic mass of an object.
+export fn relativity(mass: any, velocity: any) -> number {
+    let c = 299792458 // Speed of light in m/s
+    let v = n(velocity)
+    if v >= c {
+        print color("Error: Velocity must be less than the speed of light.", "red")
+        return 0
+    }
+    return divide(n(mass), square_root(subtract(1, divide(square(v), square(c)))))
+}
+
+// Calculate the gravitational force between two objects.
+export fn gravitationalForce(mass1: any, mass2: any, distance: any) -> number {
+    let G = 0.0000000000667430 // Gravitational constant in m^3 kg^-1 s^-2
+    return divide(multiply(G, multiply(n(mass1), n(mass2))), square(n(distance)))
+}
+
+// Calculate the escape velocity of an object.
+export fn escapeVelocity(mass: any, radius: any) -> number {
+    let G = 0.0000000000667430 // Gravitational constant in m^3 kg^-1 s^-2
+    return square_root(divide(multiply(2, multiply(G, n(mass))), n(radius)))
+}
+
+// Calculate the orbital period of an object.
+export fn orbitalPeriod(mass: any, radius: any) -> number {
+    let G = 0.0000000000667430 // Gravitational constant in m^3 kg^-1 s^-2
+    return multiply(2 * PI, square_root(divide(cube(n(radius)), multiply(G, n(mass)))))
+}
+
+// Calculate the Schwarzschild radius of an object.
+export fn schwarzschildRadius(mass: any) -> number {
+    let G = 0.0000000000667430 // Gravitational constant in m^3 kg^-1 s^-2
+    let c = 299792458 // Speed of light in m/s
+    return divide(multiply(2, multiply(G, n(mass))), square(c))
+}
+
+// Calculate the time dilation of an object.
+export fn timeDilation(properTime: any, velocity: any) -> number {
+    let c = 299792458 // Speed of light in m/s
+    let v = n(velocity)
+    if v >= c {
+        print color("Error: Velocity must be less than the speed of light.", "red")
+        return 0
+    }
+    return multiply(n(properTime), square_root(subtract(1, divide(square(v), square(c)))))
+}
+
+
+let tool_refs = {}
+
+// For external use, we can register the tools defined in this module. This allows other parts of the system to access and utilize these mathematical functions dynamically.
+fn registerTool(name: string, description: string, func: any) -> any {
+    name = str(name)
+    define_tool(name, func, description)
+    tool_refs[name] = description
+    return {"name": name, "description": description, "function": func}
+}
+
+// Register tools in this module for use in the AI system. This function allows for dynamic addition of tools, making them available for use in various contexts.
+fn getTools() {
+    tool_refs = {}
+    registerTool("n", "Convert a value to a number.", n)
+    registerTool("isNaN", "Check if a value is NaN (Not a Number).", isNaN)
+    registerTool("ceil", "Round a value up to the nearest integer.", ceil)
+    registerTool("floor", "Round a value down to the nearest integer.", floor)
+    registerTool("isInteger", "Check if a value is an integer.", isInteger)
+    registerTool("isFloat", "Check if a value is a float.", isFloat)
+    registerTool("isNumber", "Check if a value is a number.", isNumber)
+    registerTool("isPositive", "Check if a value is positive.", isPositive)
+    registerTool("isNegative", "Check if a value is negative.", isNegative)
+    registerTool("isRational", "Check if a value is rational.", isRational)
+    registerTool("isIrrational", "Check if a value is irrational.", isIrrational)
+    registerTool("isEven", "Check if a value is even.", isEven)
+    registerTool("isOdd", "Check if a value is odd.", isOdd)
+    registerTool("add", "Add two numbers.", add)
+    registerTool("subtract", "Subtract two numbers.", subtract)
+    registerTool("multiply", "Multiply two numbers.", multiply)
+    registerTool("divide", "Divide two numbers.", divide)
+    registerTool("square", "Calculate the square of a number.", square)
+    registerTool("square_root", "Calculate the square root of a number.", square_root)
+    registerTool("power", "Raise a number to a power.", power)
+    registerTool("exponent", "Calculate the exponential of a number.", exponent)
+    registerTool("factor", "Calculate the factorial of a number.", factor)
+    registerTool("exp", "Returns Euler's number e raised to the power of a given number.", exp)
+    registerTool("abs", "Calculate the absolute value of a number.", abs)
+    registerTool("sin", "Calculate the sine of an angle in radians.", sin)
+    registerTool("cos", "Calculate the cosine of an angle in radians.", cos)
+    registerTool("tan", "Calculate the tangent of an angle in radians.", tan)
+    registerTool("deg", "Convert radians to degrees.", deg)
+    registerTool("rad", "Convert degrees to radians.", rad)
+    registerTool("log", "Calculate the natural logarithm of a number.", log)
+    registerTool("accumulate", "Accumulate the sum of an array of numbers.", accumulate)
+    registerTool("mean", "Calculate the mean (average) of an array of numbers.", mean)
+    registerTool("median", "Calculate the median of an array of numbers.", median)
+    registerTool("mode", "Calculate the mode of an array of numbers.", mode)
+    registerTool("min", "Calculate the minimum value in an array of numbers.", min)
+    registerTool("max", "Calculate the maximum value in an array of numbers.", max)
+    registerTool("range", "Calculate the range (max - min) of an array of numbers.", range)
+    registerTool("mod", "Calculate the modulus of two numbers.", mod)
+    registerTool("gcd", "Calculate the greatest common divisor (GCD) of two numbers.", gcd)
+    registerTool("clamp", "Clamp a value between a minimum and maximum value.", clamp)
+    registerTool("round", "Round a value to the nearest integer.", round)
+    registerTool("sign", "Return the sign of a number as -1, 0, or 1.", sign)
+    registerTool("trunc", "Truncate a number toward zero.", trunc)
+    registerTool("fractionalPart", "Return the signed fractional part of a number.", fractionalPart)
+    registerTool("approxEqual", "Compare two numbers using an absolute tolerance.", approxEqual)
+    registerTool("lerp", "Linearly interpolate between two values.", lerp)
+    registerTool("inverseLerp", "Find a value's interpolation parameter within an interval.", inverseLerp)
+    registerTool("mapRange", "Map a number from one interval to another.", mapRange)
+    registerTool("percentChange", "Calculate percentage change between two values.", percentChange)
+    registerTool("nthRoot", "Calculate a real nth root.", nthRoot)
+    registerTool("cubeRoot", "Calculate a real cube root.", cubeRoot)
+    registerTool("sec", "Calculate the secant of an angle in radians.", sec)
+    registerTool("csc", "Calculate the cosecant of an angle in radians.", csc)
+    registerTool("cot", "Calculate the cotangent of an angle in radians.", cot)
+    registerTool("sinh", "Calculate the hyperbolic sine.", sinh)
+    registerTool("cosh", "Calculate the hyperbolic cosine.", cosh)
+    registerTool("tanh", "Calculate the hyperbolic tangent.", tanh)
+    registerTool("logBase", "Calculate a logarithm in an arbitrary base.", logBase)
+    registerTool("log2", "Calculate a base-2 logarithm.", log2)
+    registerTool("log10", "Calculate a base-10 logarithm.", log10)
+    registerTool("lcm", "Calculate the least common multiple of two integers.", lcm)
+    registerTool("isPrime", "Determine whether an integer is prime.", isPrime)
+    registerTool("primeFactors", "Return the prime factors of an integer.", primeFactors)
+    registerTool("divisors", "Return all positive divisors of an integer.", divisors)
+    registerTool("totient", "Calculate Euler's totient function.", totient)
+    registerTool("permutations", "Count ordered selections without replacement.", permutations)
+    registerTool("combinations", "Count unordered selections without replacement.", combinations)
+    registerTool("fibonacci", "Calculate a Fibonacci number by index.", fibonacci)
+    registerTool("arithmeticTerm", "Calculate a term of an arithmetic sequence.", arithmeticTerm)
+    registerTool("arithmeticSum", "Sum the first terms of an arithmetic sequence.", arithmeticSum)
+    registerTool("geometricTerm", "Calculate a term of a geometric sequence.", geometricTerm)
+    registerTool("geometricSum", "Sum the first terms of a geometric sequence.", geometricSum)
+    registerTool("product", "Multiply every number in an array.", product)
+    registerTool("variance", "Calculate population variance.", variance)
+    registerTool("sampleVariance", "Calculate sample variance.", sampleVariance)
+    registerTool("standardDeviation", "Calculate population standard deviation.", standardDeviation)
+    registerTool("sampleStandardDeviation", "Calculate sample standard deviation.", sampleStandardDeviation)
+    registerTool("percentile", "Calculate a percentile using linear interpolation.", percentile)
+    registerTool("weightedMean", "Calculate a weighted arithmetic mean.", weightedMean)
+    registerTool("covariance", "Calculate population covariance.", covariance)
+    registerTool("correlation", "Calculate the Pearson correlation coefficient.", correlation)
+    registerTool("discriminant", "Calculate the discriminant of a quadratic equation.", discriminant)
+    registerTool("quadraticRoots", "Solve a quadratic equation over the real numbers.", quadraticRoots)
+    registerTool("hypotenuse", "Calculate a right triangle's hypotenuse.", hypotenuse)
+    registerTool("distance3D", "Calculate Euclidean distance between two 3D points.", distance3D)
+    registerTool("circleCircumference", "Calculate the circumference of a circle.", circleCircumference)
+    registerTool("sphereSurfaceArea", "Calculate the surface area of a sphere.", sphereSurfaceArea)
+    registerTool("sphereVolume", "Calculate the volume of a sphere.", sphereVolume)
+    registerTool("cylinderVolume", "Calculate the volume of a cylinder.", cylinderVolume)
+    registerTool("coneVolume", "Calculate the volume of a cone.", coneVolume)
+    registerTool("rectangularPrismVolume", "Calculate the volume of a rectangular prism.", rectangularPrismVolume)
+    registerTool("simpleInterest", "Calculate simple interest.", simpleInterest)
+    registerTool("compoundAmount", "Calculate periodically compounded growth.", compoundAmount)
+    registerTool("continuousCompoundAmount", "Calculate continuously compounded growth.", continuousCompoundAmount)
+    registerTool("kineticEnergy", "Calculate classical kinetic energy.", kineticEnergy)
+    registerTool("momentum", "Calculate classical linear momentum.", momentum)
+    registerTool("massEnergy", "Calculate mass-energy equivalence using E = mc^2.", massEnergy)
+    registerTool("gravitationalPotentialEnergy", "Calculate gravitational potential energy for two point masses.", gravitationalPotentialEnergy)
+    registerTool("getTax", "Calculate the tax amount for a given amount and tax rate.", getTax)
+    registerTool("getLocalTax", "Calculate the local tax for a given amount and city.", getLocalTax)
+    registerTool("getTotalWithTax", "Calculate the total amount including tax for a given amount and city.", getTotalWithTax)
+    registerTool("slope", "Calculate the slope of a line given two points.", slope)
+    registerTool("yIntercept", "Calculate the y-intercept of a line given the slope and a point.", yIntercept)
+    registerTool("distance", "Calculate the distance between two points.", distance)
+    registerTool("midpoint", "Calculate the midpoint between two points.", midpoint)
+    registerTool("lineEquation", "Calculate the equation of a line given two points.", lineEquation)
+    registerTool("triangleArea", "Calculate the area of a triangle given its base and height.", triangleArea)
+    registerTool("rectangleArea", "Calculate the area of a rectangle given its width and height.", rectangleArea)
+    registerTool("parallelogramArea", "Calculate the area of a parallelogram given its base and height.", parallelogramArea)
+    registerTool("circleArea", "Calculate the area of a circle given its radius.", circleArea)
+    registerTool("squareArea", "Calculate the area of a square given its side length.", squareArea)
+    registerTool("trapezoidArea", "Calculate the area of a trapezoid given its bases and height.", trapezoidArea)
+    registerTool("regularPolygonArea", "Calculate the area of a regular polygon given its number of sides and side length.", regularPolygonArea)
+    registerTool("ellipseArea", "Calculate the area of an ellipse given its semi-major axis and semi-minor axis.", ellipseArea)
+    registerTool("sectorArea", "Calculate the area of a sector of a circle given its radius and central angle.", sectorArea)
+    registerTool("rhombusArea", "Calculate the area of a rhombus given its diagonals.", rhombusArea)
+    registerTool("kiteArea", "Calculate the area of a kite given its diagonals.", kiteArea)
+    registerTool("hexagonArea", "Calculate the area of a regular hexagon given its side length.", hexagonArea)
+    registerTool("octagonArea", "Calculate the area of a regular octagon given its side length.", octagonArea)
+    registerTool("pentagonArea", "Calculate the area of a regular pentagon given its side length.", pentagonArea)
+    registerTool("heptagonArea", "Calculate the area of a regular heptagon given its side length.", heptagonArea)
+    registerTool("decagonArea", "Calculate the area of a regular decagon given its side length.", decagonArea)
+    registerTool("drawSquare", "Draw a simple ASCII art representation of a square given its side length.", drawSquare)
+    registerTool("drawTriangle", "Draw a simple ASCII art representation of a triangle given its height.", drawTriangle)
+    registerTool("drawCircle", "Draw a simple ASCII art representation of a circle given its radius.", drawCircle)
+    registerTool("drawRectangle", "Draw a simple ASCII art representation of a rectangle given its width and height.", drawRectangle)
+    registerTool("drawDiamond", "Draw a simple ASCII art representation of a diamond given its height.", drawDiamond)
+    registerTool("drawParallelogram", "Draw a simple ASCII art representation of a parallelogram given its width and height.", drawParallelogram)
+    registerTool("drawTrapezoid", "Draw a simple ASCII art representation of a trapezoid given its top width, bottom width, and height.", drawTrapezoid)
+    registerTool("drawHexagon", "Draw a simple ASCII art representation of a hexagon given its side length.", drawHexagon)
+    registerTool("drawOctagon", "Draw a simple ASCII art representation of an octagon given its side length.", drawOctagon)
+    registerTool("drawPentagon", "Draw a simple ASCII art representation of a pentagon given its side length.", drawPentagon)
+    registerTool("drawHeptagon", "Draw a simple ASCII art representation of a heptagon given its side length.", drawHeptagon)
+    registerTool("sigmoid", "Sigmoid activation function.", sigmoid)
+    registerTool("dsigmoid", "Derivative of the sigmoid function.", dsigmoid)
+    registerTool("getBytes", "Get the size of a file in bytes.", getBytes)
+    registerTool("getKB", "Get the size of a file in kilobytes (KB).", getKB)
+    registerTool("getMB", "Get the size of a file in megabytes (MB).", getMB)
+    registerTool("getGB", "Get the size of a file in gigabytes (GB).", getGB)
+    registerTool("getTB", "Get the size of a file in terabytes (TB).", getTB)
+    registerTool("fileInBytes", "Convert a file to bytes.", fileInBytes)
+    registerTool("mat_create", "Create a matrix with the specified number of rows and columns.", mat_create)
+    registerTool("mat_create_scaled", "Create a random matrix in [-limit, limit].", mat_create_scaled)
+    registerTool("mat_transpose", "Transpose a matrix.", mat_transpose)
+    registerTool("mat_dot", "Perform matrix multiplication (dot product) of two matrices.", mat_dot)
+    registerTool("mat_add", "Add two matrices element-wise.", mat_add)
+    registerTool("mat_sub", "Subtract two matrices element-wise.", mat_sub)
+    registerTool("mat_mul_elements", "Multiply two matrices element-wise.", mat_mul_elements)
+    registerTool("mat_scale", "Scale a matrix by a scalar value.", mat_scale)
+    registerTool("mat_sigmoid", "Apply the sigmoid activation function to each element of a matrix.", mat_sigmoid)
+    registerTool("mat_dsigmoid", "Apply the derivative of the sigmoid function to each element of a matrix.", mat_dsigmoid)
+    registerTool("mat_sum_rows", "Sum the rows of a matrix and return an array containing the sum of each row.", mat_sum_rows)
+    registerTool("mat_mse", "Calculate the mean squared error (MSE) between two matrices.", mat_mse)
+    registerTool("complexNumber", "Create a complex number from real and imaginary parts.", complexNumber)
+    registerTool("complexAdd", "Add two complex numbers.", complexAdd)
+    registerTool("complexSubtract", "Subtract two complex numbers.", complexSubtract)
+    registerTool("complexMultiply", "Multiply two complex numbers.", complexMultiply)
+    registerTool("complexDivide", "Divide two complex numbers.", complexDivide)
+    registerTool("complexMagnitude", "Calculate the magnitude of a complex number.", complexMagnitude)
+    registerTool("complexConjugate", "Calculate the conjugate of a complex number.", complexConjugate)
+    registerTool("relativity", "Calculate the relativistic mass of an object.", relativity)
+    registerTool("gravitationalForce", "Calculate the gravitational force between two objects.", gravitationalForce)
+    registerTool("escapeVelocity", "Calculate the escape velocity of an object.", escapeVelocity)
+    registerTool("orbitalPeriod", "Calculate the orbital period of an object.", orbitalPeriod)
+    registerTool("schwarzschildRadius", "Calculate the Schwarzschild radius of an object.", schwarzschildRadius)
+    registerTool("timeDilation", "Calculate the time dilation of an object.", timeDilation)
+}
+
+export fn tools() {
+    getTools()
+    let _registry = list_tools()
+    return "Math tools - " + str(len(_registry)) + " tools registered.\n" + to_json(tool_refs)
+}

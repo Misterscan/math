@@ -1,0 +1,36 @@
+// Compare savings strategies and create a year-by-year projection.
+allow "../main.sesi" in with {simpleInterest, compoundAmount, continuousCompoundAmount, percentChange, subtract, add}
+allow "money" in with {money}
+
+let principal = 10000
+let annual_rate = 5
+let years = 10
+let compounds_per_year = 12
+
+let simple_total = principal | simpleInterest(annual_rate, years) | add(principal)
+let monthly_total = principal | compoundAmount(annual_rate, compounds_per_year, years)
+let continuous_total = principal | continuousCompoundAmount(annual_rate, years)
+
+let comparison = {
+    "principal": principal,
+    "simpleTotal": simple_total | money,
+    "monthlyCompoundTotal": monthly_total | money,
+    "continuousCompoundTotal": continuous_total | money,
+    "monthlyGain": monthly_total | subtract(principal) | money,
+    "monthlyReturnPercent": principal | percentChange(monthly_total) | money
+}
+
+print "TEN-YEAR GROWTH COMPARISON"
+print comparison | to_json
+
+print "YEAR-BY-YEAR MONTHLY COMPOUNDING"
+for year = 1 to 11 {
+    let balance = principal | compoundAmount(annual_rate, compounds_per_year, year)
+    print "Year" year ":" balance | money
+}
+
+if monthly_total >= 16000 {
+    print "Goal reached: projected balance exceeds 16,000."
+} else {
+    print "Goal not reached: adjust the contribution, rate, or time horizon."
+}

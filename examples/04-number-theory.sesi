@@ -1,0 +1,29 @@
+// Explore primes, factors, divisors, coprimes, and selection counts.
+allow "../main.sesi" in with {isPrime, primeFactors, divisors, totient, gcd, lcm, combinations}
+
+let primes = []
+for candidate = 2 to 51 {
+    if candidate | isPrime {
+        primes | push(candidate)
+    }
+}
+
+let target = 84
+let target_factors = target | primeFactors
+let target_divisors = target | divisors
+
+print "NUMBER THEORY REPORT"
+print "Primes from 2 through 50:" primes
+print "Prime factors of" target ":" target_factors
+print "Positive divisors of" target ":" target_divisors
+print "Integers coprime with" target ":" target | totient
+
+let first_period = 18
+let second_period = 24
+print "Events repeat together every" first_period | lcm(second_period) "units."
+print "Their greatest shared interval is" first_period | gcd(second_period) "units."
+
+let team_size = 5
+let available_people = 12
+let possible_teams = available_people | combinations(team_size)
+print "Ways to choose" team_size "people from" available_people ":" possible_teams
