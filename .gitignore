@@ -5,3 +5,5 @@ dist/
 .sesi_cache.json
 getting-started
 helpers/*-*
+sesi_modules
+sesi.json

@@ -20,8 +20,8 @@ let model_report = {
     "meanSquaredError": error
 }
 
-print "LINEAR MODEL"
-print model_report | to_json
+show "LINEAR MODEL"
+show model_report | to_json
 
 // Multiplying by i rotates a complex number 90 degrees counterclockwise.
 let signal = 3 | complexNumber(4)
@@ -36,5 +36,5 @@ let signal_report = {
     "recovered": recovered_signal
 }
 
-print "COMPLEX SIGNAL"
-print signal_report | to_json
+show "COMPLEX SIGNAL"
+show signal_report | to_json

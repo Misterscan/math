@@ -28,11 +28,11 @@ let site_plan = {
     "pathYIntercept": path_line.yIntercept
 }
 
-print "SITE PLAN"
-print site_plan | to_json
+show "SITE PLAN"
+show site_plan | to_json
 
 if usable_area >= 925 {
-    print "Decision: the plan meets the 925-square-unit usable-area requirement."
+    show "Decision: the plan meets the 925-square-unit usable-area requirement."
 } else {
-    print "Decision: revise the garden or lot dimensions."
+    show "Decision: revise the garden or lot dimensions."
 }

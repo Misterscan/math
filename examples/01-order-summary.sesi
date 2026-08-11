@@ -24,12 +24,12 @@ let summary = {
     "total": total | money
 }
 
-print "ORDER SUMMARY"
-print summary | to_json
+show "ORDER SUMMARY"
+show summary | to_json
 
 if total <= spending_limit {
-    print "Approved: order is within the" spending_limit "budget."
+    show "Approved: order is within the" spending_limit "budget."
 } else {
     let over_budget = total | subtract(spending_limit) | money
-    print "Review required: order is over budget by" over_budget
+    show "Review required: order is over budget by" over_budget
 }

@@ -20,17 +20,17 @@ let comparison = {
     "monthlyReturnPercent": principal | percentChange(monthly_total) | money
 }
 
-print "TEN-YEAR GROWTH COMPARISON"
-print comparison | to_json
+show "TEN-YEAR GROWTH COMPARISON"
+show comparison | to_json
 
-print "YEAR-BY-YEAR MONTHLY COMPOUNDING"
+show "YEAR-BY-YEAR MONTHLY COMPOUNDING"
 for year = 1 to 11 {
     let balance = principal | compoundAmount(annual_rate, compounds_per_year, year)
-    print "Year" year ":" balance | money
+    show "Year" year ":" balance | money
 }
 
 if monthly_total >= 16000 {
-    print "Goal reached: projected balance exceeds 16,000."
+    show "Goal reached: projected balance exceeds 16,000."
 } else {
-    print "Goal not reached: adjust the contribution, rate, or time horizon."
+    show "Goal not reached: adjust the contribution, rate, or time horizon."
 }

@@ -5,6 +5,9 @@
   "license": "MIT",
   "author": "Misterscan",
   "private": true,
+  "bin": {
+    "sesi": "@misterscan/sesi"
+  },
   "scripts": {
     "sesi": "sesi --cli -l",
     "eval": "sesi -e",

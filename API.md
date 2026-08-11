@@ -7,7 +7,7 @@ Public API reference for the 180 symbols exported by [`main.sesi`](main.sesi).
 Import the module as a namespace:
 
 ```sesi
-allow "math" in with Math
+allow "math" in as Math
 
 let result = Math.power(2, 8)
 ```

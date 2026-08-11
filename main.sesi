@@ -10,9 +10,9 @@
     Feel free to extend this library with additional mathematical functions as required.
     Note: Some functions may require additional error handling for edge cases.
 */
-allow "std/math" in with Math
-allow "helpers/safe" in with Safe
-allow "std/base64" in with Base64
+allow "std/math" in as Math
+allow "helpers/safe" in as Safe
+allow "std/base64" in as Base64
 allow "std/terminal" in with {color}
 
 // Basic math
@@ -119,10 +119,10 @@ export fn multiply(a: any, b: any) -> number {
     return n(a) * n(b)
 }
 
-// Divide two numbers and return the result. If the divisor is zero, print an error message and return 0.
+// Divide two numbers and return the result. If the divisor is zero, show an error message and return 0.
 export fn divide(a: any, b: any) -> number {
     if n(b) == 0 {
-        print color("Error: Division by zero", "red")
+        show color("Error: Division by zero", "red")
         return 0
     }
     return n(a) / n(b)
@@ -138,10 +138,10 @@ export fn cube(a: any) -> number {
     return n(a) * n(a) * n(a)
 }
 
-// Calculate the square root of a number and return the result. If the number is negative, print an error message and return 0.
+// Calculate the square root of a number and return the result. If the number is negative, show an error message and return 0.
 export fn square_root(a: any) -> number {
     if n(a) < 0 {
-        print color("Error: Cannot compute square root of negative number", "red")
+        show color("Error: Cannot compute square root of negative number", "red")
         return 0
     }
     return Math.sqrt(n(a))
@@ -156,11 +156,11 @@ export fn exponent(base: any, exp: any) -> number {
     return Math.pow(n(base), n(exp))
 }
 
-// Calculate the factorial of a number. If the number is negative, print an error message and return 0.
+// Calculate the factorial of a number. If the number is negative, show an error message and return 0.
 export fn factor(n_val: any) -> number {
     let val = n(n_val)
     if val < 0 {
-        print color("Error: Factorial of negative number is undefined", "red")
+        show color("Error: Factorial of negative number is undefined", "red")
         return 0
     }
     if val == 0 {
@@ -212,10 +212,10 @@ export fn rad(degrees: any) -> number {
 
 // Logarithmic functions
 
-// Return the natural logarithm (base e) of a number. If the number is less than or equal to zero, print an error message and return 0.
+// Return the natural logarithm (base e) of a number. If the number is less than or equal to zero, show an error message and return 0.
 export fn log(value: any) -> number {
     if n(value) <= 0 {
-        print color("Error: Cannot compute logarithm of non-positive number", "red")
+        show color("Error: Cannot compute logarithm of non-positive number", "red")
         return 0
     }
     return Math.log(n(value))
@@ -232,19 +232,19 @@ export fn accumulate(arr: array) -> number {
     return sum
 }
 
-// Calculate the mean (average) of an array of numbers. If the array is empty, print an error message and return 0.
+// Calculate the mean (average) of an array of numbers. If the array is empty, show an error message and return 0.
 export fn mean(arr: array) -> number {
     if len(arr) == 0 {
-        print color("Error: Cannot compute mean of empty array", "red")
+        show color("Error: Cannot compute mean of empty array", "red")
         return 0
     }
     return accumulate(arr) / len(arr)
 }
 
-// Calculate the median of an array of numbers. If the array is empty, print an error message and return 0.
+// Calculate the median of an array of numbers. If the array is empty, show an error message and return 0.
 export fn median(arr: array) -> number {
     if len(arr) == 0 {
-        print color("Error: Cannot compute median of empty array", "red")
+        show color("Error: Cannot compute median of empty array", "red")
         return 0
     }
     let sorted = sort(arr)
@@ -256,10 +256,10 @@ export fn median(arr: array) -> number {
     }
 }
 
-// Calculate the mode of an array of numbers. If the array is empty, print an error message and return 0.
+// Calculate the mode of an array of numbers. If the array is empty, show an error message and return 0.
 export fn mode(arr: array) -> number {
     if len(arr) == 0 {
-        print color("Error: Cannot compute mode of empty array", "red")
+        show color("Error: Cannot compute mode of empty array", "red")
         return 0
     }
     let frequency = {}
@@ -289,10 +289,10 @@ export fn mode(arr: array) -> number {
     return n(modeValue)
 }
 
-// Calculate the minimum value in an array of numbers. If the array is empty, print an error message and return 0.
+// Calculate the minimum value in an array of numbers. If the array is empty, show an error message and return 0.
 export fn min(arr: array) -> number {
     if len(arr) == 0 {
-        print color("Error: Cannot compute min of empty array", "red")
+        show color("Error: Cannot compute min of empty array", "red")
         return 0
     }
     let min_val = arr[0]
@@ -306,10 +306,10 @@ export fn min(arr: array) -> number {
     return min_val
 }
 
-// Calculate the maximum value in an array of numbers. If the array is empty, print an error message and return 0.
+// Calculate the maximum value in an array of numbers. If the array is empty, show an error message and return 0.
 export fn max(arr: array) -> number {
     if len(arr) == 0 {
-        print color("Error: Cannot compute max of empty array", "red")
+        show color("Error: Cannot compute max of empty array", "red")
         return 0
     }
     let max_val = arr[0]
@@ -323,30 +323,30 @@ export fn max(arr: array) -> number {
     return max_val
 }
 
-// Calculate the range (max - min) of an array of numbers. If the array is empty, print an error message and return 0.
+// Calculate the range (max - min) of an array of numbers. If the array is empty, show an error message and return 0.
 export fn range(arr: array) -> number {
     if len(arr) == 0 {
-        print color("Error: Cannot compute range of empty array", "red")
+        show color("Error: Cannot compute range of empty array", "red")
         return 0
     }
     return max(arr) - min(arr)
 }
 
-// Calculate the modulus of two numbers. If the divisor is zero, print an error message and return 0.
+// Calculate the modulus of two numbers. If the divisor is zero, show an error message and return 0.
 export fn mod(a: any, b: any) -> number {
     if n(b) == 0 {
-        print color("Error: Modulus by zero", "red")
+        show color("Error: Modulus by zero", "red")
         return 0
     }
     return n(a) % n(b)
 }
 
-// Calculate the greatest common divisor (GCD) of two numbers using the Euclidean algorithm. If either number is negative, print an error message and return 0.
+// Calculate the greatest common divisor (GCD) of two numbers using the Euclidean algorithm. If either number is negative, show an error message and return 0.
 export fn gcd(a: any, b: any) -> number {
     let num_a = abs(n(a))
     let num_b = abs(n(b))
     if num_a == 0 && num_b == 0 {
-        print color("Error: GCD of zero is undefined", "red")
+        show color("Error: GCD of zero is undefined", "red")
         return 0
     }
     while num_b != 0 {
@@ -416,7 +416,7 @@ export fn lerp(start: any, end: any, t: any) -> number {
 // Find the interpolation parameter of value within the interval [start, end].
 export fn inverseLerp(start: any, end: any, value: any) -> number {
     if n(start) == n(end) {
-        print color("Error: Cannot inverse-lerp over a zero-width interval", "red")
+        show color("Error: Cannot inverse-lerp over a zero-width interval", "red")
         return 0
     }
     return (n(value) - n(start)) / (n(end) - n(start))
@@ -430,7 +430,7 @@ export fn mapRange(value: any, inMin: any, inMax: any, outMin: any, outMax: any)
 // Calculate percentage change from an old value to a new value.
 export fn percentChange(oldValue: any, newValue: any) -> number {
     if n(oldValue) == 0 {
-        print color("Error: Percentage change is undefined from a zero baseline", "red")
+        show color("Error: Percentage change is undefined from a zero baseline", "red")
         return 0
     }
     return ((n(newValue) - n(oldValue)) / abs(n(oldValue))) * 100
@@ -441,12 +441,12 @@ export fn nthRoot(value: any, degree: any) -> number {
     let val = n(value)
     let root = n(degree)
     if root == 0 {
-        print color("Error: Zeroth root is undefined", "red")
+        show color("Error: Zeroth root is undefined", "red")
         return 0
     }
     if val < 0 {
         if !isInteger(root) || isEven(root) {
-            print color("Error: Negative values require an odd integer root", "red")
+            show color("Error: Negative values require an odd integer root", "red")
             return 0
         }
         return 0 - power(abs(val), 1 / root)
@@ -463,7 +463,7 @@ export fn cubeRoot(value: any) -> number {
 export fn sec(angle: any) -> number {
     let denominator = cos(angle)
     if approxEqual(denominator, 0, epsilon) {
-        print color("Error: Secant is undefined where cosine is zero", "red")
+        show color("Error: Secant is undefined where cosine is zero", "red")
         return 0
     }
     return 1 / denominator
@@ -472,7 +472,7 @@ export fn sec(angle: any) -> number {
 export fn csc(angle: any) -> number {
     let denominator = sin(angle)
     if approxEqual(denominator, 0, epsilon) {
-        print color("Error: Cosecant is undefined where sine is zero", "red")
+        show color("Error: Cosecant is undefined where sine is zero", "red")
         return 0
     }
     return 1 / denominator
@@ -481,7 +481,7 @@ export fn csc(angle: any) -> number {
 export fn cot(angle: any) -> number {
     let denominator = tan(angle)
     if approxEqual(denominator, 0, epsilon) {
-        print color("Error: Cotangent is undefined where tangent is zero", "red")
+        show color("Error: Cotangent is undefined where tangent is zero", "red")
         return 0
     }
     return 1 / denominator
@@ -502,7 +502,7 @@ export fn tanh(value: any) -> number {
 // Logarithms in arbitrary and commonly used bases.
 export fn logBase(value: any, base: any) -> number {
     if n(value) <= 0 || n(base) <= 0 || n(base) == 1 {
-        print color("Error: Logarithm requires value > 0, base > 0, and base != 1", "red")
+        show color("Error: Logarithm requires value > 0, base > 0, and base != 1", "red")
         return 0
     }
     return log(value) / log(base)
@@ -580,7 +580,7 @@ export fn divisors(value: any) -> array {
     let val = abs(trunc(value))
     let result = []
     if val == 0 {
-        print color("Error: Zero has infinitely many divisors", "red")
+        show color("Error: Zero has infinitely many divisors", "red")
         return result
     }
     let candidate = 1
@@ -615,7 +615,7 @@ export fn permutations(total: any, selected: any) -> number {
     let totalN = n(total)
     let selectedN = n(selected)
     if !isInteger(totalN) || !isInteger(selectedN) || totalN < 0 || selectedN < 0 || selectedN > totalN {
-        print color("Error: Permutations require integers with 0 <= selected <= total", "red")
+        show color("Error: Permutations require integers with 0 <= selected <= total", "red")
         return 0
     }
     let result = 1
@@ -632,7 +632,7 @@ export fn combinations(total: any, selected: any) -> number {
     let totalN = n(total)
     let selectedN = n(selected)
     if !isInteger(totalN) || !isInteger(selectedN) || totalN < 0 || selectedN < 0 || selectedN > totalN {
-        print color("Error: Combinations require integers with 0 <= selected <= total", "red")
+        show color("Error: Combinations require integers with 0 <= selected <= total", "red")
         return 0
     }
     if selectedN > totalN - selectedN {
@@ -652,7 +652,7 @@ export fn combinations(total: any, selected: any) -> number {
 export fn fibonacci(index: any) -> number {
     let target = n(index)
     if !isInteger(target) || target < 0 {
-        print color("Error: Fibonacci index must be a non-negative integer", "red")
+        show color("Error: Fibonacci index must be a non-negative integer", "red")
         return 0
     }
     let previous = 0
@@ -669,7 +669,7 @@ export fn fibonacci(index: any) -> number {
 
 export fn arithmeticTerm(first: any, difference: any, index: any) -> number {
     if n(index) < 1 || !isInteger(index) {
-        print color("Error: Sequence index must be a positive integer", "red")
+        show color("Error: Sequence index must be a positive integer", "red")
         return 0
     }
     return n(first) + (n(index) - 1) * n(difference)
@@ -677,7 +677,7 @@ export fn arithmeticTerm(first: any, difference: any, index: any) -> number {
 
 export fn arithmeticSum(first: any, difference: any, terms: any) -> number {
     if n(terms) < 0 || !isInteger(terms) {
-        print color("Error: Number of terms must be a non-negative integer", "red")
+        show color("Error: Number of terms must be a non-negative integer", "red")
         return 0
     }
     return n(terms) * (2 * n(first) + (n(terms) - 1) * n(difference)) / 2
@@ -685,7 +685,7 @@ export fn arithmeticSum(first: any, difference: any, terms: any) -> number {
 
 export fn geometricTerm(first: any, ratio: any, index: any) -> number {
     if n(index) < 1 || !isInteger(index) {
-        print color("Error: Sequence index must be a positive integer", "red")
+        show color("Error: Sequence index must be a positive integer", "red")
         return 0
     }
     return n(first) * power(n(ratio), n(index) - 1)
@@ -693,7 +693,7 @@ export fn geometricTerm(first: any, ratio: any, index: any) -> number {
 
 export fn geometricSum(first: any, ratio: any, terms: any) -> number {
     if n(terms) < 0 || !isInteger(terms) {
-        print color("Error: Number of terms must be a non-negative integer", "red")
+        show color("Error: Number of terms must be a non-negative integer", "red")
         return 0
     }
     if n(ratio) == 1 {
@@ -717,7 +717,7 @@ export fn product(arr: array) -> number {
 // Population variance (divides by N).
 export fn variance(arr: array) -> number {
     if len(arr) == 0 {
-        print color("Error: Cannot compute variance of empty array", "red")
+        show color("Error: Cannot compute variance of empty array", "red")
         return 0
     }
     let center = mean(arr)
@@ -733,7 +733,7 @@ export fn variance(arr: array) -> number {
 // Sample variance (divides by N - 1).
 export fn sampleVariance(arr: array) -> number {
     if len(arr) < 2 {
-        print color("Error: Sample variance requires at least two values", "red")
+        show color("Error: Sample variance requires at least two values", "red")
         return 0
     }
     return variance(arr) * len(arr) / (len(arr) - 1)
@@ -750,11 +750,11 @@ export fn sampleStandardDeviation(arr: array) -> number {
 // Return a percentile using linear interpolation between adjacent sorted values.
 export fn percentile(arr: array, percent: any) -> number {
     if len(arr) == 0 {
-        print color("Error: Cannot compute percentile of empty array", "red")
+        show color("Error: Cannot compute percentile of empty array", "red")
         return 0
     }
     if n(percent) < 0 || n(percent) > 100 {
-        print color("Error: Percentile must be between 0 and 100", "red")
+        show color("Error: Percentile must be between 0 and 100", "red")
         return 0
     }
     let sorted = sort(arr)
@@ -769,7 +769,7 @@ export fn percentile(arr: array, percent: any) -> number {
 
 export fn weightedMean(values: array, weights: array) -> number {
     if len(values) == 0 || len(values) != len(weights) {
-        print color("Error: Values and weights must be non-empty arrays of equal length", "red")
+        show color("Error: Values and weights must be non-empty arrays of equal length", "red")
         return 0
     }
     let weightedTotal = 0
@@ -781,7 +781,7 @@ export fn weightedMean(values: array, weights: array) -> number {
         i = i + 1
     }
     if weightTotal == 0 {
-        print color("Error: Weight total cannot be zero", "red")
+        show color("Error: Weight total cannot be zero", "red")
         return 0
     }
     return weightedTotal / weightTotal
@@ -790,7 +790,7 @@ export fn weightedMean(values: array, weights: array) -> number {
 // Population covariance of two equal-length datasets.
 export fn covariance(a: array, b: array) -> number {
     if len(a) == 0 || len(a) != len(b) {
-        print color("Error: Covariance requires non-empty arrays of equal length", "red")
+        show color("Error: Covariance requires non-empty arrays of equal length", "red")
         return 0
     }
     let meanA = mean(a)
@@ -807,12 +807,12 @@ export fn covariance(a: array, b: array) -> number {
 // Pearson correlation coefficient in the interval [-1, 1].
 export fn correlation(a: array, b: array) -> number {
     if len(a) == 0 || len(a) != len(b) {
-        print color("Error: Correlation requires non-empty arrays of equal length", "red")
+        show color("Error: Correlation requires non-empty arrays of equal length", "red")
         return 0
     }
     let spread = standardDeviation(a) * standardDeviation(b)
     if spread == 0 {
-        print color("Error: Correlation is undefined for a constant dataset", "red")
+        show color("Error: Correlation is undefined for a constant dataset", "red")
         return 0
     }
     return covariance(a, b) / spread
@@ -831,7 +831,7 @@ export fn quadraticRoots(a: any, b: any, c: any) -> array {
     let coefficientC = n(c)
     if coefficientA == 0 {
         if coefficientB == 0 {
-            print color("Error: Equation has no unique solution", "red")
+            show color("Error: Equation has no unique solution", "red")
             return []
         }
         return [(0 - coefficientC) / coefficientB]
@@ -887,7 +887,7 @@ export fn simpleInterest(principal: any, annualRate: any, years: any) -> number 
 
 export fn compoundAmount(principal: any, annualRate: any, compoundsPerYear: any, years: any) -> number {
     if n(compoundsPerYear) <= 0 {
-        print color("Error: Compounding frequency must be positive", "red")
+        show color("Error: Compounding frequency must be positive", "red")
         return 0
     }
     return n(principal) * power(1 + (n(annualRate) / 100) / n(compoundsPerYear), n(compoundsPerYear) * n(years))
@@ -913,7 +913,7 @@ export fn massEnergy(mass: any) -> number {
 
 export fn gravitationalPotentialEnergy(mass1: any, mass2: any, distanceValue: any) -> number {
     if n(distanceValue) == 0 {
-        print color("Error: Gravitational potential energy is undefined at zero distance", "red")
+        show color("Error: Gravitational potential energy is undefined at zero distance", "red")
         return 0
     }
     return 0 - (gravitationalConstant * n(mass1) * n(mass2)) / n(distanceValue)
@@ -943,7 +943,7 @@ export fn getLocalTax(amount: any, city: string) -> any {
         try {
             localTaxRate = n(model("gemini-3.5-flash-lite") {search, thinking: "medium"} {"What is the local sales tax rate for "city"? Return only the numeric value as a float. Nothing else."})
         } catch {
-            print color("Error: Unable to retrieve local tax rate for " + city, "red")
+            show color("Error: Unable to retrieve local tax rate for " + city, "red")
             return null
         } 
     }
@@ -957,10 +957,10 @@ export fn getTotalWithTax(amount: any, city: string) -> number {
 
 // Graphing and plotting functions
 
-// Calculate the slope of a line given two points (x1, y1) and (x2, y2). If the line is vertical (x1 == x2), print an error message and return null.
+// Calculate the slope of a line given two points (x1, y1) and (x2, y2). If the line is vertical (x1 == x2), show an error message and return null.
 export fn slope(x1: any, y1: any, x2: any, y2: any) -> any {
     if n(x1) == n(x2) {
-        print color("Error: Slope is undefined for vertical line (x1 == x2)", "red")
+        show color("Error: Slope is undefined for vertical line (x1 == x2)", "red")
         return null
     }
     return divide(subtract(n(y2), n(y1)), subtract(n(x2), n(x1)))
@@ -1025,7 +1025,7 @@ export fn trapezoidArea(base1: any, base2: any, height: any) -> number {
 // Calculate the area of a regular polygon given its number of sides and side length.
 export fn regularPolygonArea(sides: any, sideLength: any) -> number {
     if n(sides) < 3 {
-        print color("Error: A polygon must have at least 3 sides", "red")
+        show color("Error: A polygon must have at least 3 sides", "red")
         return 0
     }
     let perimeter = multiply(n(sides), n(sideLength))
@@ -1085,7 +1085,7 @@ export fn decagonArea(side: any) -> number {
 export fn drawSquare(side: any) {
     let s = n(side)
     if s < 1 {
-        print color("Error: Side length must be at least 1", "red")
+        show color("Error: Side length must be at least 1", "red")
         return
     }
     let i = 0
@@ -1096,7 +1096,7 @@ export fn drawSquare(side: any) {
             line = line + "* "
             j = j + 1
         }
-        print line
+        show line
         i = i + 1
     }
 }
@@ -1105,7 +1105,7 @@ export fn drawSquare(side: any) {
 export fn drawTriangle(height: any) {
     let h = n(height)
     if h < 1 {
-        print color("Error: Height must be at least 1", "red")
+        show color("Error: Height must be at least 1", "red")
         return
     }
     let i = 0
@@ -1121,7 +1121,7 @@ export fn drawTriangle(height: any) {
             line = line + "*"
             j = j + 1
         }
-        print line
+        show line
         i = i + 1
     }
 }
@@ -1130,7 +1130,7 @@ export fn drawTriangle(height: any) {
 export fn drawCircle(radius: any) {
     let r = n(radius)
     if r < 1 {
-        print color("Error: Radius must be at least 1", "red")
+        show color("Error: Radius must be at least 1", "red")
         return
     }
     let i = -r
@@ -1145,7 +1145,7 @@ export fn drawCircle(radius: any) {
             }
             j = j + 1
         }
-        print line
+        show line
         i = i + 1
     }
 }
@@ -1155,7 +1155,7 @@ export fn drawRectangle(width: any, height: any) {
     let w = n(width)
     let h = n(height)
     if w < 1 || h < 1 {
-        print color("Error: Width and height must be at least 1", "red")
+        show color("Error: Width and height must be at least 1", "red")
         return
     }
     let i = 0
@@ -1166,7 +1166,7 @@ export fn drawRectangle(width: any, height: any) {
             line = line + "* "
             j = j + 1
         }
-        print line
+        show line
         i = i + 1
     }
 }
@@ -1175,7 +1175,7 @@ export fn drawRectangle(width: any, height: any) {
 export fn drawDiamond(height: any) {
     let h = n(height)
     if h < 1 {
-        print color("Error: Height must be at least 1", "red")
+        show color("Error: Height must be at least 1", "red")
         return
     }
     let i = 0
@@ -1191,7 +1191,7 @@ export fn drawDiamond(height: any) {
             line = line + "*"
             j = j + 1
         }
-        print line
+        show line
         i = i + 1
     }
     i = h - 2
@@ -1207,7 +1207,7 @@ export fn drawDiamond(height: any) {
             line = line + "*"
             j = j + 1
         }
-        print line
+        show line
         i = i - 1
     }
 }
@@ -1217,7 +1217,7 @@ export fn drawParallelogram(width: any, height: any) {
     let w = n(width)
     let h = n(height)
     if w < 1 || h < 1 {
-        print color("Error: Width and height must be at least 1", "red")
+        show color("Error: Width and height must be at least 1", "red")
         return
     }
     let i = 0
@@ -1233,7 +1233,7 @@ export fn drawParallelogram(width: any, height: any) {
             line = line + "* "
             j = j + 1
         }
-        print line
+        show line
         i = i + 1
     }
 }
@@ -1244,7 +1244,7 @@ export fn drawTrapezoid(topWidth: any, bottomWidth: any, height: any) {
     let bw = n(bottomWidth)
     let h = n(height)
     if tw < 1 || bw < 1 || h < 1 {
-        print color("Error: Top width, bottom width, and height must be at least 1", "red")
+        show color("Error: Top width, bottom width, and height must be at least 1", "red")
         return
     }
     let trapSlope = slope(0, tw, h - 1, bw)
@@ -1257,7 +1257,7 @@ export fn drawTrapezoid(topWidth: any, bottomWidth: any, height: any) {
             line = line + "* "
             j = j + 1
         }
-        print line
+        show line
         i = i + 1
     }
 }
@@ -1266,7 +1266,7 @@ export fn drawTrapezoid(topWidth: any, bottomWidth: any, height: any) {
 export fn drawHexagon(side: any) {
     let s = n(side)
     if s < 1 {
-        print color("Error: Side length must be at least 1", "red")
+        show color("Error: Side length must be at least 1", "red")
         return
     }
     // Top expanding section
@@ -1283,7 +1283,7 @@ export fn drawHexagon(side: any) {
             line = line + "*"
             j = j + 1
         }
-        print line
+        show line
         i = i + 1
     }
     // Middle straight section
@@ -1295,7 +1295,7 @@ export fn drawHexagon(side: any) {
             line = line + "*"
             j = j + 1
         }
-        print line
+        show line
         m = m + 1
     }
     // Bottom contracting section
@@ -1312,7 +1312,7 @@ export fn drawHexagon(side: any) {
             line = line + "*"
             j = j + 1
         }
-        print line
+        show line
         i = i - 1
     }
 }
@@ -1321,7 +1321,7 @@ export fn drawHexagon(side: any) {
 export fn drawOctagon(side: any) {
     let s = n(side)
     if s < 1 {
-        print color("Error: Side length must be at least 1", "red")
+        show color("Error: Side length must be at least 1", "red")
         return
     }
     // Top sloped section
@@ -1338,7 +1338,7 @@ export fn drawOctagon(side: any) {
             line = line + "*"
             j = j + 1
         }
-        print line
+        show line
         i = i + 1
     }
     // Middle vertical section (s + 1 rows for octagon)
@@ -1350,7 +1350,7 @@ export fn drawOctagon(side: any) {
             line = line + "*"
             j = j + 1
         }
-        print line
+        show line
         m = m + 1
     }
     // Bottom sloped section
@@ -1367,7 +1367,7 @@ export fn drawOctagon(side: any) {
             line = line + "*"
             j = j + 1
         }
-        print line
+        show line
         i = i - 1
     }
 }
@@ -1376,7 +1376,7 @@ export fn drawOctagon(side: any) {
 export fn drawPentagon(side: any) {
     let s = n(side)
     if s < 1 {
-        print color("Error: Side length must be at least 1", "red")
+        show color("Error: Side length must be at least 1", "red")
         return
     }
     // Top triangular roof section
@@ -1393,7 +1393,7 @@ export fn drawPentagon(side: any) {
             line = line + "*"
             j = j + 1
         }
-        print line
+        show line
         i = i + 1
     }
     // Bottom rectangular base section
@@ -1405,7 +1405,7 @@ export fn drawPentagon(side: any) {
             line = line + "*"
             j = j + 1
         }
-        print line
+        show line
         b = b + 1
     }
 }
@@ -1414,7 +1414,7 @@ export fn drawPentagon(side: any) {
 export fn drawHeptagon(side: any) {
     let s = n(side)
     if s < 1 {
-        print color("Error: Side length must be at least 1", "red")
+        show color("Error: Side length must be at least 1", "red")
         return
     }
     // Top triangular roof section
@@ -1431,7 +1431,7 @@ export fn drawHeptagon(side: any) {
             line = line + "*"
             j = j + 1
         }
-        print line
+        show line
         i = i + 1
     }
     // Middle expanding shoulders section
@@ -1448,7 +1448,7 @@ export fn drawHeptagon(side: any) {
             line = line + "*"
             j = j + 1
         }
-        print line
+        show line
         m = m + 1
     }
     // Bottom straight base section
@@ -1460,7 +1460,7 @@ export fn drawHeptagon(side: any) {
             line = line + "*"
             j = j + 1
         }
-        print line
+        show line
         b = b + 1
     }
 }
@@ -1548,7 +1548,7 @@ export fn fileInBytes(file: any) -> any {
         let fileSize = len(fileBytes)
         return fileBytes + "\n\nFile size in bytes: " + str(fileSize) + " B"
     } catch (e) {
-        print color("Error reading file: " + str(e), "red")
+        show color("Error reading file: " + str(e), "red")
         return []
     }
 }
@@ -1699,7 +1699,7 @@ export fn relativity(mass: any, velocity: any) -> number {
     let c = 299792458 // Speed of light in m/s
     let v = n(velocity)
     if v >= c {
-        print color("Error: Velocity must be less than the speed of light.", "red")
+        show color("Error: Velocity must be less than the speed of light.", "red")
         return 0
     }
     return divide(n(mass), square_root(subtract(1, divide(square(v), square(c)))))
@@ -1735,7 +1735,7 @@ export fn timeDilation(properTime: any, velocity: any) -> number {
     let c = 299792458 // Speed of light in m/s
     let v = n(velocity)
     if v >= c {
-        print color("Error: Velocity must be less than the speed of light.", "red")
+        show color("Error: Velocity must be less than the speed of light.", "red")
         return 0
     }
     return multiply(n(properTime), square_root(subtract(1, divide(square(v), square(c)))))
