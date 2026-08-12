@@ -9,9 +9,9 @@
     "sesi": "@misterscan/sesi"
   },
   "scripts": {
-    "sesi": "sesi --cli -l",
+    "sesi": "sesi -l",
     "eval": "sesi -e",
     "help": "sesi -h",
-    "lint": "sesi --cli bin/lint.sesi"
+    "lint": "sesi bin/lint.sesi"
   }
 }
