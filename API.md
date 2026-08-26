@@ -1,6 +1,6 @@
 # Sesi Math API
 
-Public API reference for the 180 symbols exported by [`main.sesi`](main.sesi).
+Public API reference for the 195 symbols exported by [`main.sesi`](main.sesi).
 
 ## Importing
 
@@ -15,7 +15,7 @@ let result = Math.power(2, 8)
 Import selected symbols:
 
 ```sesi
-allow "math" in with {power, square_root, PI}
+allow "math" in with {power, square_root, pi}
 
 let result = power(2, 8)
 ```
@@ -24,16 +24,19 @@ let result = power(2, 8)
 
 | Export                  | Type or signature         | Description                                    |
 | ----------------------- | ------------------------- | ---------------------------------------------- |
-| `infinity`              | `number`                  | Positive infinity.                             |
+| `INFINITY`              | `number`                  | Positive infinity.                             |
 | `negInfinity`           | `number`                  | Negative infinity.                             |
 | `NaN`                   | `number`                  | Not-a-number value.                            |
-| `PI`                    | `number`                  | Pi, approximately `3.14159`.                   |
-| `E`                     | `number`                  | Euler's number, approximately `2.71828`.       |
-| `tau`                   | `number`                  | One full turn in radians: `2 * PI`.            |
+| `pi`                    | `number`                  | Pi, approximately `3.14159`.                   |
+| `e`                     | `number`                  | Euler's number, approximately `2.71828`.       |
+| `tau`                   | `number`                  | One full turn in radians: `2 * pi`.            |
 | `phi`                   | `number`                  | Golden ratio.                                  |
 | `sqrt2`                 | `number`                  | Square root of two.                            |
+| `sqrt1_2`               | `number`                  | Square root of one half.                       |
 | `ln2`                   | `number`                  | Natural logarithm of two.                      |
 | `ln10`                  | `number`                  | Natural logarithm of ten.                      |
+| `log2e`                 | `number`                  | Base-2 logarithm of Euler's number.            |
+| `log10e`                | `number`                  | Base-10 logarithm of Euler's number.           |
 | `epsilon`               | `number`                  | Default comparison scale: `0.000000000001`.    |
 | `speedOfLight`          | `number`                  | Speed of light in vacuum in metres per second. |
 | `gravitationalConstant` | `number`                  | Gravitational constant in `m³ kg⁻¹ s⁻²`.       |
@@ -70,13 +73,17 @@ let result = power(2, 8)
 | `power`          | `power(a: any, b: any) -> number`         | Raises `a` to power `b`.                                                  |
 | `exponent`       | `exponent(base: any, exp: any) -> number` | Alias-style exponentiation helper equivalent to `power`.                  |
 | `factor`         | `factor(n_val: any) -> number`            | Returns the factorial; negative inputs print an error and return `0`.     |
-| `exp`            | `exp(value: any) -> number`               | Returns `E` raised to `value`.                                            |
+| `exp`            | `exp(value: any) -> number`               | Returns `e` raised to `value`.                                            |
+| `expm1`          | `expm1(value: any) -> number`             | Returns `e` raised to `value`, minus one, accurately for small values.    |
 | `abs`            | `abs(value: any) -> number`               | Returns the absolute value.                                               |
 | `mod`            | `mod(a: any, b: any) -> number`           | Returns the remainder of `a / b`; zero divisor returns `0` with an error. |
 | `round`          | `round(value: any) -> number`             | Rounds to the nearest integer, with halves away from zero.                |
 | `sign`           | `sign(value: any) -> number`              | Returns `-1`, `0`, or `1` according to the value's sign.                  |
 | `trunc`          | `trunc(value: any) -> number`             | Removes the fractional component by rounding toward zero.                 |
 | `fractionalPart` | `fractionalPart(value: any) -> number`    | Returns the signed fractional component.                                  |
+| `clz32`          | `clz32(value: any) -> number`             | Counts leading zero bits in the value's 32-bit representation.            |
+| `imul`           | `imul(a: any, b: any) -> number`          | Multiplies two values using 32-bit integer arithmetic.                    |
+| `fround`         | `fround(value: any) -> number`            | Rounds to the nearest 32-bit single-precision float.                      |
 
 ## Numeric mapping and comparison
 
@@ -90,6 +97,7 @@ let result = power(2, 8)
 | `percentChange` | `percentChange(oldValue: any, newValue: any) -> number`                            | Returns percentage change; a zero baseline returns `0` with an error.                           |
 | `nthRoot`       | `nthRoot(value: any, degree: any) -> number`                                       | Returns a real nth root; invalid roots print an error and return `0`.                           |
 | `cubeRoot`      | `cubeRoot(value: any) -> number`                                                   | Returns the real cube root.                                                                     |
+| `cbrt`          | `cbrt(value: any) -> number`                                                       | Returns the cube root using the native math implementation.                                     |
 
 ## Trigonometry and logarithms
 
@@ -106,6 +114,13 @@ Angles are expressed in radians unless converted with `rad` or `deg`.
 | `sec`     | `sec(angle: any) -> number`                | Returns the secant; undefined points return `0` with an error.                       |
 | `csc`     | `csc(angle: any) -> number`                | Returns the cosecant; undefined points return `0` with an error.                     |
 | `cot`     | `cot(angle: any) -> number`                | Returns the cotangent; undefined points return `0` with an error.                    |
+| `acos`    | `acos(value: any) -> number`               | Returns the arccosine in radians.                                                    |
+| `asin`    | `asin(value: any) -> number`               | Returns the arcsine in radians.                                                      |
+| `atan`    | `atan(value: any) -> number`               | Returns the arctangent in radians.                                                   |
+| `atan2`   | `atan2(y: any, x: any) -> number`          | Returns the quadrant-aware arctangent of `y / x` in radians.                         |
+| `acosh`   | `acosh(value: any) -> number`              | Returns the inverse hyperbolic cosine.                                               |
+| `asinh`   | `asinh(value: any) -> number`              | Returns the inverse hyperbolic sine.                                                 |
+| `atanh`   | `atanh(value: any) -> number`              | Returns the inverse hyperbolic tangent.                                              |
 | `sinh`    | `sinh(value: any) -> number`               | Returns the hyperbolic sine.                                                         |
 | `cosh`    | `cosh(value: any) -> number`               | Returns the hyperbolic cosine.                                                       |
 | `tanh`    | `tanh(value: any) -> number`               | Returns the hyperbolic tangent.                                                      |

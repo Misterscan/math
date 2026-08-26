@@ -3,13 +3,13 @@
 </p>
 
 <p align="center">
-  <img src="assets/badge-sesi.svg" alt="Sesi v1.8.0" height="25">
-  <a href="API.md"><img src="assets/badge-api.svg" alt="API: 180 exports" height="25"></a>
+  <img src="assets/badge-sesi.svg" alt="Sesi v1.9.0" height="25">
+  <a href="API.md"><img src="assets/badge-api.svg" alt="API: 195 exports" height="25"></a>
   <a href="examples"><img src="assets/badge-examples.svg" alt="Examples: 6 workflows" height="25"></a>
   <img src="assets/badge-license.svg" alt="License: MIT" height="25">
 </p>
 
-A general-purpose math library for Sesi. It exports more than 150 helpers for everyday arithmetic, statistics, number theory, geometry, matrices, complex numbers, finance, and physics.
+A general-purpose math library for Sesi. It exports more than 190 helpers for everyday arithmetic, statistics, number theory, geometry, matrices, complex numbers, finance, and physics.
 
 See the complete [`API.md`](API.md) reference for every exported constant and function.
 
@@ -34,10 +34,10 @@ Replace `ref` with the desired branch, tag, or commit. For reproducible builds, 
 Import the complete module under a namespace:
 
 ```sesi
-allow "math" in with Math
+allow "math" in as Math
 
 let roots = Math.quadraticRoots(1, -5, 6)
-print "Solutions to x² - 5x + 6 = 0:" roots
+show "Solutions to x² - 5x + 6 = 0:" roots
 ```
 
 Or import only the exports a script needs:
@@ -48,9 +48,9 @@ allow "math" in with {mean, median, percentile}
 let response_times = [120, 135, 128, 142, 119, 310]
 let p95 = percentile(response_times, 95)
 
-print "Median latency:" median(response_times) "ms"
-print "95th percentile:" p95 "ms"
-print "Mean latency:" mean(response_times) "ms"
+show "Median latency:" median(response_times) "ms"
+show "95th percentile:" p95 "ms"
+show "Mean latency:" mean(response_times) "ms"
 ```
 
 ## Start with the examples
@@ -93,10 +93,10 @@ The following map helps locate the right part of the API. See [`API.md`](API.md)
 
 | Area                        | Common exports                                                                                                                              |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Constants                   | `PI`, `E`, `tau`, `phi`, `epsilon`, `speedOfLight`, `gravitationalConstant`                                                                 |
-| Arithmetic                  | `add`, `subtract`, `multiply`, `divide`, `square`, `cube`, `power`, `factor`, `abs`, `round`, `clamp`                                       |
-| Numeric mapping             | `lerp`, `inverseLerp`, `mapRange`, `percentChange`, `approxEqual`, `nthRoot`, `cubeRoot`                                                    |
-| Trigonometry and logs       | `sin`, `cos`, `tan`, `sec`, `csc`, `cot`, `rad`, `deg`, `log`, `log2`, `log10`, `logBase`                                                   |
+| Constants                   | `INFINITY`, `NaN`, `pi`, `e`, `tau`, `phi`, `sqrt2`, `sqrt1_2`, `ln2`, `ln10`, `log2e`, `log10e`, `epsilon`, `speedOfLight`, `gravitationalConstant` |
+| Arithmetic                  | `add`, `subtract`, `multiply`, `divide`, `square`, `cube`, `power`, `factor`, `abs`, `round`, `clamp`, `clz32`, `imul`, `fround`            |
+| Numeric mapping             | `lerp`, `inverseLerp`, `mapRange`, `percentChange`, `approxEqual`, `nthRoot`, `cubeRoot`, `cbrt`                                            |
+| Trigonometry and logs       | `sin`, `cos`, `tan`, `sec`, `csc`, `cot`, `acos`, `asin`, `atan`, `atan2`, `acosh`, `asinh`, `atanh`, `rad`, `deg`, `exp`, `expm1`, `log`, `log2`, `log10`, `logBase` |
 | Number theory               | `gcd`, `lcm`, `isPrime`, `primeFactors`, `divisors`, `totient`                                                                              |
 | Combinatorics and sequences | `permutations`, `combinations`, `fibonacci`, `arithmeticTerm`, `arithmeticSum`, `geometricTerm`, `geometricSum`                             |
 | Statistics                  | `mean`, `median`, `mode`, `min`, `max`, `range`, `variance`, `standardDeviation`, `percentile`, `weightedMean`, `covariance`, `correlation` |
@@ -122,14 +122,14 @@ Validate a small expression while developing:
 
 ```bash
 npm run eval '
-allow "./main.sesi" in with Math
-print Math.gcd(84, 30)'
+allow "./main.sesi" in as Math
+show Math.gcd(84, 30)'
 ```
 
 Check a script without executing it:
 
 ```bash
-sesi -c examples/02-analyze-scores.sesi
+npm run check examples/02-analyze-scores.sesi
 ```
 
 Lint a Sesi file:
@@ -141,7 +141,7 @@ npm run lint main.sesi
 Run an example with local file access enabled if your Sesi environment requires it:
 
 ```bash
-sesi --cli -l examples/01-order-summary.sesi
+npm run sesi examples/01-order-summary.sesi
 ```
 
 ## Publishing this library

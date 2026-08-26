@@ -1,6 +1,6 @@
 // Unified access to the money() export in the example scripts
 allow "../main.sesi" in with {multiply, round, divide}
-
+// Converts a number to a monetary value with two decimal places.
 export fn money(value: number) -> number {
     return value | multiply(100) | round | divide(100)
 }

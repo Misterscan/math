@@ -1,6 +1,6 @@
 {
   "name": "@Misterscan/math",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Math library for Sesi.",
   "license": "MIT",
   "author": "Misterscan",
@@ -10,6 +10,7 @@
   },
   "scripts": {
     "sesi": "sesi -l",
+    "check": "sesi -c",
     "eval": "sesi -e",
     "help": "sesi -h",
     "lint": "sesi bin/lint.sesi"
