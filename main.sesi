@@ -19,10 +19,24 @@ allow "std/terminal" in with {color}
 
 // Basic math
 
-// Convert a value to a number, if possible. If the value is not a number, return 0.
-export fn n(value: any) -> number {
-    return num(value)
-}
+/**
+  Converts a value to a number.
+
+  Parameters:
+  - `value`: The value to convert.
+
+  Returns:
+  - The numeric representation of `value`, or `null` if conversion fails.
+
+  Example:
+  ```sesi
+  let numVal = n("42.5")
+  show numVal
+  ```
+  Notes:
+  - Wraps the built-in `num()` function.
+*/
+export fn n(value: any) -> number { return num(value) }
 
 /* Constants and special values */
 // Infinity.
@@ -36,7 +50,7 @@ export let pi = Math.PI
 // Euler's number (e).
 export let e = Math.E
 // Tau (τ).
-export let tau = Math.PI * 2
+export let tau = pi * 2
 // The golden ratio (φ).
 export let phi = (1 + Math.sqrt(5)) / 2
 // The square root of 2.
@@ -58,7 +72,21 @@ export let speedOfLight = 299792458
 // Gravitational constant (G) in m^3 kg^-1 s^-2.
 export let gravitationalConstant = 0.0000000000667430
 
-// Check if a value is NaN (Not a Number).
+/**
+  Checks if a value is NaN (Not a Number).
+
+  Parameters:
+  - `value`: The value to inspect.
+
+  Returns:
+  - `true` if `value` is NaN or cannot be parsed as a number; otherwise `false`.
+
+  Example:
+  ```sesi
+  let check = isNaN("hello")
+  show check
+  ```
+*/
 export fn isNaN(value: any) -> bool {
     if is_null(value) {
         return true
@@ -70,77 +98,293 @@ export fn isNaN(value: any) -> bool {
     return is_null(nVal)
 }
 
-// Get the ceiling value of a number.
+/**
+  Calculates the ceiling of a number.
+
+  Parameters:
+  - `value`: The numeric input value.
+
+  Returns:
+  - The smallest integer greater than or equal to `value`.
+
+  Example:
+  ```sesi
+  let result = ceil(4.2)
+  show result
+  ```
+*/
 export fn ceil(value: any) -> number {
     return Math.ceil(n(value))
 }
 
-// Get the floor value of a number.
+/**
+  Calculates the floor of a number.
+
+  Parameters:
+  - `value`: The numeric input value.
+
+  Returns:
+  - The largest integer less than or equal to `value`.
+
+  Example:
+  ```sesi
+  let result = floor(4.8)
+  show result
+  ```
+*/
 export fn floor(value: any) -> number {
     return Math.floor(n(value))
 }
 
-// Check if a value is an integer.
+/**
+  Checks if a value is an integer.
+
+  Parameters:
+  - `value`: The value to check.
+
+  Returns:
+  - `true` if `value` has no fractional component; otherwise `false`.
+
+  Example:
+  ```sesi
+  let check = isInteger(5.0)
+  show check
+  ```
+*/
 export fn isInteger(value: any) -> bool {
     return n(value) == floor(n(value))
 }
 
-// Check if a value is a float.
+/**
+  Checks if a value is a floating-point number with a fractional part.
+
+  Parameters:
+  - `value`: The value to check.
+
+  Returns:
+  - `true` if `value` has a non-zero fractional part; otherwise `false`.
+
+  Example:
+  ```sesi
+  let check = isFloat(5.25)
+  show check
+  ```
+*/
 export fn isFloat(value: any) -> bool {
     return n(value) != floor(n(value))
 }
 
-// Check if a value is a number.
+/**
+  Checks if a value is of primitive number type.
+
+  Parameters:
+  - `value`: The value to check.
+
+  Returns:
+  - `true` if `value` is a native Sesi number; otherwise `false`.
+
+  Example:
+  ```sesi
+  let check = isNumber(42)
+  show check
+  ```
+*/
 export fn isNumber(value: any) -> bool {
     return is_number(value)
 }
 
-// Check if a value is a positive number.
+/**
+  Checks if a value is a strictly positive number.
+
+  Parameters:
+  - `value`: The value to check.
+
+  Returns:
+  - `true` if `value` is numeric and greater than 0; otherwise `false`.
+
+  Example:
+  ```sesi
+  let check = isPositive(10)
+  show check
+  ```
+*/
 export fn isPositive(value: any) -> bool {
     return isNumber(value) && n(value) > 0
 }
 
-// Check if a value is a negative number.
+/**
+  Checks if a value is a strictly negative number.
+
+  Parameters:
+  - `value`: The value to check.
+
+  Returns:
+  - `true` if `value` is numeric and less than 0; otherwise `false`.
+
+  Example:
+  ```sesi
+  let check = isNegative(-3.14)
+  show check
+  ```
+*/
 export fn isNegative(value: any) -> bool {
     return isNumber(value) && n(value) < 0
 }
 
-// Check if the value is a rational number (i.e., can be expressed as a fraction of two integers).
+/**
+  Checks if a value is a rational, finite number.
+
+  Parameters:
+  - `value`: The value to check.
+
+  Returns:
+  - `true` if `value` is numeric, not NaN, and not infinite; otherwise `false`.
+
+  Example:
+  ```sesi
+  let check = isRational(3.14)
+  show check
+  ```
+*/
 export fn isRational(value: any) -> bool {
     return isNumber(value) && !isNaN(value) && value != INFINITY && value != negInfinity
 }
 
-// Check if the value is an irrational number.
+/**
+  Checks if a value is not a rational finite number.
+
+  Parameters:
+  - `value`: The value to check.
+
+  Returns:
+  - `true` if `value` is non-numeric, NaN, or infinite; otherwise `false`.
+
+  Example:
+  ```sesi
+  let check = isIrrational(0 / 0)
+  show check
+  ```
+*/
 export fn isIrrational(value: any) -> bool {
     return !isRational(value)
 }
 
-// Checks if the value is even.
+/**
+  Checks if an integer value is even.
+
+  Parameters:
+  - `value`: The integer value to check.
+
+  Returns:
+  - `true` if `value` is an integer divisible by 2; otherwise `false`.
+
+  Example:
+  ```sesi
+  let check = isEven(42)
+  show check
+  ```
+*/
 export fn isEven(value: any) -> bool {
     return isInteger(value) && (n(value) % 2 == 0)
 }
 
-// Checks if the value is odd.
+/**
+  Checks if an integer value is odd.
+
+  Parameters:
+  - `value`: The integer value to check.
+
+  Returns:
+  - `true` if `value` is an integer not divisible by 2; otherwise `false`.
+
+  Example:
+  ```sesi
+  let check = isOdd(13)
+  show check
+  ```
+*/
 export fn isOdd(value: any) -> bool {
     return isInteger(value) && (n(value) % 2 != 0)
 }
 
-// Add two numbers and return the result.
+/**
+  Adds two numbers.
+
+  Parameters:
+  - `a`: The first term.
+  - `b`: The second term.
+
+  Returns:
+  - The sum of `a` and `b`.
+
+  Example:
+  ```sesi
+  let result = add(15, 27)
+  show result
+  ```
+*/
 export fn add(a: any, b: any) -> number {
     return n(a) + n(b)
 }
 
-// Subtract two numbers and return the result.
+/**
+  Subtracts the second number from the first.
+
+  Parameters:
+  - `a`: The minuend.
+  - `b`: The subtrahend.
+
+  Returns:
+  - The difference `a - b`.
+
+  Example:
+  ```sesi
+  let result = subtract(100, 42)
+  show result
+  ```
+*/
 export fn subtract(a: any, b: any) -> number {
     return n(a) - n(b)
 }
 
-// Multiply two numbers and return the result.
+/**
+  Multiplies two numbers.
+
+  Parameters:
+  - `a`: The first factor.
+  - `b`: The second factor.
+
+  Returns:
+  - The product of `a` and `b`.
+
+  Example:
+  ```sesi
+  let result = multiply(6, 7)
+  show result
+  ```
+*/
 export fn multiply(a: any, b: any) -> number {
     return n(a) * n(b)
 }
 
-// Divide two numbers and return the result. If the divisor is zero, show an error message and return 0.
+/**
+  Divides the first number by the second.
+
+  Parameters:
+  - `a`: The dividend.
+  - `b`: The divisor.
+
+  Returns:
+  - The quotient `a / b`, or `0` if `b` is 0.
+
+  Example:
+  ```sesi
+  let result = divide(100, 4)
+  show result
+  ```
+  Notes:
+  - Logs a division by zero error via `TERM.error` when `b` is 0.
+*/
 export fn divide(a: any, b: any) -> number {
     if n(b) == 0 {
         TERM.error("Division by zero")
@@ -149,17 +393,61 @@ export fn divide(a: any, b: any) -> number {
     return n(a) / n(b)
 }
 
-// Square a number and return the result.
+/**
+  Calculates the square of a number.
+
+  Parameters:
+  - `a`: The number to square.
+
+  Returns:
+  - The square `a^2`.
+
+  Example:
+  ```sesi
+  let result = square(9)
+  show result
+  ```
+*/
 export fn square(a: any) -> number {
     return n(a) * n(a)
 }
 
-// Cube a number and return the result.
+/**
+  Calculates the cube of a number.
+
+  Parameters:
+  - `a`: The number to cube.
+
+  Returns:
+  - The cube `a^3`.
+
+  Example:
+  ```sesi
+  let result = cube(3)
+  show result
+  ```
+*/
 export fn cube(a: any) -> number {
     return n(a) * n(a) * n(a)
 }
 
-// Calculate the square root of a number and return the result. If the number is negative, show an error message and return 0.
+/**
+  Calculates the square root of a non-negative number.
+
+  Parameters:
+  - `a`: The number to find the square root of.
+
+  Returns:
+  - The square root of `a`, or `0` if `a` is negative.
+
+  Example:
+  ```sesi
+  let result = square_root(144)
+  show result
+  ```
+  Notes:
+  - Emits an error if `a` is negative.
+*/
 export fn square_root(a: any) -> number {
     if n(a) < 0 {
         TERM.error("Cannot compute square root of negative number")
@@ -169,16 +457,61 @@ export fn square_root(a: any) -> number {
 }
 
 /* Power and exponentiation functions */
-// Raise a number to a power and return the result.
+/**
+  Raises a base to a given power.
+
+  Parameters:
+  - `a`: The base number.
+  - `b`: The exponent.
+
+  Returns:
+  - The result of `a^b`.
+
+  Example:
+  ```sesi
+  let result = power(2, 8)
+  show result
+  ```
+*/
 export fn power(a: any, b: any) -> number {
     return Math.pow(n(a), n(b))
 } 
-// For compatibility with other languages, this is the same as power().
+
+/**
+  Calculates base raised to an exponent.
+
+  Parameters:
+  - `base`: The base number.
+  - `exp`: The exponent.
+
+  Returns:
+  - The result of `base^exp`.
+
+  Example:
+  ```sesi
+  let result = exponent(10, 3)
+  show result
+  ```
+*/
 export fn exponent(base: any, exp: any) -> number {
     return Math.pow(n(base), n(exp))
 }
 
-// Calculate the factorial of a number. If the number is negative, show an error message and return 0.
+/**
+  Calculates the factorial of a non-negative integer.
+
+  Parameters:
+  - `n_val`: The non-negative integer.
+
+  Returns:
+  - The factorial `n!`, or `0` if `n_val` is negative.
+
+  Example:
+  ```sesi
+  let result = factor(5)
+  show result
+  ```
+*/
 export fn factor(n_val: any) -> number {
     let val = n(n_val)
     if val < 0 {
@@ -197,44 +530,156 @@ export fn factor(n_val: any) -> number {
     return result
 }
 
-// Return the Euler's number raised to the power of a given number.
+/**
+  Calculates the exponential function e^x.
+
+  Parameters:
+  - `value`: The exponent x.
+
+  Returns:
+  - Euler's number raised to the power of `value`.
+
+  Example:
+  ```sesi
+  let result = exp(1)
+  show result
+  ```
+*/
 export fn exp(value: any) -> number {
     return Math.exp(n(value))
 }
 
-// Return the absolute value of a number.
+/**
+  Calculates the absolute value of a number.
+
+  Parameters:
+  - `value`: The numeric input.
+
+  Returns:
+  - The non-negative magnitude of `value`.
+
+  Example:
+  ```sesi
+  let result = abs(-54.2)
+  show result
+  ```
+*/
 export fn abs(value: any) -> number {
     return Math.abs(n(value))
 }
 
 /* Trigonometric functions */
-// Return the cosine of an angle in radians.
+/**
+  Calculates the cosine of an angle in radians.
+
+  Parameters:
+  - `angle`: The angle in radians.
+
+  Returns:
+  - The cosine value in `[-1, 1]`.
+
+  Example:
+  ```sesi
+  let result = cos(pi)
+  show result
+  ```
+*/
 export fn cos(angle: any) -> number {
     return Math.cos(n(angle))
 }
 
-// Return the sine of an angle in radians.
+/**
+  Calculates the sine of an angle in radians.
+
+  Parameters:
+  - `angle`: The angle in radians.
+
+  Returns:
+  - The sine value in `[-1, 1]`.
+
+  Example:
+  ```sesi
+  let result = sin(pi / 2)
+  show result
+  ```
+*/
 export fn sin(angle: any) -> number {
     return Math.sin(n(angle))
 }
 
-// Return the tangent of an angle in radians.
+/**
+  Calculates the tangent of an angle in radians.
+
+  Parameters:
+  - `angle`: The angle in radians.
+
+  Returns:
+  - The tangent value.
+
+  Example:
+  ```sesi
+  let result = tan(pi / 4)
+  show result
+  ```
+*/
 export fn tan(angle: any) -> number {
     return Math.tan(n(angle))
 }
 
-// Convert radians to degrees.
+/**
+  Converts radians to degrees.
+
+  Parameters:
+  - `radians`: The angle in radians.
+
+  Returns:
+  - The equivalent angle in degrees.
+
+  Example:
+  ```sesi
+  let degVal = deg(pi)
+  show degVal
+  ```
+*/
 export fn deg(radians: any) -> number {
-    return n(radians) * (180 / Math.PI)
+    return n(radians) * (180 / pi)
 }
 
-// Convert degrees to radians.
+/**
+  Converts degrees to radians.
+
+  Parameters:
+  - `degrees`: The angle in degrees.
+
+  Returns:
+  - The equivalent angle in radians.
+
+  Example:
+  ```sesi
+  let radVal = rad(180)
+  show radVal
+  ```
+*/
 export fn rad(degrees: any) -> number {
-    return n(degrees) * (Math.PI / 180)
+    return n(degrees) * (pi / 180)
 }
 
 /* Logarithmic functions */
-// Return the natural logarithm (base e) of a number. If the number is less than or equal to zero, show an error message and return 0.
+/**
+  Calculates the natural logarithm (base e) of a positive number.
+
+  Parameters:
+  - `value`: The positive numeric input.
+
+  Returns:
+  - The natural logarithm `ln(value)`, or `0` if `value <= 0`.
+
+  Example:
+  ```sesi
+  let result = log(e)
+  show result
+  ```
+*/
 export fn log(value: any) -> number {
     if n(value) <= 0 {
         TERM.error("Cannot compute logarithm of non-positive number")
@@ -243,7 +688,21 @@ export fn log(value: any) -> number {
     return Math.log(n(value))
 }
 
-// Accumulate the sum of an array of numbers and return the result.
+/**
+  Sums all numeric elements in an array.
+
+  Parameters:
+  - `arr`: An array of numbers.
+
+  Returns:
+  - The total sum of all elements.
+
+  Example:
+  ```sesi
+  let total = accumulate([10, 20, 30])
+  show total
+  ```
+*/
 export fn accumulate(arr: array) -> number {
     let sum = 0
     let i = 0
@@ -254,7 +713,21 @@ export fn accumulate(arr: array) -> number {
     return sum
 }
 
-// Calculate the mean (average) of an array of numbers. If the array is empty, show an error message and return 0.
+/**
+  Calculates the arithmetic mean (average) of an array of numbers.
+
+  Parameters:
+  - `arr`: An array of numbers.
+
+  Returns:
+  - The mean average, or `0` if the array is empty.
+
+  Example:
+  ```sesi
+  let avg = mean([10, 20, 30, 40])
+  show avg
+  ```
+*/
 export fn mean(arr: array) -> number {
     if len(arr) == 0 {
         TERM.error("Cannot compute mean of empty array")
@@ -263,7 +736,21 @@ export fn mean(arr: array) -> number {
     return accumulate(arr) / len(arr)
 }
 
-// Calculate the median of an array of numbers. If the array is empty, show an error message and return 0.
+/**
+  Calculates the median value of an array of numbers.
+
+  Parameters:
+  - `arr`: An array of numbers.
+
+  Returns:
+  - The median value, or `0` if the array is empty.
+
+  Example:
+  ```sesi
+  let med = median([7, 1, 3, 9, 5])
+  show med
+  ```
+*/
 export fn median(arr: array) -> number {
     if len(arr) == 0 {
         TERM.error("Cannot compute median of empty array")
@@ -278,7 +765,21 @@ export fn median(arr: array) -> number {
     }
 }
 
-// Calculate the mode of an array of numbers. If the array is empty, show an error message and return 0.
+/**
+  Calculates the statistical mode of an array of numbers.
+
+  Parameters:
+  - `arr`: An array of numbers.
+
+  Returns:
+  - The most frequently occurring number, or `0` if the array is empty.
+
+  Example:
+  ```sesi
+  let m = mode([1, 2, 2, 3, 4, 2])
+  show m
+  ```
+*/
 export fn mode(arr: array) -> number {
     if len(arr) == 0 {
         TERM.error("Cannot compute mode of empty array")
@@ -311,7 +812,21 @@ export fn mode(arr: array) -> number {
     return n(modeValue)
 }
 
-// Calculate the minimum value in an array of numbers. If the array is empty, show an error message and return 0.
+/**
+  Finds the minimum value in an array.
+
+  Parameters:
+  - `arr`: An array of numbers.
+
+  Returns:
+  - The smallest number in `arr`, or `0` if the array is empty.
+
+  Example:
+  ```sesi
+  let minVal = min([12, 5, 89, 2])
+  show minVal
+  ```
+*/
 export fn min(arr: array) -> number {
     if len(arr) == 0 {
         TERM.error("Cannot compute min of empty array")
@@ -328,7 +843,21 @@ export fn min(arr: array) -> number {
     return min_val
 }
 
-// Calculate the maximum value in an array of numbers. If the array is empty, show an error message and return 0.
+/**
+  Finds the maximum value in an array.
+
+  Parameters:
+  - `arr`: An array of numbers.
+
+  Returns:
+  - The largest number in `arr`, or `0` if the array is empty.
+
+  Example:
+  ```sesi
+  let maxVal = max([12, 5, 89, 2])
+  show maxVal
+  ```
+*/
 export fn max(arr: array) -> number {
     if len(arr) == 0 {
         TERM.error("Cannot compute max of empty array")
@@ -345,7 +874,21 @@ export fn max(arr: array) -> number {
     return max_val
 }
 
-// Calculate the range (max - min) of an array of numbers. If the array is empty, show an error message and return 0.
+/**
+  Calculates the statistical range (max - min) of an array.
+
+  Parameters:
+  - `arr`: An array of numbers.
+
+  Returns:
+  - The difference between maximum and minimum values, or `0` if the array is empty.
+
+  Example:
+  ```sesi
+  let r = range([10, 2, 35, 8])
+  show r
+  ```
+*/
 export fn range(arr: array) -> number {
     if len(arr) == 0 {
         TERM.error("Cannot compute range of empty array")
@@ -354,7 +897,22 @@ export fn range(arr: array) -> number {
     return max(arr) - min(arr)
 }
 
-// Calculate the modulus of two numbers. If the divisor is zero, show an error message and return 0.
+/**
+  Calculates the modulus (remainder) of two numbers.
+
+  Parameters:
+  - `a`: The dividend.
+  - `b`: The divisor.
+
+  Returns:
+  - The remainder of `a / b`, or `0` if `b` is 0.
+
+  Example:
+  ```sesi
+  let rem = mod(17, 5)
+  show rem
+  ```
+*/
 export fn mod(a: any, b: any) -> number {
     if n(b) == 0 {
         TERM.error("Modulus by zero")
@@ -363,7 +921,22 @@ export fn mod(a: any, b: any) -> number {
     return n(a) % n(b)
 }
 
-// Calculate the greatest common divisor (GCD) of two numbers using the Euclidean algorithm. If either number is negative, show an error message and return 0.
+/**
+  Calculates the greatest common divisor (GCD) of two numbers using the Euclidean algorithm.
+
+  Parameters:
+  - `a`: The first integer.
+  - `b`: The second integer.
+
+  Returns:
+  - The greatest common divisor, or `0` if both inputs are zero.
+
+  Example:
+  ```sesi
+  let divisor = gcd(48, 18)
+  show divisor
+  ```
+*/
 export fn gcd(a: any, b: any) -> number {
     let num_a = abs(n(a))
     let num_b = abs(n(b))
@@ -379,48 +952,183 @@ export fn gcd(a: any, b: any) -> number {
     return num_a
 }
 
-// Calcuate the clamp of a value between a minimum and maximum value. If the value is less than the minimum, return the minimum. If the value is greater than the maximum, return the maximum. Otherwise, return the value.
+/**
+  Clamps a value within an inclusive minimum and maximum interval.
+
+  Parameters:
+  - `value`: The number to restrict.
+  - `min_val`: The lower bound.
+  - `max_val`: The upper bound.
+
+  Returns:
+  - The clamped value within the `[min_val, max_val]` range.
+
+  Example:
+  ```sesi
+  let bounded = clamp(150, 0, 100)
+  show bounded
+  ```
+*/
 export fn clamp(value: any, min_val: any, max_val: any) -> number {
-    if n(value) < n(min_val) {
-        return n(min_val)
-    } else if n(value) > n(max_val) {
-        return n(max_val)
-    }
-    return n(value)
+    return Math.clamp(n(value), n(min_val), n(max_val))
 }
 
-// Round a value to the nearest integer. If the value is exactly halfway between two integers, round away from zero.
+/**
+  Rounds a number to the nearest integer.
+
+  Parameters:
+  - `value`: The number to round.
+
+  Returns:
+  - The nearest integer value.
+
+  Example:
+  ```sesi
+  let r = round(4.6)
+  show r
+  ```
+*/
 export fn round(value: any) -> number {
     return Math.round(n(value))
 }
 
 /* Numeric utilities */
-// Return -1, 0, or 1 according to the sign of a number.
+/**
+  Returns the sign of a number.
+
+  Parameters:
+  - `value`: The number to evaluate.
+
+  Returns:
+  - `1` for positive values, `-1` for negative values, or `0` for zero.
+
+  Example:
+  ```sesi
+  let s = sign(-45)
+  show s
+  ```
+*/
 export fn sign(value: any) -> number {
     return Math.sign(n(value))
 }
 
-// Remove the fractional part of a number by rounding toward zero.
+/**
+  Removes the fractional part of a number by rounding toward zero.
+
+  Parameters:
+  - `value`: The number to truncate.
+
+  Returns:
+  - The integer part of `value`.
+
+  Example:
+  ```sesi
+  let integerPart = trunc(3.89)
+  show integerPart
+  ```
+*/
 export fn trunc(value: any) -> number {
     return Math.trunc(n(value))
 }
 
-// Return the signed fractional part of a number.
+/**
+  Computes a hash value for the given input, optionally using a seed.
+
+  Parameters:
+  - `value`: The value to hash.
+  - `seed`: An optional seed for the hash function.
+
+  Returns:
+  - A numeric hash of the input.
+
+  Example:
+  ```sesi
+  let h = hash("example", 42)
+  show h
+  ```
+*/
+export fn hash(value: any, seed: number = 0) -> number {
+    return Math.hash(value, seed)
+}
+
+/**
+  Returns the signed fractional part of a number.
+
+  Parameters:
+  - `value`: The numeric input.
+
+  Returns:
+  - The fractional portion `value - trunc(value)`.
+
+  Example:
+  ```sesi
+  let fraction = fractionalPart(3.89)
+  show fraction
+  ```
+*/
 export fn fractionalPart(value: any) -> number {
     return n(value) - trunc(value)
 }
 
-// Compare two values using an absolute tolerance.
+/**
+  Compares two numbers within an absolute tolerance threshold.
+
+  Parameters:
+  - `a`: The first number.
+  - `b`: The second number.
+  - `tolerance`: The maximum allowable difference.
+
+  Returns:
+  - `true` if `abs(a - b) <= abs(tolerance)`; otherwise `false`.
+
+  Example:
+  ```sesi
+  let matches = approxEqual(0.1 + 0.2, 0.3, epsilon)
+  show matches
+  ```
+*/
 export fn approxEqual(a: any, b: any, tolerance: any) -> bool {
     return abs(n(a) - n(b)) <= abs(n(tolerance))
 }
 
-// Linearly interpolate between start and end. A t of 0 returns start and 1 returns end.
+/**
+  Performs linear interpolation between two values.
+
+  Parameters:
+  - `start`: The interval start value (when `t = 0`).
+  - `end`: The interval end value (when `t = 1`).
+  - `t`: The interpolation factor.
+
+  Returns:
+  - The interpolated value `Math.lerp(start, end, t)`.
+
+  Example:
+  ```sesi
+  let mid = lerp(10, 20, 0.5)
+  show mid
+  ```
+*/
 export fn lerp(start: any, end: any, t: any) -> number {
-    return n(start) + (n(end) - n(start)) * n(t)
+    return Math.lerp(n(start), n(end), n(t))
 }
 
-// Find the interpolation parameter of value within the interval [start, end].
+/**
+  Calculates the inverse linear interpolation parameter of a value within an interval.
+
+  Parameters:
+  - `start`: The interval start value.
+  - `end`: The interval end value.
+  - `value`: The value to locate within `[start, end]`.
+
+  Returns:
+  - The parameter `t` such that `lerp(start, end, t) == value`, or `0` if `start == end`.
+
+  Example:
+  ```sesi
+  let progress = inverseLerp(100, 200, 150)
+  show progress
+  ```
+*/
 export fn inverseLerp(start: any, end: any, value: any) -> number {
     if n(start) == n(end) {
         TERM.error("Cannot inverse-lerp over a zero-width interval")
@@ -429,12 +1137,45 @@ export fn inverseLerp(start: any, end: any, value: any) -> number {
     return (n(value) - n(start)) / (n(end) - n(start))
 }
 
-// Map a value from one numeric interval to another.
+/**
+  Maps a number from an input range to a target output range.
+
+  Parameters:
+  - `value`: The input value.
+  - `inMin`: The lower bound of the source range.
+  - `inMax`: The upper bound of the source range.
+  - `outMin`: The lower bound of the destination range.
+  - `outMax`: The upper bound of the destination range.
+
+  Returns:
+  - The value remapped into the target interval.
+
+  Example:
+  ```sesi
+  let mapped = mapRange(50, 0, 100, 0, 1)
+  show mapped
+  ```
+*/
 export fn mapRange(value: any, inMin: any, inMax: any, outMin: any, outMax: any) -> number {
     return lerp(outMin, outMax, inverseLerp(inMin, inMax, value))
 }
 
-// Calculate percentage change from an old value to a new value.
+/**
+  Calculates the percentage change between an old value and a new value.
+
+  Parameters:
+  - `oldValue`: The baseline value.
+  - `newValue`: The updated value.
+
+  Returns:
+  - The signed percentage change relative to `oldValue`, or `0` if `oldValue` is 0.
+
+  Example:
+  ```sesi
+  let change = percentChange(50, 75)
+  show change
+  ```
+*/
 export fn percentChange(oldValue: any, newValue: any) -> number {
     if n(oldValue) == 0 {
         TERM.error("Percentage change is undefined from a zero baseline")
@@ -443,7 +1184,24 @@ export fn percentChange(oldValue: any, newValue: any) -> number {
     return ((n(newValue) - n(oldValue)) / abs(n(oldValue))) * 100
 }
 
-// Calculate the real nth root of a value. Negative values require an odd integer degree.
+/**
+  Calculates the real nth root of a value.
+
+  Parameters:
+  - `value`: The radicand.
+  - `degree`: The root degree (index).
+
+  Returns:
+  - The real nth root, or `0` if inputs violate real-valued root definitions.
+
+  Example:
+  ```sesi
+  let rootVal = nthRoot(27, 3)
+  show rootVal
+  ```
+  Notes:
+  - Negative radicands require an odd integer degree.
+*/
 export fn nthRoot(value: any, degree: any) -> number {
     let val = n(value)
     let root = n(degree)
@@ -461,13 +1219,41 @@ export fn nthRoot(value: any, degree: any) -> number {
     return power(val, 1 / root)
 }
 
-// Calculate the cube root of a value.
+/**
+  Calculates the cube root of a value.
+
+  Parameters:
+  - `value`: The numeric input.
+
+  Returns:
+  - The real cube root of `value`.
+
+  Example:
+  ```sesi
+  let cr = cubeRoot(64)
+  show cr
+  ```
+*/
 export fn cubeRoot(value: any) -> number {
     return nthRoot(value, 3)
 }
 
 /* Trigonometric reciprocal and hyperbolic functions */
-// Calculate the secant of an angle (1/cos(angle)).
+/**
+  Calculates the secant of an angle in radians.
+
+  Parameters:
+  - `angle`: The angle in radians.
+
+  Returns:
+  - The secant `1 / cos(angle)`, or `0` if cosine is zero.
+
+  Example:
+  ```sesi
+  let result = sec(0)
+  show result
+  ```
+*/
 export fn sec(angle: any) -> number {
     let denominator = cos(angle)
     if approxEqual(denominator, 0, epsilon) {
@@ -477,7 +1263,21 @@ export fn sec(angle: any) -> number {
     return 1 / denominator
 }
 
-// Calculate the cosecant of an angle (1/sin(angle)).
+/**
+  Calculates the cosecant of an angle in radians.
+
+  Parameters:
+  - `angle`: The angle in radians.
+
+  Returns:
+  - The cosecant `1 / sin(angle)`, or `0` if sine is zero.
+
+  Example:
+  ```sesi
+  let result = csc(pi / 2)
+  show result
+  ```
+*/
 export fn csc(angle: any) -> number {
     let denominator = sin(angle)
     if approxEqual(denominator, 0, epsilon) {
@@ -487,7 +1287,21 @@ export fn csc(angle: any) -> number {
     return 1 / denominator
 }
 
-// Calculate the cotangent of an angle (1/tan(angle)).
+/**
+  Calculates the cotangent of an angle in radians.
+
+  Parameters:
+  - `angle`: The angle in radians.
+
+  Returns:
+  - The cotangent `1 / tan(angle)`, or `0` if tangent is zero.
+
+  Example:
+  ```sesi
+  let result = cot(pi / 4)
+  show result
+  ```
+*/
 export fn cot(angle: any) -> number {
     let denominator = tan(angle)
     if approxEqual(denominator, 0, epsilon) {
@@ -497,83 +1311,309 @@ export fn cot(angle: any) -> number {
     return 1 / denominator
 }
 
-// Calculate the arccosine of a value.
+/**
+  Calculates the arccosine (inverse cosine) of a value.
+
+  Parameters:
+  - `value`: The numeric ratio in `[-1, 1]`.
+
+  Returns:
+  - The angle in radians within `[0, pi]`.
+
+  Example:
+  ```sesi
+  let angle = acos(1)
+  show angle
+  ```
+*/
 export fn acos(value: any) -> number {
     return Math.acos(n(value))
 }
 
-// Calculate the arcsine of a value.
+/**
+  Calculates the arcsine (inverse sine) of a value.
+
+  Parameters:
+  - `value`: The numeric ratio in `[-1, 1]`.
+
+  Returns:
+  - The angle in radians within `[-pi/2, pi/2]`.
+
+  Example:
+  ```sesi
+  let angle = asin(1)
+  show angle
+  ```
+*/
 export fn asin(value: any) -> number {
     return Math.asin(n(value))
 }
 
-// Calculate the arctangent of a value.
+/**
+  Calculates the arctangent (inverse tangent) of a value.
+
+  Parameters:
+  - `value`: The numeric tangent ratio.
+
+  Returns:
+  - The angle in radians within `[-pi/2, pi/2]`.
+
+  Example:
+  ```sesi
+  let angle = atan(1)
+  show angle
+  ```
+*/
 export fn atan(value: any) -> number {
     return Math.atan(n(value))
 }
 
-// Calculate the arctangent of y/x considering the quadrant.
+/**
+  Calculates the four-quadrant inverse tangent `atan2(y, x)`.
+
+  Parameters:
+  - `y`: The y-coordinate.
+  - `x`: The x-coordinate.
+
+  Returns:
+  - The counterclockwise angle in radians from the positive x-axis to `(x, y)` in `[-pi, pi]`.
+
+  Example:
+  ```sesi
+  let theta = atan2(1, 1)
+  show theta
+  ```
+*/
 export fn atan2(y: any, x: any) -> number {
     return Math.atan2(n(y), n(x))
 }
 
-// Calculate the inverse hyperbolic cosine of a value.
+/**
+  Calculates the inverse hyperbolic cosine of a value.
+
+  Parameters:
+  - `value`: A number greater than or equal to 1.
+
+  Returns:
+  - The inverse hyperbolic cosine value.
+
+  Example:
+  ```sesi
+  let result = acosh(2)
+  show result
+  ```
+*/
 export fn acosh(value: any) -> number {
     return Math.acosh(n(value))
 }
 
-// Calculate the inverse hyperbolic sine of a value.
+/**
+  Calculates the inverse hyperbolic sine of a value.
+
+  Parameters:
+  - `value`: The numeric input.
+
+  Returns:
+  - The inverse hyperbolic sine value.
+
+  Example:
+  ```sesi
+  let result = asinh(0)
+  show result
+  ```
+*/
 export fn asinh(value: any) -> number {
     return Math.asinh(n(value))
 }
+/**
+  Calculates the inverse hyperbolic tangent of a value.
 
-// Calculate the inverse hyperbolic tangent of a value.
+  Parameters:
+  - `value`: A number strictly within `(-1, 1)`.
+
+  Returns:
+  - The inverse hyperbolic tangent value.
+
+  Example:
+  ```sesi
+  let result = atanh(0.5)
+  show result
+  ```
+*/
 export fn atanh(value: any) -> number {
     return Math.atanh(n(value))
 }
 
-// Calculate the hyperbolic sine of a value.
+/**
+  Calculates the hyperbolic sine of a value.
+
+  Parameters:
+  - `value`: The numeric input.
+
+  Returns:
+  - The hyperbolic sine value.
+
+  Example:
+  ```sesi
+  let result = sinh(1)
+  show result
+  ```
+*/
 export fn sinh(value: any) -> number {
     return Math.sinh(n(value))
 }
 
-// Calculate the hyperbolic cosine of a value.
+/**
+  Calculates the hyperbolic cosine of a value.
+
+  Parameters:
+  - `value`: The numeric input.
+
+  Returns:
+  - The hyperbolic cosine value.
+
+  Example:
+  ```sesi
+  let result = cosh(0)
+  show result
+  ```
+*/
 export fn cosh(value: any) -> number {
     return Math.cosh(n(value))
 }
 
-// Calculate the hyperbolic tangent of a value.
+/**
+  Calculates the hyperbolic tangent of a value.
+
+  Parameters:
+  - `value`: The numeric input.
+
+  Returns:
+  - The hyperbolic tangent value in `(-1, 1)`.
+
+  Example:
+  ```sesi
+  let result = tanh(1)
+  show result
+  ```
+*/
 export fn tanh(value: any) -> number {
     return Math.tanh(n(value))
 }
 
-// Count the number of leading zero bits in the 32-bit binary representation of a value.
+/**
+  Counts the leading zero bits in the 32-bit binary representation of a number.
+
+  Parameters:
+  - `value`: The numeric input.
+
+  Returns:
+  - An integer in `[0, 32]` denoting the number of leading zero bits.
+
+  Example:
+  ```sesi
+  let zeros = clz32(1)
+  show zeros
+  ```
+*/
 export fn clz32(value: any) -> number {
     return Math.clz32(n(value))
 }
 
-// Perform 32-bit integer multiplication of two values.
+/**
+  Performs C-like 32-bit multiplication of two integers.
+
+  Parameters:
+  - `a`: The first 32-bit integer.
+  - `b`: The second 32-bit integer.
+
+  Returns:
+  - The 32-bit integer product.
+
+  Example:
+  ```sesi
+  let result = imul(0xffffffff, 5)
+  show result
+  ```
+*/
 export fn imul(a: any, b: any) -> number {
     return Math.imul(n(a), n(b))
 }
 
-// Round a value to the nearest 32-bit single precision float.
+/**
+  Rounds a number to the nearest 32-bit single-precision float.
+
+  Parameters:
+  - `value`: The numeric input.
+
+  Returns:
+  - The 32-bit single precision representation.
+
+  Example:
+  ```sesi
+  let f = fround(1.337)
+  show f
+  ```
+*/
 export fn fround(value: any) -> number {
     return Math.fround(n(value))
 }
 
-// Calculate the cube root of a value. Alias for cubeRoot.
+/**
+  Calculates the cube root of a number.
+
+  Parameters:
+  - `value`: The numeric input.
+
+  Returns:
+  - The real cube root.
+
+  Example:
+  ```sesi
+  let result = cbrt(125)
+  show result
+  ```
+*/
 export fn cbrt(value: any) -> number {
     return Math.cbrt(n(value))
 }
 
-// Calculate e^x - 1 accurately for small x.
+/**
+  Calculates e^x - 1 accurately for small values of x.
+
+  Parameters:
+  - `value`: The exponent x.
+
+  Returns:
+  - The value of `e^value - 1`.
+
+  Example:
+  ```sesi
+  let result = expm1(1e-10)
+  show result
+  ```
+*/
 export fn expm1(value: any) -> number {
     return Math.expm1(n(value))
 }
 
 /* Logarithms in arbitrary and commonly used bases. */
-// Calculate the logarithm of a value with an arbitrary base.
+/**
+  Calculates the logarithm of a number in an arbitrary base.
+
+  Parameters:
+  - `value`: The positive argument.
+  - `base`: The positive base (must not equal 1).
+
+  Returns:
+  - The logarithm `log_base(value)`, or `0` if arguments are invalid.
+
+  Example:
+  ```sesi
+  let result = logBase(8, 2)
+  show result
+  ```
+*/
 export fn logBase(value: any, base: any) -> number {
     if n(value) <= 0 || n(base) <= 0 || n(base) == 1 {
         TERM.error("Logarithm requires value > 0, base > 0, and base != 1")
@@ -582,18 +1622,61 @@ export fn logBase(value: any, base: any) -> number {
     return log(value) / log(base)
 }
 
-// Calculate the base-2 logarithm of a value.
+/**
+  Calculates the base-2 logarithm of a number.
+
+  Parameters:
+  - `value`: The positive argument.
+
+  Returns:
+  - The base-2 logarithm.
+
+  Example:
+  ```sesi
+  let result = log2(1024)
+  show result
+  ```
+*/
 export fn log2(value: any) -> number {
     return Math.log2(n(value))
 }
 
-// Calculate the base-10 logarithm of a value.
+/**
+  Calculates the base-10 logarithm of a number.
+
+  Parameters:
+  - `value`: The positive argument.
+
+  Returns:
+  - The base-10 logarithm.
+
+  Example:
+  ```sesi
+  let result = log10(1000)
+  show result
+  ```
+*/
 export fn log10(value: any) -> number {
     return Math.log10(n(value))
 }
 
 /* Number theory and combinatorics */
-// Calculate the least common multiple. lcm(0, b) is 0.
+/**
+  Calculates the least common multiple (LCM) of two integers.
+
+  Parameters:
+  - `a`: The first integer.
+  - `b`: The second integer.
+
+  Returns:
+  - The least common multiple, or `0` if either integer is 0.
+
+  Example:
+  ```sesi
+  let multiple = lcm(12, 18)
+  show multiple
+  ```
+*/
 export fn lcm(a: any, b: any) -> number {
     let numA = trunc(a)
     let numB = trunc(b)
@@ -603,7 +1686,21 @@ export fn lcm(a: any, b: any) -> number {
     return abs((numA / gcd(numA, numB)) * numB)
 }
 
-// Determine whether an integer is prime using trial division up to its square root.
+/**
+  Determines whether an integer is prime via trial division.
+
+  Parameters:
+  - `value`: The integer to evaluate.
+
+  Returns:
+  - `true` if `value` is prime; otherwise `false`.
+
+  Example:
+  ```sesi
+  let check = isPrime(29)
+  show check
+  ```
+*/
 export fn isPrime(value: any) -> bool {
     let val = n(value)
     if !isInteger(val) || val < 2 {
@@ -625,7 +1722,21 @@ export fn isPrime(value: any) -> bool {
     return true
 }
 
-// Return the prime factors of a positive integer, including repetitions.
+/**
+  Computes the prime factors of a positive integer, including multiplicities.
+
+  Parameters:
+  - `value`: The integer to factorize.
+
+  Returns:
+  - An array of prime factors in ascending order.
+
+  Example:
+  ```sesi
+  let factors = primeFactors(60)
+  show factors
+  ```
+*/
 export fn primeFactors(value: any) -> array {
     let val = abs(trunc(value))
     let factors = []
@@ -650,7 +1761,21 @@ export fn primeFactors(value: any) -> array {
     return factors
 }
 
-// Return every positive divisor of an integer in ascending order.
+/**
+  Finds all positive divisors of an integer in ascending order.
+
+  Parameters:
+  - `value`: The integer whose divisors to find.
+
+  Returns:
+  - An array of positive integers that divide `value` evenly, or an empty array if `value` is 0.
+
+  Example:
+  ```sesi
+  let divList = divisors(28)
+  show divList
+  ```
+*/
 export fn divisors(value: any) -> array {
     let val = abs(trunc(value))
     let result = []
@@ -668,7 +1793,21 @@ export fn divisors(value: any) -> array {
     return result
 }
 
-// Euler's totient: count positive integers up to n that are coprime with n.
+/**
+  Calculates Euler's totient function φ(n), counting positive integers up to n coprime with n.
+
+  Parameters:
+  - `value`: The positive integer n.
+
+  Returns:
+  - The count of integers in `1..n` coprime with `n`.
+
+  Example:
+  ```sesi
+  let count = totient(9)
+  show count
+  ```
+*/
 export fn totient(value: any) -> number {
     let val = abs(trunc(value))
     if val == 0 {
@@ -685,7 +1824,22 @@ export fn totient(value: any) -> number {
     return count
 }
 
-// Count ordered selections of r objects from n objects.
+/**
+  Calculates the number of ordered permutations P(n, r).
+
+  Parameters:
+  - `total`: Total number of items n.
+  - `selected`: Number of items to pick r.
+
+  Returns:
+  - The permutation count `n! / (n - r)!`, or `0` for invalid selections.
+
+  Example:
+  ```sesi
+  let ways = permutations(5, 3)
+  show ways
+  ```
+*/
 export fn permutations(total: any, selected: any) -> number {
     let totalN = n(total)
     let selectedN = n(selected)
@@ -702,7 +1856,22 @@ export fn permutations(total: any, selected: any) -> number {
     return result
 }
 
-// Count unordered selections of r objects from n objects.
+/**
+  Calculates the number of unordered combinations C(n, r).
+
+  Parameters:
+  - `total`: Total number of items n.
+  - `selected`: Number of items to pick r.
+
+  Returns:
+  - The combination count `n! / (r! * (n - r)!)`, or `0` for invalid selections.
+
+  Example:
+  ```sesi
+  let ways = combinations(5, 2)
+  show ways
+  ```
+*/
 export fn combinations(total: any, selected: any) -> number {
     let totalN = n(total)
     let selectedN = n(selected)
@@ -723,7 +1892,21 @@ export fn combinations(total: any, selected: any) -> number {
 }
 
 /* Sequences and series */
-// Calculate the nth Fibonacci number.
+/**
+  Calculates the nth Fibonacci number (zero-indexed).
+
+  Parameters:
+  - `index`: The non-negative integer sequence index.
+
+  Returns:
+  - The Fibonacci number at `index`, or `0` for invalid indices.
+
+  Example:
+  ```sesi
+  let fib = fibonacci(10)
+  show fib
+  ```
+*/
 export fn fibonacci(index: any) -> number {
     let target = n(index)
     if !isInteger(target) || target < 0 {
@@ -742,7 +1925,23 @@ export fn fibonacci(index: any) -> number {
     return previous
 }
 
-// Calculate the nth term of an arithmetic sequence.
+/**
+  Calculates the nth term of an arithmetic progression.
+
+  Parameters:
+  - `first`: The initial term a_1.
+  - `difference`: The common difference d.
+  - `index`: The 1-based term index n.
+
+  Returns:
+  - The nth term `first + (index - 1) * difference`, or `0` for non-positive indices.
+
+  Example:
+  ```sesi
+  let term = arithmeticTerm(2, 3, 5)
+  show term
+  ```
+*/
 export fn arithmeticTerm(first: any, difference: any, index: any) -> number {
     if n(index) < 1 || !isInteger(index) {
         TERM.error("Sequence index must be a positive integer")
@@ -751,7 +1950,23 @@ export fn arithmeticTerm(first: any, difference: any, index: any) -> number {
     return n(first) + (n(index) - 1) * n(difference)
 }
 
-// Calculate the sum of the first n terms of an arithmetic sequence.
+/**
+  Calculates the sum of the first n terms of an arithmetic progression.
+
+  Parameters:
+  - `first`: The initial term a_1.
+  - `difference`: The common difference d.
+  - `terms`: The total count of terms n.
+
+  Returns:
+  - The sequence sum `n * (2*first + (n - 1)*difference) / 2`, or `0` for invalid term counts.
+
+  Example:
+  ```sesi
+  let sumVal = arithmeticSum(1, 2, 10)
+  show sumVal
+  ```
+*/
 export fn arithmeticSum(first: any, difference: any, terms: any) -> number {
     if n(terms) < 0 || !isInteger(terms) {
         TERM.error("Number of terms must be a non-negative integer")
@@ -760,7 +1975,23 @@ export fn arithmeticSum(first: any, difference: any, terms: any) -> number {
     return n(terms) * (2 * n(first) + (n(terms) - 1) * n(difference)) / 2
 }
 
-// Calculate the nth term of a geometric sequence.
+/**
+  Calculates the nth term of a geometric progression.
+
+  Parameters:
+  - `first`: The initial term a_1.
+  - `ratio`: The common ratio r.
+  - `index`: The 1-based term index n.
+
+  Returns:
+  - The nth term `first * ratio^(index - 1)`, or `0` for non-positive indices.
+
+  Example:
+  ```sesi
+  let term = geometricTerm(3, 2, 4)
+  show term
+  ```
+*/
 export fn geometricTerm(first: any, ratio: any, index: any) -> number {
     if n(index) < 1 || !isInteger(index) {
         TERM.error("Sequence index must be a positive integer")
@@ -769,7 +2000,23 @@ export fn geometricTerm(first: any, ratio: any, index: any) -> number {
     return n(first) * power(n(ratio), n(index) - 1)
 }
 
-// Calculate the sum of the first n terms of a geometric sequence.
+/**
+  Calculates the sum of the first n terms of a geometric progression.
+
+  Parameters:
+  - `first`: The initial term a_1.
+  - `ratio`: The common ratio r.
+  - `terms`: The total count of terms n.
+
+  Returns:
+  - The sum of terms, or `0` for invalid term counts.
+
+  Example:
+  ```sesi
+  let sumVal = geometricSum(2, 3, 4)
+  show sumVal
+  ```
+*/
 export fn geometricSum(first: any, ratio: any, terms: any) -> number {
     if n(terms) < 0 || !isInteger(terms) {
         TERM.error("Number of terms must be a non-negative integer")
@@ -782,7 +2029,21 @@ export fn geometricSum(first: any, ratio: any, terms: any) -> number {
 }
 
 /* Descriptive statistics and probability helpers */
-// Calculate the product of all elements in an array.
+/**
+  Multiplies all numeric elements in an array.
+
+  Parameters:
+  - `arr`: An array of numbers.
+
+  Returns:
+  - The total product of all elements.
+
+  Example:
+  ```sesi
+  let prod = product([2, 3, 4])
+  show prod
+  ```
+*/
 export fn product(arr: array) -> number {
     let result = 1
     let i = 0
@@ -793,7 +2054,21 @@ export fn product(arr: array) -> number {
     return result
 }
 
-// Calculate the population variance (divides by N).
+/**
+  Calculates the population variance (dividing by N).
+
+  Parameters:
+  - `arr`: An array of numbers.
+
+  Returns:
+  - The population variance, or `0` if the array is empty.
+
+  Example:
+  ```sesi
+  let v = variance([2, 4, 4, 4, 5, 5, 7, 9])
+  show v
+  ```
+*/
 export fn variance(arr: array) -> number {
     if len(arr) == 0 {
         TERM.error("Cannot compute variance of empty array")
@@ -809,7 +2084,21 @@ export fn variance(arr: array) -> number {
     return total / len(arr)
 }
 
-// Calculate the sample variance (divides by N - 1).
+/**
+  Calculates the sample variance (dividing by N - 1).
+
+  Parameters:
+  - `arr`: An array of numbers with length >= 2.
+
+  Returns:
+  - The sample variance, or `0` if `len(arr) < 2`.
+
+  Example:
+  ```sesi
+  let sv = sampleVariance([2, 4, 4, 4, 5, 5, 7, 9])
+  show sv
+  ```
+*/
 export fn sampleVariance(arr: array) -> number {
     if len(arr) < 2 {
         TERM.error("Sample variance requires at least two values")
@@ -818,17 +2107,60 @@ export fn sampleVariance(arr: array) -> number {
     return variance(arr) * len(arr) / (len(arr) - 1)
 }
 
-// Calculate the population standard deviation.
+/**
+  Calculates the population standard deviation.
+
+  Parameters:
+  - `arr`: An array of numbers.
+
+  Returns:
+  - The population standard deviation.
+
+  Example:
+  ```sesi
+  let sd = standardDeviation([2, 4, 4, 4, 5, 5, 7, 9])
+  show sd
+  ```
+*/
 export fn standardDeviation(arr: array) -> number {
     return square_root(variance(arr))
 }
 
-// Calculate the sample standard deviation.
+/**
+  Calculates the sample standard deviation.
+
+  Parameters:
+  - `arr`: An array of numbers with length >= 2.
+
+  Returns:
+  - The sample standard deviation.
+
+  Example:
+  ```sesi
+  let ssd = sampleStandardDeviation([2, 4, 4, 4, 5, 5, 7, 9])
+  show ssd
+  ```
+*/
 export fn sampleStandardDeviation(arr: array) -> number {
     return square_root(sampleVariance(arr))
 }
 
-// Calculate and return a percentile using linear interpolation between adjacent sorted values.
+/**
+  Calculates a percentile using linear interpolation between adjacent sorted elements.
+
+  Parameters:
+  - `arr`: An array of numbers.
+  - `percent`: The percentile rank in `[0, 100]`.
+
+  Returns:
+  - The interpolated percentile value, or `0` if input is invalid.
+
+  Example:
+  ```sesi
+  let p90 = percentile([15, 20, 35, 40, 50], 90)
+  show p90
+  ```
+*/
 export fn percentile(arr: array, percent: any) -> number {
     if len(arr) == 0 {
         TERM.error("Cannot compute percentile of empty array")
@@ -848,7 +2180,22 @@ export fn percentile(arr: array, percent: any) -> number {
     return lerp(sorted[lower], sorted[upper], position - lower)
 }
 
-// Calculate the weighted mean of a set of values with corresponding weights.
+/**
+  Calculates the weighted arithmetic mean of an array of values given corresponding weights.
+
+  Parameters:
+  - `values`: An array of data values.
+  - `weights`: An array of positive weights with length equal to `values`.
+
+  Returns:
+  - The weighted mean, or `0` if inputs are invalid or total weight is zero.
+
+  Example:
+  ```sesi
+  let wm = weightedMean([80, 90, 70], [0.2, 0.5, 0.3])
+  show wm
+  ```
+*/
 export fn weightedMean(values: array, weights: array) -> number {
     if len(values) == 0 || len(values) != len(weights) {
         TERM.error("Values and weights must be non-empty arrays of equal length")
@@ -869,7 +2216,22 @@ export fn weightedMean(values: array, weights: array) -> number {
     return weightedTotal / weightTotal
 }
 
-// Calculate the population covariance of two equal-length datasets.
+/**
+  Calculates the population covariance between two datasets.
+
+  Parameters:
+  - `a`: The first dataset array.
+  - `b`: The second dataset array (must have the same length as `a`).
+
+  Returns:
+  - The population covariance, or `0` if array lengths mismatch or are empty.
+
+  Example:
+  ```sesi
+  let cov = covariance([1, 2, 3, 4], [2, 4, 6, 8])
+  show cov
+  ```
+*/
 export fn covariance(a: array, b: array) -> number {
     if len(a) == 0 || len(a) != len(b) {
         TERM.error("Covariance requires non-empty arrays of equal length")
@@ -886,7 +2248,22 @@ export fn covariance(a: array, b: array) -> number {
     return total / len(a)
 }
 
-// Pearson correlation coefficient in the interval [-1, 1].
+/**
+  Calculates the Pearson correlation coefficient r.
+
+  Parameters:
+  - `a`: The first dataset array.
+  - `b`: The second dataset array (must have the same length as `a`).
+
+  Returns:
+  - The Pearson correlation coefficient in `[-1, 1]`, or `0` if undefined.
+
+  Example:
+  ```sesi
+  let r = correlation([1, 2, 3, 4], [2, 4, 6, 8])
+  show r
+  ```
+*/
 export fn correlation(a: array, b: array) -> number {
     if len(a) == 0 || len(a) != len(b) {
         TERM.error("Correlation requires non-empty arrays of equal length")
@@ -901,12 +2278,44 @@ export fn correlation(a: array, b: array) -> number {
 }
 
 /* Algebra and analytic geometry */
-// Calculate the discriminant of a quadratic equation.
+/**
+  Calculates the discriminant b^2 - 4ac of a quadratic equation.
+
+  Parameters:
+  - `a`: Quadratic coefficient x^2.
+  - `b`: Linear coefficient x.
+  - `c`: Constant term.
+
+  Returns:
+  - The discriminant value.
+
+  Example:
+  ```sesi
+  let d = discriminant(1, -7, 12)
+  show d
+  ```
+*/
 export fn discriminant(a: any, b: any, c: any) -> number {
     return square(n(b)) - 4 * n(a) * n(c)
 }
 
-// Calculate the real roots of a quadratic equation ax^2 + bx + c = 0.
+/**
+  Finds the real roots of a quadratic equation ax^2 + bx + c = 0.
+
+  Parameters:
+  - `a`: Quadratic coefficient.
+  - `b`: Linear coefficient.
+  - `c`: Constant term.
+
+  Returns:
+  - An array containing zero, one, or two real roots.
+
+  Example:
+  ```sesi
+  let roots = quadraticRoots(1, -7, 12)
+  show roots
+  ```
+*/
 export fn quadraticRoots(a: any, b: any, c: any) -> array {
     let coefficientA = n(a)
     let coefficientB = n(b)
@@ -929,53 +2338,208 @@ export fn quadraticRoots(a: any, b: any, c: any) -> array {
     return [((0 - coefficientB) + rootDelta) / (2 * coefficientA), ((0 - coefficientB) - rootDelta) / (2 * coefficientA)]
 }
 
-// Calculate the hypotenuse of a right-angled triangle given sides a and b.
+/**
+  Calculates the hypotenuse of a right triangle.
+
+  Parameters:
+  - `a`: First leg length.
+  - `b`: Second leg length.
+
+  Returns:
+  - The hypotenuse length `sqrt(a^2 + b^2)`.
+
+  Example:
+  ```sesi
+  let h = hypotenuse(3, 4)
+  show h
+  ```
+*/
 export fn hypotenuse(a: any, b: any) -> number {
     return square_root(square(a) + square(b))
 }
 
-// Calculate the Euclidean distance between two points in 3D space.
+/**
+  Calculates the Euclidean distance between two points in 3D Cartesian space.
+
+  Parameters:
+  - `x1`: X coordinate of point 1.
+  - `y1`: Y coordinate of point 1.
+  - `z1`: Z coordinate of point 1.
+  - `x2`: X coordinate of point 2.
+  - `y2`: Y coordinate of point 2.
+  - `z2`: Z coordinate of point 2.
+
+  Returns:
+  - The 3D Euclidean distance.
+
+  Example:
+  ```sesi
+  let d = distance3D(0, 0, 0, 1, 2, 2)
+  show d
+  ```
+*/
 export fn distance3D(x1: any, y1: any, z1: any, x2: any, y2: any, z2: any) -> number {
     return square_root(square(n(x2) - n(x1)) + square(n(y2) - n(y1)) + square(n(z2) - n(z1)))
 }
 
-// Calculate the circumference of a circle given its radius.
+/**
+  Calculates the circumference of a circle.
+
+  Parameters:
+  - `radius`: The circle radius.
+
+  Returns:
+  - The circumference `2 * pi * radius`.
+
+  Example:
+  ```sesi
+  let c = circleCircumference(5)
+  show c
+  ```
+*/
 export fn circleCircumference(radius: any) -> number {
     return tau * n(radius)
 }
 
-// Calculate the surface area of a sphere given its radius.
+/**
+  Calculates the surface area of a sphere.
+
+  Parameters:
+  - `radius`: The sphere radius.
+
+  Returns:
+  - The surface area `4 * pi * radius^2`.
+
+  Example:
+  ```sesi
+  let sa = sphereSurfaceArea(3)
+  show sa
+  ```
+*/
 export fn sphereSurfaceArea(radius: any) -> number {
-    return 4 * PI * square(radius)
+    return 4 * pi * square(radius)
 }
 
-// Calculate the volume of a sphere given its radius.
+/**
+  Calculates the volume of a sphere.
+
+  Parameters:
+  - `radius`: The sphere radius.
+
+  Returns:
+  - The volume `(4/3) * pi * radius^3`.
+
+  Example:
+  ```sesi
+  let vol = sphereVolume(3)
+  show vol
+  ```
+*/
 export fn sphereVolume(radius: any) -> number {
-    return (4 / 3) * PI * cube(radius)
+    return (4 / 3) * pi * cube(radius)
 }
 
-// Calculate the volume of a cylinder given its radius and height.
+/**
+  Calculates the volume of a cylinder.
+
+  Parameters:
+  - `radius`: The cylinder base radius.
+  - `height`: The cylinder height.
+
+  Returns:
+  - The volume `pi * radius^2 * height`.
+
+  Example:
+  ```sesi
+  let vol = cylinderVolume(3, 10)
+  show vol
+  ```
+*/
 export fn cylinderVolume(radius: any, height: any) -> number {
-    return PI * square(radius) * n(height)
+    return pi * square(radius) * n(height)
 }
 
-// Calculate the volume of a cone given its radius and height.
+/**
+  Calculates the volume of a cone.
+
+  Parameters:
+  - `radius`: The cone base radius.
+  - `height`: The cone height.
+
+  Returns:
+  - The volume `(1/3) * pi * radius^2 * height`.
+
+  Example:
+  ```sesi
+  let vol = coneVolume(3, 10)
+  show vol
+  ```
+*/
 export fn coneVolume(radius: any, height: any) -> number {
     return cylinderVolume(radius, height) / 3
 }
 
-// Calculate the volume of a rectangular prism given its length, width, and height.
+/**
+  Calculates the volume of a rectangular prism.
+
+  Parameters:
+  - `length`: Prism length.
+  - `width`: Prism width.
+  - `height`: Prism height.
+
+  Returns:
+  - The volume `length * width * height`.
+
+  Example:
+  ```sesi
+  let vol = rectangularPrismVolume(4, 5, 6)
+  show vol
+  ```
+*/
 export fn rectangularPrismVolume(length: any, width: any, height: any) -> number {
     return n(length) * n(width) * n(height)
 }
 
 /* Finance and growth formulas */
-// Calculate simple interest given principal, annual rate, and number of years.
+/**
+  Calculates simple interest on a principal balance.
+
+  Parameters:
+  - `principal`: The initial principal sum.
+  - `annualRate`: Annual percentage interest rate (e.g. `5` for 5%).
+  - `years`: Duration in years.
+
+  Returns:
+  - The total accrued simple interest.
+
+  Example:
+  ```sesi
+  let interest = simpleInterest(1000, 5, 3)
+  show interest
+  ```
+*/
 export fn simpleInterest(principal: any, annualRate: any, years: any) -> number {
     return n(principal) * (n(annualRate) / 100) * n(years)
 }
 
-// Calculate the compound amount given principal, annual rate, compounding frequency, and number of years.
+/**
+  Calculates periodically compounded amount.
+
+  Parameters:
+  - `principal`: The initial principal sum.
+  - `annualRate`: Annual percentage interest rate (e.g. `5` for 5%).
+  - `compoundsPerYear`: Compounding periods per year n.
+  - `years`: Duration in years.
+
+  Returns:
+  - The accumulated future value, or `0` if compounding frequency is <= 0.
+
+  Example:
+  ```sesi
+  let total = compoundAmount(1000, 5, 12, 5)
+  show total
+  ```
+*/
 export fn compoundAmount(principal: any, annualRate: any, compoundsPerYear: any, years: any) -> number {
     if n(compoundsPerYear) <= 0 {
         TERM.error("Compounding frequency must be positive")
@@ -984,28 +2548,104 @@ export fn compoundAmount(principal: any, annualRate: any, compoundsPerYear: any,
     return n(principal) * power(1 + (n(annualRate) / 100) / n(compoundsPerYear), n(compoundsPerYear) * n(years))
 }
 
-// Calculate the continuous compound amount given principal, annual rate, and number of years.
+/**
+  Calculates continuously compounded growth.
+
+  Parameters:
+  - `principal`: The initial principal sum.
+  - `annualRate`: Annual percentage interest rate (e.g. `5` for 5%).
+  - `years`: Duration in years.
+
+  Returns:
+  - The accumulated amount `P * e^(r * t)`.
+
+  Example:
+  ```sesi
+  let total = continuousCompoundAmount(1000, 5, 5)
+  show total
+  ```
+*/
 export fn continuousCompoundAmount(principal: any, annualRate: any, years: any) -> number {
     return n(principal) * exp((n(annualRate) / 100) * n(years))
 }
 
 /* Classical and relativistic physics formulas */
-// Calculate the kinetic energy of an object given its mass and velocity.
+/**
+  Calculates classical kinetic energy.
+
+  Parameters:
+  - `mass`: Mass of the object in kilograms.
+  - `velocity`: Velocity in metres per second.
+
+  Returns:
+  - The kinetic energy in joules `(1/2) * m * v^2`.
+
+  Example:
+  ```sesi
+  let ke = kineticEnergy(2, 10)
+  show ke
+  ```
+*/
 export fn kineticEnergy(mass: any, velocity: any) -> number {
     return n(mass) * square(velocity) / 2
 }
 
-// Calculate the momentum of an object given its mass and velocity.
+/**
+  Calculates linear momentum.
+
+  Parameters:
+  - `mass`: Mass of the object in kilograms.
+  - `velocity`: Velocity in metres per second.
+
+  Returns:
+  - The linear momentum `mass * velocity`.
+
+  Example:
+  ```sesi
+  let p = momentum(80, 5)
+  show p
+  ```
+*/
 export fn momentum(mass: any, velocity: any) -> number {
     return n(mass) * n(velocity)
 }
 
-// Calculate the energy equivalent of a mass using E = mc^2.
+/**
+  Calculates the energy equivalent of a mass using Einstein's E = mc^2.
+
+  Parameters:
+  - `mass`: Mass in kilograms.
+
+  Returns:
+  - The rest energy in joules.
+
+  Example:
+  ```sesi
+  let energy = massEnergy(1)
+  show energy
+  ```
+*/
 export fn massEnergy(mass: any) -> number {
     return n(mass) * square(speedOfLight)
 }
 
-// Calculate the gravitational potential energy between two masses separated by a distance.
+/**
+  Calculates gravitational potential energy between two point masses.
+
+  Parameters:
+  - `mass1`: First mass in kilograms.
+  - `mass2`: Second mass in kilograms.
+  - `distanceValue`: Separation distance in metres.
+
+  Returns:
+  - The gravitational potential energy in joules, or `0` if distance is 0.
+
+  Example:
+  ```sesi
+  let u = gravitationalPotentialEnergy(5.972e24, 70, 6.371e6)
+  show u
+  ```
+*/
 export fn gravitationalPotentialEnergy(mass1: any, mass2: any, distanceValue: any) -> number {
     if n(distanceValue) == 0 {
         TERM.error("Gravitational potential energy is undefined at zero distance")
@@ -1015,12 +2655,42 @@ export fn gravitationalPotentialEnergy(mass1: any, mass2: any, distanceValue: an
 }
 
 /* Tax and financial calculations */
-// Calculate the tax amount for a given amount and tax rate. The tax rate should be provided as a percentage (e.g., 5 for 5%).
+/**
+  Calculates tax amount for a given sum and tax rate percentage.
+
+  Parameters:
+  - `amount`: The taxable base amount.
+  - `taxRate`: The tax rate percentage (e.g. `8.875` for 8.875%).
+
+  Returns:
+  - The computed tax amount.
+
+  Example:
+  ```sesi
+  let tax = getTax(100, 8.875)
+  show tax
+  ```
+*/
 fn getTax(amount: any, taxRate: any) -> number {
     return n(amount) * (n(taxRate) / 100)
 }
 
-// Calculate the local tax for a given amount and city. The function checks for known cities and their tax rates, and if the city is not recognized, it attempts to retrieve the tax rate using a model. If the model fails, it returns null.
+/**
+  Calculates local sales tax for a given city, with fallback to Gemini live model query.
+
+  Parameters:
+  - `amount`: The taxable base amount.
+  - `city`: The city name or postal abbreviation.
+
+  Returns:
+  - The computed tax amount, or `null` if the city tax rate cannot be retrieved.
+
+  Example:
+  ```sesi
+  let tax = getLocalTax(100, "NYC")
+  show tax
+  ```
+*/
 export fn getLocalTax(amount: any, city: string) -> any {
     let localTaxRate = 0
     if city == "New York" || city == "NYC" || city == "New York City" || city == "NY" || city == "Brooklyn" || city == "Queens" || city == "Bronx" || city == "Staten Island" || city == "Manhattan" || city == "nyc" || city == "new york" || city == "new york city" || city == "ny" {
@@ -1044,13 +2714,45 @@ export fn getLocalTax(amount: any, city: string) -> any {
     return getTax(n(amount), localTaxRate)
 }
 
-// Calculate the total amount including tax for a given amount and city. It uses the getLocalTax function to determine the tax amount and adds it to the original amount.
+/**
+  Calculates the total amount including local sales tax for a city.
+
+  Parameters:
+  - `amount`: The base price.
+  - `city`: The target city name.
+
+  Returns:
+  - The total cost `amount + tax`.
+
+  Example:
+  ```sesi
+  let total = getTotalWithTax(200, "Chicago")
+  show total
+  ```
+*/
 export fn getTotalWithTax(amount: any, city: string) -> number {
     return n(amount) + getLocalTax(n(amount), city)
 }
 
 /* Graphing and plotting functions */
-// Calculate the slope of a line given two points (x1, y1) and (x2, y2). If the line is vertical (x1 == x2), show an error message and return null.
+/**
+  Calculates the slope m of a line passing through two 2D points.
+
+  Parameters:
+  - `x1`: X coordinate of first point.
+  - `y1`: Y coordinate of first point.
+  - `x2`: X coordinate of second point.
+  - `y2`: Y coordinate of second point.
+
+  Returns:
+  - The slope `(y2 - y1) / (x2 - x1)`, or `null` if the line is vertical.
+
+  Example:
+  ```sesi
+  let m = slope(0, 0, 4, 8)
+  show m
+  ```
+*/
 export fn slope(x1: any, y1: any, x2: any, y2: any) -> any {
     if n(x1) == n(x2) {
         TERM.error("Slope is undefined for vertical line (x1 == x2)")
@@ -1059,22 +2761,89 @@ export fn slope(x1: any, y1: any, x2: any, y2: any) -> any {
     return divide(subtract(n(y2), n(y1)), subtract(n(x2), n(x1)))
 }
 
-// Calculate the y-intercept of a line given the slope and a point (x, y) on the line.
+/**
+  Calculates the y-intercept b of a line given its slope and a point.
+
+  Parameters:
+  - `slope`: The line slope.
+  - `x`: Point X coordinate.
+  - `y`: Point Y coordinate.
+
+  Returns:
+  - The y-intercept `y - slope * x`.
+
+  Example:
+  ```sesi
+  let b = yIntercept(2, 3, 7)
+  show b
+  ```
+*/
 export fn yIntercept(slope: any, x: any, y: any) -> number {
     return subtract(n(y), multiply(n(slope), n(x)))
 }
 
-// Calculate the distance between two points (x1, y1) and (x2, y2) using the Euclidean distance formula.
+/**
+  Calculates 2D Euclidean distance between two points.
+
+  Parameters:
+  - `x1`: X coordinate of first point.
+  - `y1`: Y coordinate of first point.
+  - `x2`: X coordinate of second point.
+  - `y2`: Y coordinate of second point.
+
+  Returns:
+  - The distance between points.
+
+  Example:
+  ```sesi
+  let d = distance(0, 0, 3, 4)
+  show d
+  ```
+*/
 export fn distance(x1: any, y1: any, x2: any, y2: any) -> number {
     return square_root(add(square(subtract(n(x2), n(x1))), square(subtract(n(y2), n(y1)))))
 }
 
-// Calculate the midpoint between two points (x1, y1) and (x2, y2). Returns an array containing the x and y coordinates of the midpoint.
+/**
+  Calculates the midpoint between two 2D points.
+
+  Parameters:
+  - `x1`: X coordinate of first point.
+  - `y1`: Y coordinate of first point.
+  - `x2`: X coordinate of second point.
+  - `y2`: Y coordinate of second point.
+
+  Returns:
+  - A two-element array `[midX, midY]`.
+
+  Example:
+  ```sesi
+  let pt = midpoint(0, 0, 10, 20)
+  show pt
+  ```
+*/
 export fn midpoint(x1: any, y1: any, x2: any, y2: any) -> array {
     return [divide(add(n(x1), n(x2)), 2), divide(add(n(y1), n(y2)), 2)]
 }
 
-// Calculate the equation of a line given two points (x1, y1) and (x2, y2). Returns an object containing the slope and y-intercept.
+/**
+  Calculates the linear equation parameters (slope and y-intercept) from two points.
+
+  Parameters:
+  - `x1`: X coordinate of first point.
+  - `y1`: Y coordinate of first point.
+  - `x2`: X coordinate of second point.
+  - `y2`: Y coordinate of second point.
+
+  Returns:
+  - An object with `"slope"` and `"yIntercept"` properties.
+
+  Example:
+  ```sesi
+  let eq = lineEquation(0, 2, 4, 10)
+  show eq.slope eq.yIntercept
+  ```
+*/
 export fn lineEquation(x1: any, y1: any, x2: any, y2: any) -> object {
     let m = slope(n(x1), n(y1), n(x2), n(y2))
     let b = null
@@ -1084,95 +2853,341 @@ export fn lineEquation(x1: any, y1: any, x2: any, y2: any) -> object {
     return {"slope": m, "yIntercept": b}
 }
 
-// Calculate the area of a triangle given its base and height.
+/**
+  Calculates the area of a triangle given base and height.
+
+  Parameters:
+  - `base`: The base length.
+  - `height`: The altitude height.
+
+  Returns:
+  - The triangle area `(base * height) / 2`.
+
+  Example:
+  ```sesi
+  let area = triangleArea(10, 5)
+  show area
+  ```
+*/
 export fn triangleArea(base: any, height: any) -> number {
     return divide(multiply(n(base), n(height)), 2)
 }
 
-// Calculate the area of a rectangle given its width and height.
+/**
+  Calculates the area of a rectangle.
+
+  Parameters:
+  - `width`: The width.
+  - `height`: The height.
+
+  Returns:
+  - The rectangle area `width * height`.
+
+  Example:
+  ```sesi
+  let area = rectangleArea(8, 6)
+  show area
+  ```
+*/
 export fn rectangleArea(width: any, height: any) -> number {
     return multiply(n(width), n(height))
 }
 
-// Calculate the area of a parallelogram given its base and height.
-// This is similar to the rectangle area calculation, but it is included for completeness and clarity in geometric calculations.
+/**
+  Calculates the area of a parallelogram.
+
+  Parameters:
+  - `base`: The base length.
+  - `height`: The height.
+
+  Returns:
+  - The parallelogram area `base * height`.
+
+  Example:
+  ```sesi
+  let area = parallelogramArea(12, 5)
+  show area
+  ```
+*/
 export fn parallelogramArea(base: any, height: any) -> number {
     return multiply(n(base), n(height))
 }
 
-// Calculate the area of a circle given its radius.
+/**
+  Calculates the area of a circle.
+
+  Parameters:
+  - `radius`: The circle radius.
+
+  Returns:
+  - The circle area `pi * radius^2`.
+
+  Example:
+  ```sesi
+  let area = circleArea(7)
+  show area
+  ```
+*/
 export fn circleArea(radius: any) -> number {
-    return multiply(PI, square(n(radius)))
+    return multiply(pi, square(n(radius)))
 }
 
-// Calculate the area of a square given its side length.
+/**
+  Calculates the area of a square.
+
+  Parameters:
+  - `side`: The side length.
+
+  Returns:
+  - The square area `side^2`.
+
+  Example:
+  ```sesi
+  let area = squareArea(5)
+  show area
+  ```
+*/
 export fn squareArea(side: any) -> number {
     return square(n(side))
 }
 
-// Calculate the area of a trapezoid given its bases and height.
+/**
+  Calculates the area of a trapezoid.
+
+  Parameters:
+  - `base1`: Length of first parallel base.
+  - `base2`: Length of second parallel base.
+  - `height`: Perpendicular distance between bases.
+
+  Returns:
+  - The trapezoid area `((base1 + base2) * height) / 2`.
+
+  Example:
+  ```sesi
+  let area = trapezoidArea(6, 10, 4)
+  show area
+  ```
+*/
 export fn trapezoidArea(base1: any, base2: any, height: any) -> number {
     return divide(multiply(add(n(base1), n(base2)), n(height)), 2)
 }
 
-// Calculate the area of a regular polygon given its number of sides and side length.
+/**
+  Calculates the area of a regular polygon.
+
+  Parameters:
+  - `sides`: Number of polygon sides (must be >= 3).
+  - `sideLength`: Length of each side.
+
+  Returns:
+  - The polygon area, or `0` if `sides < 3`.
+
+  Example:
+  ```sesi
+  let area = regularPolygonArea(6, 4)
+  show area
+  ```
+*/
 export fn regularPolygonArea(sides: any, sideLength: any) -> number {
     if n(sides) < 3 {
         TERM.error("A polygon must have at least 3 sides")
         return 0
     }
     let perimeter = multiply(n(sides), n(sideLength))
-    let apothem = divide(n(sideLength), (2 * tan(divide(PI, n(sides)))))
+    let apothem = divide(n(sideLength), (2 * tan(divide(pi, n(sides)))))
     return divide(multiply(perimeter, apothem), 2)
 }
 
-// Calculate the area of an ellipse given its semi-major axis (a) and semi-minor axis (b).
+/**
+  Calculates the area of an ellipse.
+
+  Parameters:
+  - `a`: Length of semi-major axis.
+  - `b`: Length of semi-minor axis.
+
+  Returns:
+  - The ellipse area `pi * a * b`.
+
+  Example:
+  ```sesi
+  let area = ellipseArea(5, 3)
+  show area
+  ```
+*/
 export fn ellipseArea(a: any, b: any) -> number {
-    return multiply(PI, multiply(n(a), n(b)))
+    return multiply(pi, multiply(n(a), n(b)))
 }
 
-// Calculate the area of a sector of a circle given its radius and central angle in degrees.
+/**
+  Calculates the area of a circular sector.
+
+  Parameters:
+  - `radius`: The circle radius.
+  - `angle`: The central angle in degrees.
+
+  Returns:
+  - The sector area `(angle / 360) * pi * radius^2`.
+
+  Example:
+  ```sesi
+  let area = sectorArea(10, 90)
+  show area
+  ```
+*/
 export fn sectorArea(radius: any, angle: any) -> number {
     return multiply(divide(n(angle), 360), circleArea(n(radius)))
 }
 
-// Calculate the area of a rhombus given its diagonals.
+/**
+  Calculates the area of a rhombus given its diagonals.
+
+  Parameters:
+  - `diagonal1`: Length of first diagonal.
+  - `diagonal2`: Length of second diagonal.
+
+  Returns:
+  - The rhombus area `(diagonal1 * diagonal2) / 2`.
+
+  Example:
+  ```sesi
+  let area = rhombusArea(8, 6)
+  show area
+  ```
+*/
 export fn rhombusArea(diagonal1: any, diagonal2: any) -> number {
     return divide(multiply(n(diagonal1), n(diagonal2)), 2)
 }
 
-// Calculate the area of a kite given its diagonals.
+/**
+  Calculates the area of a geometric kite.
+
+  Parameters:
+  - `diagonal1`: Length of first diagonal.
+  - `diagonal2`: Length of second diagonal.
+
+  Returns:
+  - The kite area `(diagonal1 * diagonal2) / 2`.
+
+  Example:
+  ```sesi
+  let area = kiteArea(10, 4)
+  show area
+  ```
+*/
 export fn kiteArea(diagonal1: any, diagonal2: any) -> number {
     return divide(multiply(n(diagonal1), n(diagonal2)), 2)
 }
 
-// Calculate the area of a regular hexagon given its side length.
+/**
+  Calculates the area of a regular hexagon.
+
+  Parameters:
+  - `side`: Side length.
+
+  Returns:
+  - The hexagon area.
+
+  Example:
+  ```sesi
+  let area = hexagonArea(6)
+  show area
+  ```
+*/
 export fn hexagonArea(side: any) -> number {
     return multiply(multiply(3, divide(square_root(3), 2)), square(n(side)))
 }
 
-// Calculate the area of a regular octagon given its side length.
+/**
+  Calculates the area of a regular octagon.
+
+  Parameters:
+  - `side`: Side length.
+
+  Returns:
+  - The octagon area.
+
+  Example:
+  ```sesi
+  let area = octagonArea(4)
+  show area
+  ```
+*/
 export fn octagonArea(side: any) -> number {
     return multiply(multiply(2, (add(1, square_root(2)))), square(n(side)))
 }
 
-// Calculate the area of a regular pentagon given its side length.
+/**
+  Calculates the area of a regular pentagon.
+
+  Parameters:
+  - `side`: Side length.
+
+  Returns:
+  - The pentagon area.
+
+  Example:
+  ```sesi
+  let area = pentagonArea(5)
+  show area
+  ```
+*/
 export fn pentagonArea(side: any) -> number {
     return multiply((1 / 4) * square_root(5 * (5 + 2 * square_root(5))), square(n(side)))
 }
 
-// Calculate the area of a regular heptagon given its side length.
+/**
+  Calculates the area of a regular heptagon.
+
+  Parameters:
+  - `side`: Side length.
+
+  Returns:
+  - The heptagon area.
+
+  Example:
+  ```sesi
+  let area = heptagonArea(4)
+  show area
+  ```
+*/
 export fn heptagonArea(side: any) -> number {
-    return multiply((7 / 4) * square(n(side)) * (1 / tan(divide(PI, 7))), 1)
+    return multiply((7 / 4) * square(n(side)) * (1 / tan(divide(pi, 7))), 1)
 }
 
-// Calculate the area of a regular decagon given its side length.
+/**
+  Calculates the area of a regular decagon.
+
+  Parameters:
+  - `side`: Side length.
+
+  Returns:
+  - The decagon area.
+
+  Example:
+  ```sesi
+  let area = decagonArea(3)
+  show area
+  ```
+*/
 export fn decagonArea(side: any) -> number {
-    return multiply((5 / 2) * square(n(side)) * (1 / tan(divide(PI, 10))), 1)
+    return multiply((5 / 2) * square(n(side)) * (1 / tan(divide(pi, 10))), 1)
 }
 
 /* Drawing using ASCII art */
-// Draw a simple ASCII art representation of a square given its side length. The function prints the square to the console.
+/**
+  Draws an ASCII representation of a square to standard output.
+
+  Parameters:
+  - `side`: The side length (must be >= 1).
+
+  Returns:
+  - None.
+
+  Example:
+  ```sesi
+  drawSquare(4)
+  ```
+*/
 export fn drawSquare(side: any) {
     let s = n(side)
     if s < 1 {
@@ -1192,7 +3207,20 @@ export fn drawSquare(side: any) {
     }
 }
 
-// Draw a simple ASCII art representation of a triangle given its height. The function prints the triangle to the console.
+/**
+  Draws an ASCII representation of an equilateral triangle to standard output.
+
+  Parameters:
+  - `height`: Triangle height in rows (must be >= 1).
+
+  Returns:
+  - None.
+
+  Example:
+  ```sesi
+  drawTriangle(5)
+  ```
+*/
 export fn drawTriangle(height: any) {
     let h = n(height)
     if h < 1 {
@@ -1217,7 +3245,20 @@ export fn drawTriangle(height: any) {
     }
 }
 
-// Draw a simple ASCII art representation of a circle given its radius. The function prints the circle to the console.
+/**
+  Draws an ASCII representation of a circle to standard output.
+
+  Parameters:
+  - `radius`: Radius in character units (must be >= 1).
+
+  Returns:
+  - None.
+
+  Example:
+  ```sesi
+  drawCircle(4)
+  ```
+*/
 export fn drawCircle(radius: any) {
     let r = n(radius)
     if r < 1 {
@@ -1241,7 +3282,21 @@ export fn drawCircle(radius: any) {
     }
 }
 
-// Draw a simple ASCII art representation of a rectangle given its width and height. The function prints the rectangle to the console.
+/**
+  Draws an ASCII representation of a rectangle to standard output.
+
+  Parameters:
+  - `width`: Width in columns (must be >= 1).
+  - `height`: Height in rows (must be >= 1).
+
+  Returns:
+  - None.
+
+  Example:
+  ```sesi
+  drawRectangle(6, 3)
+  ```
+*/
 export fn drawRectangle(width: any, height: any) {
     let w = n(width)
     let h = n(height)
@@ -1262,7 +3317,20 @@ export fn drawRectangle(width: any, height: any) {
     }
 }
 
-// Draw a simple ASCII art representation of a diamond given its height. The function prints the diamond to the console.
+/**
+  Draws an ASCII representation of a diamond to standard output.
+
+  Parameters:
+  - `height`: Peak height of diamond half (must be >= 1).
+
+  Returns:
+  - None.
+
+  Example:
+  ```sesi
+  drawDiamond(4)
+  ```
+*/
 export fn drawDiamond(height: any) {
     let h = n(height)
     if h < 1 {
@@ -1302,8 +3370,21 @@ export fn drawDiamond(height: any) {
         i = i - 1
     }
 }
+/**
+  Draws an ASCII representation of a slanted parallelogram to standard output.
 
-// Draw a simple ASCII art representation of a parallelogram given its width and height. The function prints the parallelogram to the console.
+  Parameters:
+  - `width`: Width in columns (must be >= 1).
+  - `height`: Height in rows (must be >= 1).
+
+  Returns:
+  - None.
+
+  Example:
+  ```sesi
+  drawParallelogram(5, 3)
+  ```
+*/
 export fn drawParallelogram(width: any, height: any) {
     let w = n(width)
     let h = n(height)
@@ -1329,7 +3410,22 @@ export fn drawParallelogram(width: any, height: any) {
     }
 }
 
-// Draw a simple ASCII art representation of a trapezoid given its top width, bottom width, and height. The function prints the trapezoid to the console.
+/**
+  Draws an ASCII representation of a trapezoid to standard output.
+
+  Parameters:
+  - `topWidth`: Top row width.
+  - `bottomWidth`: Bottom row width.
+  - `height`: Height in rows.
+
+  Returns:
+  - None.
+
+  Example:
+  ```sesi
+  drawTrapezoid(3, 7, 4)
+  ```
+*/
 export fn drawTrapezoid(topWidth: any, bottomWidth: any, height: any) {
     let tw = n(topWidth)
     let bw = n(bottomWidth)
@@ -1353,7 +3449,20 @@ export fn drawTrapezoid(topWidth: any, bottomWidth: any, height: any) {
     }
 }
 
-// Draw a simple ASCII art representation of a hexagon given its side length. The function prints the hexagon to the console.
+/**
+  Draws an ASCII representation of a regular hexagon to standard output.
+
+  Parameters:
+  - `side`: Hexagon side length (must be >= 1).
+
+  Returns:
+  - None.
+
+  Example:
+  ```sesi
+  drawHexagon(3)
+  ```
+*/
 export fn drawHexagon(side: any) {
     let s = n(side)
     if s < 1 {
@@ -1408,7 +3517,20 @@ export fn drawHexagon(side: any) {
     }
 }
 
-// Draw a simple ASCII art representation of an octagon given its side length. The function prints the octagon to the console.
+/**
+  Draws an ASCII representation of an octagon to standard output.
+
+  Parameters:
+  - `side`: Octagon side length (must be >= 1).
+
+  Returns:
+  - None.
+
+  Example:
+  ```sesi
+  drawOctagon(3)
+  ```
+*/
 export fn drawOctagon(side: any) {
     let s = n(side)
     if s < 1 {
@@ -1463,7 +3585,20 @@ export fn drawOctagon(side: any) {
     }
 }
 
-// Draw a simple ASCII art representation of a pentagon given its side length. The function prints the pentagon to the console.
+/**
+  Draws an ASCII representation of a pentagon to standard output.
+
+  Parameters:
+  - `side`: Pentagon side length (must be >= 1).
+
+  Returns:
+  - None.
+
+  Example:
+  ```sesi
+  drawPentagon(4)
+  ```
+*/
 export fn drawPentagon(side: any) {
     let s = n(side)
     if s < 1 {
@@ -1501,7 +3636,20 @@ export fn drawPentagon(side: any) {
     }
 }
 
-// Draw a simple ASCII art representation of a heptagon given its side length. The function prints the heptagon to the console.
+/**
+  Draws an ASCII representation of a heptagon to standard output.
+
+  Parameters:
+  - `side`: Heptagon side length (must be >= 1).
+
+  Returns:
+  - None.
+
+  Example:
+  ```sesi
+  drawHeptagon(3)
+  ```
+*/
 export fn drawHeptagon(side: any) {
     let s = n(side)
     if s < 1 {
@@ -1557,17 +3705,59 @@ export fn drawHeptagon(side: any) {
 }
 
 /* Neural network activation functions */
-// Sigmoid activation function and its derivative.
+/**
+  Calculates the standard logistic sigmoid activation function.
+
+  Parameters:
+  - `x`: The input scalar value.
+
+  Returns:
+  - The activated output `1 / (1 + e^-x)`.
+
+  Example:
+  ```sesi
+  let act = sigmoid(0)
+  show act
+  ```
+*/
 export fn sigmoid(x: any) -> number {
     return 1 / (1 + exp(0 - n(x)))
 }
 
-// Derivative of the sigmoid function, which is used in backpropagation for neural networks.
+/**
+  Calculates the derivative of the logistic sigmoid given its output.
+
+  Parameters:
+  - `y`: The sigmoid output value.
+
+  Returns:
+  - The derivative `y * (1 - y)`.
+
+  Example:
+  ```sesi
+  let grad = dsigmoid(0.5)
+  show grad
+  ```
+*/
 export fn dsigmoid(y: any) -> number {
     return n(y) * (1 - n(y))
 }
 
-// Get the size of a file in bytes. If the value is a number, return it formatted. If it's a string (file path), read the file and return its size in bytes.
+/**
+  Formats byte size with "B" unit suffix from a number or reads the target file size.
+
+  Parameters:
+  - `value`: A byte count number or file path string.
+
+  Returns:
+  - A formatted string ending in `" B"`.
+
+  Example:
+  ```sesi
+  let sizeStr = getBytes(1024)
+  show sizeStr
+  ```
+*/
 export fn getBytes(value: any) -> string { 
     let bytesNum = 0
     if isNumber(value) {
@@ -1579,7 +3769,21 @@ export fn getBytes(value: any) -> string {
     return str(bytesNum) + " B"
 }
 
-// Get the size of a file in kilobytes (KB). If the value is a number, divide it by 1024. If it's a string (file path), read the file and return its size in KB.
+/**
+  Formats size in kilobytes (KB) from a number or reads the target file size.
+
+  Parameters:
+  - `value`: A byte count number or file path string.
+
+  Returns:
+  - A formatted string ending in `" KB"`.
+
+  Example:
+  ```sesi
+  let sizeStr = getKB("data.txt")
+  show sizeStr
+  ```
+*/
 export fn getKB(value: any) -> string {
     let bytesNum = 0
     if isNumber(value) {
@@ -1591,7 +3795,21 @@ export fn getKB(value: any) -> string {
     return str(divide(bytesNum, 1024)) + " KB"
 }
 
-// Get the size of a file in megabytes (MB). If the value is a number, divide it by 1048576. If it's a string (file path), read the file and return its size in MB.
+/**
+  Formats size in megabytes (MB) from a number or reads the target file size.
+
+  Parameters:
+  - `value`: A byte count number or file path string.
+
+  Returns:
+  - A formatted string ending in `" MB"`.
+
+  Example:
+  ```sesi
+  let sizeStr = getMB(10485760)
+  show sizeStr
+  ```
+*/
 export fn getMB(value: any) -> string {
     let bytesNum = 0
     if isNumber(value) {
@@ -1603,7 +3821,21 @@ export fn getMB(value: any) -> string {
     return str(divide(bytesNum, 1048576)) + " MB"
 }
 
-// Get the size of a file in gigabytes (GB). If the value is a number, divide it by 1073741824. If it's a string (file path), read the file and return its size in GB.
+/**
+  Formats size in gigabytes (GB) from a number or reads the target file size.
+
+  Parameters:
+  - `value`: A byte count number or file path string.
+
+  Returns:
+  - A formatted string ending in `" GB"`.
+
+  Example:
+  ```sesi
+  let sizeStr = getGB(2147483648)
+  show sizeStr
+  ```
+*/
 export fn getGB(value: any) -> string {
     let bytesNum = 0
     if isNumber(value) {
@@ -1615,7 +3847,21 @@ export fn getGB(value: any) -> string {
     return str(divide(bytesNum, 1073741824)) + " GB"
 }
 
-// Get the size of a file in terabytes (TB). If the value is a number, divide it by 1099511627776. If it's a string (file path), read the file and return its size in TB.
+/**
+  Formats size in terabytes (TB) from a number or reads the target file size.
+
+  Parameters:
+  - `value`: A byte count number or file path string.
+
+  Returns:
+  - A formatted string ending in `" TB"`.
+
+  Example:
+  ```sesi
+  let sizeStr = getTB(1099511627776)
+  show sizeStr
+  ```
+*/
 export fn getTB(value: any) -> string {
     let bytesNum = 0
     if isNumber(value) {
@@ -1627,7 +3873,21 @@ export fn getTB(value: any) -> string {
     return str(divide(bytesNum, 1099511627776)) + " TB"
 }
 
-// Convert a file to bytes. If the input is a string (file path), read the file and return its contents as an array of bytes with the file size. If the input is already an array, return it as is.
+/**
+  Reads and converts a file to raw byte data, appending size information.
+
+  Parameters:
+  - `file`: A file path string or existing byte array.
+
+  Returns:
+  - A combined string of raw byte representation and byte length summary.
+
+  Example:
+  ```sesi
+  let info = fileInBytes("sample.bin")
+  show info
+  ```
+*/
 export fn fileInBytes(file: any) -> any {
     if is_array(file) {
         return file + "\n\n" + str(len(file)) + " B"
@@ -1643,8 +3903,339 @@ export fn fileInBytes(file: any) -> any {
     }
 }
 
+/* Vector operations */
+
+/**
+  Adds two vectors element by element.
+
+  Parameters:
+  - `a`: The first vector.
+  - `b`: The second vector with the same length as `a`.
+
+  Returns:
+  - A new vector containing the sums, or an empty array for invalid input.
+
+  Example:
+  ```sesi
+  let result = vec_add([1, 2, 3], [4, 5, 6])
+  show result
+  ```
+*/
+export fn vec_add(a: array, b: array) -> array {
+    if len(a) != len(b) {
+        TERM.error("Vector addition requires vectors with equal lengths")
+        return []
+    }
+    let result = []
+    let index = 0
+    while index < len(a) {
+        let left = n(a[index])
+        let right = n(b[index])
+        if left == null || right == null {
+            TERM.error("Vector addition requires numeric values")
+            return []
+        }
+        push(result, left + right)
+        index = index + 1
+    }
+    return result
+}
+
+/**
+  Subtracts one vector from another element by element.
+
+  Parameters:
+  - `a`: The vector to subtract from.
+  - `b`: The vector to subtract, with the same length as `a`.
+
+  Returns:
+  - A new vector containing the differences, or an empty array for invalid input.
+
+  Example:
+  ```sesi
+  let result = vec_sub([4, 5, 6], [1, 2, 3])
+  show result
+  ```
+*/
+export fn vec_sub(a: array, b: array) -> array {
+    if len(a) != len(b) {
+        TERM.error("Vector subtraction requires vectors with equal lengths")
+        return []
+    }
+    let result = []
+    let index = 0
+    while index < len(a) {
+        let left = n(a[index])
+        let right = n(b[index])
+        if left == null || right == null {
+            TERM.error("Vector subtraction requires numeric values")
+            return []
+        }
+        push(result, left - right)
+        index = index + 1
+    }
+    return result
+}
+
+/**
+  Multiplies every vector component by a scalar.
+
+  Parameters:
+  - `vector`: The vector to scale.
+  - `scalar`: The numeric scale factor.
+
+  Returns:
+  - A new scaled vector, or an empty array for invalid input.
+
+  Example:
+  ```sesi
+  let result = vec_scale([1, 2, 3], 2)
+  show result
+  ```
+*/
+export fn vec_scale(vector: array, scalar: any) -> array {
+    let scalarValue = n(scalar)
+    if scalarValue == null {
+        TERM.error("Vector scaling requires a numeric scalar")
+        return []
+    }
+    let result = []
+    let index = 0
+    while index < len(vector) {
+        let value = n(vector[index])
+        if value == null {
+            TERM.error("Vector scaling requires numeric values")
+            return []
+        }
+        push(result, value * scalarValue)
+        index = index + 1
+    }
+    return result
+}
+
+/**
+  Calculates the dot product of two equal-length vectors.
+
+  Parameters:
+  - `a`: The first vector.
+  - `b`: The second vector.
+
+  Returns:
+  - The scalar dot product, or `0` for invalid input.
+
+  Example:
+  ```sesi
+  let result = vec_dot([1, 2, 3], [4, 5, 6])
+  show result
+  ```
+*/
+export fn vec_dot(a: array, b: array) -> number {
+    if len(a) != len(b) {
+        TERM.error("Vector dot product requires vectors with equal lengths")
+        return 0
+    }
+    let total = 0
+    let index = 0
+    while index < len(a) {
+        let left = n(a[index])
+        let right = n(b[index])
+        if left == null || right == null {
+            TERM.error("Vector dot product requires numeric values")
+            return 0
+        }
+        total = total + left * right
+        index = index + 1
+    }
+    return total
+}
+
+/**
+  Calculates a vector's Euclidean magnitude.
+
+  Parameters:
+  - `vector`: The vector to measure.
+
+  Returns:
+  - The vector's non-negative magnitude.
+
+  Example:
+  ```sesi
+  let result = vec_magnitude([3, 4])
+  show result
+  ```
+*/
+export fn vec_magnitude(vector: array) -> number {
+    return square_root(vec_dot(vector, vector))
+}
+
+/**
+  Converts a vector to unit length.
+
+  Parameters:
+  - `vector`: The vector to normalize.
+
+  Returns:
+  - A new unit vector, or an empty array when the vector has zero magnitude.
+
+  Example:
+  ```sesi
+  let result = vec_normalize([3, 4])
+  show result
+  ```
+*/
+export fn vec_normalize(vector: array) -> array {
+    let magnitudeValue = vec_magnitude(vector)
+    if magnitudeValue == 0 {
+        TERM.error("Cannot normalize a zero vector")
+        return []
+    }
+    return vec_scale(vector, 1 / magnitudeValue)
+}
+
+/**
+  Calculates the Euclidean distance between two vectors.
+
+  Parameters:
+  - `a`: The first position vector.
+  - `b`: The second position vector.
+
+  Returns:
+  - The distance between the vectors, or `0` for invalid input.
+
+  Example:
+  ```sesi
+  let result = vec_distance([1, 2, 3], [4, 5, 6])
+  show result
+  ```
+*/
+export fn vec_distance(a: array, b: array) -> number {
+    let difference = vec_sub(a, b)
+    if len(a) != len(b) || len(difference) == 0 && len(a) > 0 {
+        return 0
+    }
+    return vec_magnitude(difference)
+}
+
+/**
+  Calculates the three-dimensional cross product.
+
+  Parameters:
+  - `a`: A three-component vector.
+  - `b`: A three-component vector.
+
+  Returns:
+  - A new vector perpendicular to both inputs, or an empty array for invalid input.
+
+  Example:
+  ```sesi
+  let result = vec_cross([1, 0, 0], [0, 1, 0])
+  show result
+  ```
+*/
+export fn vec_cross(a: array, b: array) -> array {
+    if len(a) != 3 || len(b) != 3 {
+        TERM.error("Vector cross product requires two three-dimensional vectors")
+        return []
+    }
+    let ax = n(a[0])
+    let ay = n(a[1])
+    let az = n(a[2])
+    let bx = n(b[0])
+    let by = n(b[1])
+    let bz = n(b[2])
+    if ax == null || ay == null || az == null || bx == null || by == null || bz == null {
+        TERM.error("Vector cross product requires numeric values")
+        return []
+    }
+    return [
+        ay * bz - az * by,
+        az * bx - ax * bz,
+        ax * by - ay * bx
+    ]
+}
+
+/**
+  Calculates the angle between two vectors in radians.
+
+  Parameters:
+  - `a`: The first vector.
+  - `b`: The second vector.
+
+  Returns:
+  - The angle in radians, or `0` if either vector has zero magnitude.
+
+  Example:
+  ```sesi
+  let result = vec_angle([1, 0, 0], [0, 1, 0])
+  show result
+  ```
+*/
+export fn vec_angle(a: array, b: array) -> number {
+    if len(a) != len(b) {
+        TERM.error("Vector angle requires vectors with equal lengths")
+        return 0
+    }
+    let magnitudeA = vec_magnitude(a)
+    let magnitudeB = vec_magnitude(b)
+    if magnitudeA == 0 || magnitudeB == 0 {
+        TERM.error("Vector angle is undefined for a zero vector")
+        return 0
+    }
+    let cosineValue = vec_dot(a, b) / (magnitudeA * magnitudeB)
+    return acos(clamp(cosineValue, -1, 1))
+}
+
+/**
+  Projects one vector onto another.
+
+  Parameters:
+  - `vector`: The vector being projected.
+  - `onto`: The vector defining the projection direction.
+
+  Returns:
+  - The projected vector, or an empty array when `onto` is a zero vector.
+
+  Example:
+  ```sesi
+  let result = vec_project([3, 4, 5], [1, 0, 0])
+  show result
+  ```
+*/
+export fn vec_project(vector: array, onto: array) -> array {
+    if len(vector) != len(onto) {
+        TERM.error("Vector projection requires vectors with equal lengths")
+        return []
+    }
+    let denominator = vec_dot(onto, onto)
+    if denominator == 0 {
+        TERM.error("Cannot project onto a zero vector")
+        return []
+    }
+    return vec_scale(onto, vec_dot(vector, onto) / denominator)
+}
+
 /* Matrix operations */
-// Create a matrix with the specified number of rows and columns. If is_random is true, fill the matrix with random values between -1 and 1. Otherwise, fill it with zeros.
+/**
+  Creates a matrix with the specified number of rows and columns.
+
+  Parameters:
+  - `rows`: The number of rows. Numeric strings are accepted.
+  - `cols`: The number of columns. Numeric strings are accepted.
+  - `is_random`: If `true`, fill the matrix with random values between -1 and 1. Otherwise, fill it with zeros.
+
+  Returns:
+  - The created matrix.
+
+  Example:
+  ```sesi
+  let result = mat_create(3, 4, true)
+  show result
+  ```
+
+  Notes:
+  - The `is_random` parameter allows for quick generation of matrices suitable for initializing neural network weights.
+  - If `is_random` is `false`, the matrix will be filled with zeros.
+*/
 export fn mat_create(rows: any, cols: any, is_random: bool) -> array {
     let mat = []
     let r = 0
@@ -1665,8 +4256,23 @@ export fn mat_create(rows: any, cols: any, is_random: bool) -> array {
     return mat
 }
 
-// Create a random matrix in [-limit, limit]. This lets callers choose an
-// initialization scale appropriate for the layer's fan-in and fan-out.
+/**
+  Creates a random matrix with values in the range [-limit, limit].
+
+  Parameters:
+  - `rows`: The number of rows. Numeric strings are accepted.
+  - `cols`: The number of columns. Numeric strings are accepted.
+  - `limit`: The maximum absolute value for the random entries. Numeric strings are accepted.
+
+  Returns:
+  - The created matrix.
+
+  Example:
+  ```sesi
+  let result = mat_create_scaled(3, 4, 0.5)
+  show result
+  ```
+*/
 export fn mat_create_scaled(rows: any, cols: any, limit: any) -> array {
     let mat = []
     let r = 0
@@ -1683,79 +4289,845 @@ export fn mat_create_scaled(rows: any, cols: any, limit: any) -> array {
     return mat
 }
 
+/**
+  Creates a square identity matrix.
+
+  Parameters:
+  - `size`: The number of rows and columns. Numeric strings are accepted.
+
+  Returns:
+  - A square matrix with ones on the main diagonal and zeros elsewhere.
+  - An empty array when `size` is not a positive integer.
+
+  Example:
+  ```sesi
+  let result = mat_identity(4)
+  show result
+  ```
+*/
+export fn mat_identity(size: any) -> array {
+    let dimension = n(size)
+    if dimension == null || dimension < 1 || dimension != floor(dimension) {
+        TERM.error("Identity matrix size must be a positive integer")
+        return []
+    }
+
+    let result = []
+    let rowIndex = 0
+    while rowIndex < dimension {
+        let row = []
+        let columnIndex = 0
+        while columnIndex < dimension {
+            if rowIndex == columnIndex {
+                push(row, 1)
+            } else {
+                push(row, 0)
+            }
+            columnIndex = columnIndex + 1
+        }
+        push(result, row)
+        rowIndex = rowIndex + 1
+    }
+    return result
+}
+
+/**
+  Adds the values on a square matrix's main diagonal.
+
+  Parameters:
+  - `a`: A non-empty square matrix containing numeric values or numeric strings.
+
+  Returns:
+  - The sum of the main diagonal.
+  - `0` when the matrix is empty, non-square, or contains a non-numeric diagonal value.
+
+  Example:
+  ```sesi
+  let result = mat_trace([[1, 2], [3, 4]])
+  show result
+  ```
+*/
+export fn mat_trace(a: array) -> number {
+    let size = len(a)
+    if size == 0 {
+        TERM.error("Matrix trace requires a non-empty square matrix")
+        return 0
+    }
+
+    let total = 0
+    let rowIndex = 0
+    while rowIndex < size {
+        if !is_array(a[rowIndex]) || len(a[rowIndex]) != size {
+            TERM.error("Matrix trace requires a square matrix")
+            return 0
+        }
+        let diagonalValue = n(a[rowIndex][rowIndex])
+        if diagonalValue == null {
+            TERM.error("Matrix trace requires numeric values")
+            return 0
+        }
+        total = total + diagonalValue
+        rowIndex = rowIndex + 1
+    }
+    return total
+}
+
+/**
+  Calculates a square matrix's determinant using Gaussian elimination with partial pivoting.
+
+  Parameters:
+  - `a`: A non-empty square matrix containing numeric values or numeric strings.
+
+  Returns:
+  - The determinant without mutating the input matrix.
+  - `0` for a singular matrix or invalid input.
+
+  Example:
+  ```sesi
+  let result = mat_determinant([[1, 2], [3, 4]])
+  show result
+  ```
+*/
+export fn mat_determinant(a: array) -> number {
+    let size = len(a)
+    if size == 0 {
+        TERM.error("Matrix determinant requires a non-empty square matrix")
+        return 0
+    }
+
+    let work = []
+    let rowIndex = 0
+    while rowIndex < size {
+        if !is_array(a[rowIndex]) || len(a[rowIndex]) != size {
+            TERM.error("Matrix determinant requires a square matrix")
+            return 0
+        }
+
+        let row = []
+        let columnIndex = 0
+        while columnIndex < size {
+            let value = n(a[rowIndex][columnIndex])
+            if value == null {
+                TERM.error("Matrix determinant requires numeric values")
+                return 0
+            }
+            push(row, value)
+            columnIndex = columnIndex + 1
+        }
+        push(work, row)
+        rowIndex = rowIndex + 1
+    }
+
+    let determinant = 1
+    let pivotIndex = 0
+    while pivotIndex < size {
+        let pivotRow = pivotIndex
+        let candidateRow = pivotIndex + 1
+        while candidateRow < size {
+            if abs(work[candidateRow][pivotIndex]) > abs(work[pivotRow][pivotIndex]) {
+                pivotRow = candidateRow
+            }
+            candidateRow = candidateRow + 1
+        }
+
+        if work[pivotRow][pivotIndex] == 0 {
+            return 0
+        }
+
+        if pivotRow != pivotIndex {
+            let swappedRow = work[pivotIndex]
+            work[pivotIndex] = work[pivotRow]
+            work[pivotRow] = swappedRow
+            determinant = 0 - determinant
+        }
+
+        let pivotValue = work[pivotIndex][pivotIndex]
+        determinant = determinant * pivotValue
+        rowIndex = pivotIndex + 1
+        while rowIndex < size {
+            let factorValue = work[rowIndex][pivotIndex] / pivotValue
+            let columnIndex = pivotIndex + 1
+            while columnIndex < size {
+                work[rowIndex][columnIndex] = work[rowIndex][columnIndex] - factorValue * work[pivotIndex][columnIndex]
+                columnIndex = columnIndex + 1
+            }
+            rowIndex = rowIndex + 1
+        }
+        pivotIndex = pivotIndex + 1
+    }
+    return determinant
+}
+
+/**
+  Checks whether a matrix is non-empty and square.
+
+  Parameters:
+  - `a`: The matrix to inspect.
+
+  Returns:
+  - `true` when row and column counts match; otherwise `false`.
+
+  Example:
+  ```sesi
+  let result = mat_is_square([[1, 2], [3, 4]])
+  show result
+  ```
+*/
+export fn mat_is_square(a: array) -> bool {
+    let size = len(a)
+    if size == 0 {
+        return false
+    }
+    let rowIndex = 0
+    while rowIndex < size {
+        if !is_array(a[rowIndex]) || len(a[rowIndex]) != size {
+            return false
+        }
+        rowIndex = rowIndex + 1
+    }
+    return true
+}
+
+/**
+  Extracts the main diagonal of a square matrix.
+
+  Parameters:
+  - `a`: A non-empty square matrix.
+
+  Returns:
+  - A new array containing the diagonal, or an empty array for invalid input.
+
+  Example:
+  ```sesi
+  let result = mat_diagonal([[1, 2], [3, 4]])
+  show result
+  ```
+*/
+export fn mat_diagonal(a: array) -> array {
+    if !mat_is_square(a) {
+        TERM.error("Matrix diagonal requires a non-empty square matrix")
+        return []
+    }
+    let result = []
+    let index = 0
+    while index < len(a) {
+        let value = n(a[index][index])
+        if value == null {
+            TERM.error("Matrix diagonal requires numeric values")
+            return []
+        }
+        push(result, value)
+        index = index + 1
+    }
+    return result
+}
+
+/**
+  Removes one row and one column from a square matrix.
+
+  Parameters:
+  - `a`: A non-empty square matrix.
+  - `excludedRow`: The zero-based row index to remove.
+  - `excludedColumn`: The zero-based column index to remove.
+
+  Returns:
+  - The resulting minor matrix, or an empty array for invalid input.
+
+  Example:
+
+  ```sesi
+  let result = mat_minor([[1, 2], [3, 4]], 0, 1)
+  show result
+  ```
+*/
+export fn mat_minor(a: array, excludedRow: any, excludedColumn: any) -> array {
+    if !mat_is_square(a) {
+        TERM.error("Matrix minor requires a non-empty square matrix")
+        return []
+    }
+    let rowToRemove = n(excludedRow)
+    let columnToRemove = n(excludedColumn)
+    if rowToRemove == null || columnToRemove == null || rowToRemove != floor(rowToRemove) || columnToRemove != floor(columnToRemove) || rowToRemove < 0 || columnToRemove < 0 || rowToRemove >= len(a) || columnToRemove >= len(a) {
+        TERM.error("Matrix minor indices must identify an existing row and column")
+        return []
+    }
+
+    let result = []
+    let rowIndex = 0
+    while rowIndex < len(a) {
+        if rowIndex != rowToRemove {
+            let row = []
+            let columnIndex = 0
+            while columnIndex < len(a) {
+                if columnIndex != columnToRemove {
+                    push(row, a[rowIndex][columnIndex])
+                }
+                columnIndex = columnIndex + 1
+            }
+            push(result, row)
+        }
+        rowIndex = rowIndex + 1
+    }
+    return result
+}
+
+/**
+  Calculates one cofactor of a square matrix.
+
+  Parameters:
+  - `a`: A non-empty square matrix.
+  - `row`: The zero-based row index.
+  - `column`: The zero-based column index.
+
+  Returns:
+  - The signed determinant of the selected minor, or `0` for invalid input.
+
+  Example:
+
+  ```sesi
+  let result = mat_cofactor([[1, 2], [3, 4]], 0, 1)
+  show result
+  ```
+*/
+export fn mat_cofactor(a: array, row: any, column: any) -> number {
+    if !mat_is_square(a) {
+        TERM.error("Matrix cofactor requires a non-empty square matrix")
+        return 0
+    }
+    let rowIndex = n(row)
+    let columnIndex = n(column)
+    if rowIndex == null || columnIndex == null || rowIndex != floor(rowIndex) || columnIndex != floor(columnIndex) || rowIndex < 0 || columnIndex < 0 || rowIndex >= len(a) || columnIndex >= len(a) {
+        TERM.error("Matrix cofactor indices must identify an existing row and column")
+        return 0
+    }
+    if len(a) == 1 {
+        return 1
+    }
+    let value = mat_determinant(mat_minor(a, rowIndex, columnIndex))
+    if (rowIndex + columnIndex) % 2 == 1 {
+        return 0 - value
+    }
+    return value
+}
+
+/**
+  Calculates the adjugate of a square matrix.
+
+  Parameters:
+  - `a`: A non-empty square matrix.
+
+  Returns:
+  - The transposed cofactor matrix, or an empty array for invalid input.
+
+  Example:
+
+  ```sesi
+  let result = mat_adjugate([[1, 2], [3, 4]])
+  show result
+  ```
+*/
+export fn mat_adjugate(a: array) -> array {
+    if !mat_is_square(a) {
+        TERM.error("Matrix adjugate requires a non-empty square matrix")
+        return []
+    }
+    if len(a) == 1 {
+        return [[1]]
+    }
+    let result = []
+    let rowIndex = 0
+    while rowIndex < len(a) {
+        let row = []
+        let columnIndex = 0
+        while columnIndex < len(a) {
+            push(row, mat_cofactor(a, columnIndex, rowIndex))
+            columnIndex = columnIndex + 1
+        }
+        push(result, row)
+        rowIndex = rowIndex + 1
+    }
+    return result
+}
+
+/**
+  Calculates the multiplicative inverse of a square matrix.
+
+  Parameters:
+  - `a`: A non-empty, non-singular square matrix.
+
+  Returns:
+  - The inverse matrix, or an empty array when no inverse exists.
+
+  Example:
+
+  ```sesi
+  let result = mat_inverse([[1, 2], [3, 4]])
+  show result
+  ```
+*/
+export fn mat_inverse(a: array) -> array {
+    if !mat_is_square(a) {
+        TERM.error("Matrix inverse requires a non-empty square matrix")
+        return []
+    }
+    let determinant = mat_determinant(a)
+    if determinant == 0 {
+        TERM.error("Singular matrix does not have an inverse")
+        return []
+    }
+    return mat_scale(mat_adjugate(a), 1 / determinant)
+}
+
+/**
+  Raises a square matrix to a non-negative integer power using exponentiation by squaring.
+
+  Parameters:
+  - `a`: A non-empty square matrix.
+  - `exponentValue`: A non-negative integer or numeric string.
+
+  Returns:
+  - The powered matrix, or an empty array for invalid input.
+
+  Example:
+
+  ```sesi
+  let result = mat_power([[1, 2], [3, 4]], 2)
+  show result
+  ```
+*/
+export fn mat_power(a: array, exponentValue: any) -> array {
+    if !mat_is_square(a) {
+        TERM.error("Matrix power requires a non-empty square matrix")
+        return []
+    }
+    let remaining = n(exponentValue)
+    if remaining == null || remaining < 0 || remaining != floor(remaining) {
+        TERM.error("Matrix power requires a non-negative integer exponent")
+        return []
+    }
+
+    let result = mat_identity(len(a))
+    let base = a
+    while remaining > 0 {
+        if remaining % 2 == 1 {
+            result = mat_dot(result, base)
+        }
+        remaining = floor(remaining / 2)
+        if remaining > 0 {
+            base = mat_dot(base, base)
+        }
+    }
+    return result
+}
+
+/**
+  Calculates a matrix's Frobenius norm.
+
+  Parameters:
+  - `a`: A non-empty rectangular matrix containing numeric values.
+
+  Returns:
+  - The square root of the sum of squared elements, or `0` for invalid input.
+
+  Example:
+
+  ```sesi
+  let result = mat_frobenius_norm([[1, 2], [3, 4]])
+  show result
+  ```
+*/
+export fn mat_frobenius_norm(a: array) -> number {
+    if len(a) == 0 || !is_array(a[0]) || len(a[0]) == 0 {
+        TERM.error("Frobenius norm requires a non-empty matrix")
+        return 0
+    }
+    let columns = len(a[0])
+    let total = 0
+    let rowIndex = 0
+    while rowIndex < len(a) {
+        if !is_array(a[rowIndex]) || len(a[rowIndex]) != columns {
+            TERM.error("Frobenius norm requires a rectangular matrix")
+            return 0
+        }
+        let columnIndex = 0
+        while columnIndex < columns {
+            let value = n(a[rowIndex][columnIndex])
+            if value == null {
+                TERM.error("Frobenius norm requires numeric values")
+                return 0
+            }
+            total = total + value * value
+            columnIndex = columnIndex + 1
+        }
+        rowIndex = rowIndex + 1
+    }
+    return square_root(total)
+}
+
+/**
+  Checks whether a square matrix equals its transpose within a tolerance.
+
+  Parameters:
+  - `a`: The matrix to inspect.
+  - `tolerance`: Maximum allowed absolute difference; defaults to `epsilon`.
+
+  Returns:
+  - `true` when the matrix is symmetric; otherwise `false`.
+
+  Example:
+
+  ```sesi
+  let result = mat_is_symmetric([[1, 2], [2, 1]])
+  show result
+  ```
+*/
+export fn mat_is_symmetric(a: array, tolerance: any = 0.000000000001) -> bool {
+    if !mat_is_square(a) {
+        return false
+    }
+    let toleranceValue = n(tolerance)
+    if toleranceValue == null || toleranceValue < 0 {
+        return false
+    }
+    let rowIndex = 0
+    while rowIndex < len(a) {
+        let columnIndex = rowIndex + 1
+        while columnIndex < len(a) {
+            let left = n(a[rowIndex][columnIndex])
+            let right = n(a[columnIndex][rowIndex])
+            if left == null || right == null || abs(left - right) > toleranceValue {
+                return false
+            }
+            columnIndex = columnIndex + 1
+        }
+        rowIndex = rowIndex + 1
+    }
+    return true
+}
+
+/**
+  Multiplies a matrix by a column vector.
+
+  Parameters:
+  - `a`: A non-empty rectangular matrix.
+  - `vector`: A vector whose length equals the matrix's column count.
+
+  Returns:
+  - A result vector with one value per matrix row, or an empty array for invalid input.
+
+  Example:
+
+  ```sesi
+  let result = mat_vector_multiply([[1, 2], [3, 4]], [5, 6])
+  show result
+  ```
+*/
+export fn mat_vector_multiply(a: array, vector: array) -> array {
+    if len(a) == 0 || len(vector) == 0 {
+        TERM.error("Matrix-vector multiplication requires non-empty inputs")
+        return []
+    }
+    let result = []
+    let rowIndex = 0
+    while rowIndex < len(a) {
+        if !is_array(a[rowIndex]) || len(a[rowIndex]) != len(vector) {
+            TERM.error("Matrix column count must match vector length")
+            return []
+        }
+        let value = vec_dot(a[rowIndex], vector)
+        push(result, value)
+        rowIndex = rowIndex + 1
+    }
+    return result
+}
+
 /* 
     Matrix operations: 
         transpose, dot product, addition, subtraction, 
         element-wise multiplication, scaling, sigmoid activation, 
         derivative of sigmoid, sum of rows, mean squared error. 
 */
-// Transpose a matrix.
+
+/**
+  Transposes a matrix.
+
+  Parameters:
+  - `a`: A non-empty rectangular matrix.
+
+  Returns:
+  - The transposed matrix, or an empty array for invalid input.
+*/
 export fn mat_transpose(a: array) -> array {
     return matrix_transpose(a)
 }
 
-// Perform matrix multiplication (dot product) of two matrices.
+/**
+  Performs matrix multiplication (dot product) of two matrices.
+
+  Parameters:
+  - `a`: A non-empty rectangular matrix.
+  - `b`: A non-empty rectangular matrix whose row count equals the column count of `a`.
+
+  Returns:
+  - The resulting matrix from the dot product, or an empty array for invalid input.
+
+  Example:
+
+  ```sesi
+  let result = mat_dot([[1, 2], [3, 4]], [[5, 6], [7, 8]])
+  show result
+  ```
+*/
 export fn mat_dot(a: array, b: array) -> array {
     return matrix_dot(a, b)
 }
 
-// Add two matrices element-wise.
+/**
+  Performs element-wise addition of two matrices.
+
+  Parameters:
+  - `a`: A non-empty rectangular matrix.
+  - `b`: A non-empty rectangular matrix of the same dimensions as `a`.
+
+  Returns:
+  - The resulting matrix from element-wise addition, or an empty array for invalid input.
+
+  Example:
+
+  ```sesi
+  let result = mat_add([[1, 2], [3, 4]], [[5, 6], [7, 8]])
+  show result
+  ```
+*/
 export fn mat_add(a: array, b: array) -> array {
     return matrix_add(a, b)
 }
 
-// Subtract two matrices element-wise.
+/**
+  Performs element-wise subtraction of two matrices.
+
+  Parameters:
+  - `a`: A non-empty rectangular matrix.
+  - `b`: A non-empty rectangular matrix of the same dimensions as `a`.
+
+  Returns:
+  - The resulting matrix from element-wise subtraction, or an empty array for invalid input.
+  
+  Example:
+
+  ```sesi
+  let result = mat_sub([[1, 2], [3, 4]], [[5, 6], [7, 8]])
+  show result
+  ```
+*/
 export fn mat_sub(a: array, b: array) -> array {
     return matrix_sub(a, b)
 }
 
-// Multiply two matrices element-wise.
+/**
+  Performs element-wise multiplication of two matrices.
+
+  Parameters:
+  - `a`: A non-empty rectangular matrix.
+  - `b`: A non-empty rectangular matrix of the same dimensions as `a`.
+
+  Returns:
+  - The resulting matrix from element-wise multiplication, or an empty array for invalid input.
+
+  Example:
+
+  ```sesi
+  let result = mat_mul_elements([[1, 2], [3, 4]], [[5, 6], [7, 8]])
+  show result
+  ```
+*/
 export fn mat_mul_elements(a: array, b: array) -> array {
     return matrix_mul_elements(a, b)
 }
 
-// Scale a matrix by a scalar value.
+/**
+  Scales a matrix by a scalar value.
+
+  Parameters:
+  - `a`: A non-empty rectangular matrix.
+  - `scalar`: A numeric value to scale the matrix by.
+
+  Returns:
+  - The resulting scaled matrix, or an empty array for invalid input.
+
+  Example:
+
+  ```sesi
+  let result = mat_scale([[1, 2], [3, 4]], 2)
+  show result
+  ```
+*/
 export fn mat_scale(a: array, scalar: number) -> array {
     return matrix_scale(a, scalar)
 }
 
-// Apply the sigmoid activation function to each element of a matrix.
+/**
+  Applies the sigmoid activation function to each element of a matrix.
+
+  Parameters:
+  - `a`: A non-empty rectangular matrix.
+
+  Returns:
+  - The resulting matrix after applying the sigmoid function, or an empty array for invalid input.
+
+  Example:
+
+  ```sesi
+  let result = mat_sigmoid([[1, 2], [3, 4]])
+  show result
+  ```
+*/
 export fn mat_sigmoid(a: array) -> array {
     return matrix_sigmoid(a)
 }
 
-// Apply the derivative of the sigmoid function to each element of a matrix.
+/**
+  Applies the derivative of the sigmoid function to each element of a matrix.
+
+  Parameters:
+  - `a`: A non-empty rectangular matrix.
+
+  Returns:
+  - The resulting matrix after applying the derivative of the sigmoid function, or an empty array for invalid input.
+
+  Example:
+
+  ```sesi
+  let result = mat_dsigmoid([[1, 2], [3, 4]])
+  show result
+  ```
+*/
 export fn mat_dsigmoid(a: array) -> array {
     return matrix_dsigmoid(a)
 }
 
-// Sum the rows of a matrix and return an array containing the sum of each row.
+/**
+  Sums the rows of a matrix and returns an array containing the sum of each row.
+
+  Parameters:
+  - `a`: A non-empty rectangular matrix.
+
+  Returns:
+  - An array containing the sum of each row, or an empty array for invalid input.
+
+  Example:
+
+  ```sesi
+  let result = mat_sum_rows([[1, 2], [3, 4]])
+  show result
+  ```
+*/
 export fn mat_sum_rows(a: array) -> array {
     return matrix_sum_rows(a)
 }
 
-// Calculate the mean squared error (MSE) between two matrices. This function computes the average of the squared differences between corresponding elements of the two matrices.
+/**
+  Calculates the mean squared error (MSE) between two matrices. This function computes the average of the squared differences between corresponding elements of the two matrices.
+
+  Parameters:
+  - `a`: A non-empty rectangular matrix.
+  - `b`: A non-empty rectangular matrix of the same dimensions as `a`.
+
+  Returns:
+  - The mean squared error as a number, or 0 for invalid input.
+
+  Example:
+
+  ```sesi
+  let result = mat_mse([[1, 2], [3, 4]], [[5, 6], [7, 8]])
+  show result
+  ```
+*/
 export fn mat_mse(a: array, b: array) -> number {
     return matrix_mse(a, b)
 }
 
 /* Complex math theories and functions */
-// Create a complex number from real and imaginary parts.
+/**
+  Creates a complex number from real and imaginary parts.
+
+  Parameters:
+  - `real`: The real part of the complex number.
+  - `imaginary`: The imaginary part of the complex number.
+
+  Returns:
+  - An object representing the complex number with `real` and `imaginary` properties.
+
+  Example:
+
+  ```sesi
+  let c = complexNumber(3, 4)
+  show c
+  ```
+*/
 export fn complexNumber(real: any, imaginary: any) -> object {
     return {"real": n(real), "imaginary": n(imaginary)}
 }
 
-// Add two complex numbers.
+/**
+  Adds two complex numbers.
+
+  Parameters:
+  - `a`: An object representing the first complex number with `real` and `imaginary` properties.
+  - `b`: An object representing the second complex number with `real` and `imaginary` properties.
+
+  Returns:
+  - An object representing the sum of the two complex numbers.
+
+  Example:
+
+  ```sesi
+  let result = complexAdd(complexNumber(3, 4), complexNumber(1, 2))
+  show result
+  ```
+*/
 export fn complexAdd(a: object, b: object) -> object {
     return {"real": add(n(a.real), n(b.real)), "imaginary": add(n(a.imaginary), n(b.imaginary))}
 }
 
-// Subtract two complex numbers.
+/**
+  Subtracts the second complex number from the first complex number.
+
+  Parameters:
+  - `a`: An object representing the first complex number with `real` and `imaginary` properties.
+  - `b`: An object representing the second complex number with `real` and `imaginary` properties.
+
+  Returns:
+  - An object representing the difference of the two complex numbers.
+
+  Example:
+
+  ```sesi
+  let result = complexSubtract(complexNumber(3, 4), complexNumber(1, 2))
+  show result
+  ```
+*/
 export fn complexSubtract(a: object, b: object) -> object {
     return {"real": subtract(n(a.real), n(b.real)), "imaginary": subtract(n(a.imaginary), n(b.imaginary))}
 }
 
-// Multiply two complex numbers.
+/**
+  Multiplies two complex numbers.
+
+  Parameters:
+  - `a`: An object representing the first complex number with `real` and `imaginary` properties.
+  - `b`: An object representing the second complex number with `real` and `imaginary` properties.
+
+  Returns:
+  - An object representing the product of the two complex numbers.
+
+  Example:
+
+  ```sesi
+  let result = complexMultiply(complexNumber(3, 4), complexNumber(1, 2))
+  show result
+  ```
+*/
 export fn complexMultiply(a: object, b: object) -> object {
     return {
         "real": subtract(multiply(n(a.real), n(b.real)), multiply(n(a.imaginary), n(b.imaginary))),
@@ -1763,7 +5135,23 @@ export fn complexMultiply(a: object, b: object) -> object {
     }
 }
 
-// Divide two complex numbers.
+/**
+  Divides the first complex number by the second complex number.
+
+  Parameters:
+  - `a`: An object representing the first complex number with `real` and `imaginary` properties.
+  - `b`: An object representing the second complex number with `real` and `imaginary` properties.
+
+  Returns:
+  - An object representing the quotient of the two complex numbers.
+
+  Example:
+
+  ```sesi
+  let result = complexDivide(complexNumber(3, 4), complexNumber(1, 2))
+  show result
+  ```
+*/
 export fn complexDivide(a: object, b: object) -> object {
     let denominator = 0
     denominator = add(square(n(b.real)), square(n(b.imaginary)))
@@ -1773,19 +5161,65 @@ export fn complexDivide(a: object, b: object) -> object {
     }
 }
 
-// Calculate the magnitude of a complex number.
+/**
+  Calculates the magnitude of a complex number.
+
+  Parameters:
+  - `a`: An object representing the complex number with `real` and `imaginary` properties.
+
+  Returns:
+  - The magnitude of the complex number as a number.
+
+  Example:
+
+  ```sesi
+  let result = complexMagnitude(complexNumber(3, 4))
+  show result
+  ```
+*/
 export fn complexMagnitude(a: object) -> number {
     return square_root(add(square(n(a.real)), square(n(a.imaginary))))
 }
 
-// Calculate the conjugate of a complex number.
+/**
+  Calculates the conjugate of a complex number.
+
+  Parameters:
+  - `a`: An object representing the complex number with `real` and `imaginary` properties.
+
+  Returns:
+  - An object representing the conjugate of the complex number.
+
+  Example:
+
+  ```sesi
+  let result = complexConjugate(complexNumber(3, 4))
+  show result
+  ```
+*/
 export fn complexConjugate(a: object) -> object {
     return {"real": n(a.real), "imaginary": multiply(n(a.imaginary), -1)}
 }
 
-// Calculate the relativistic mass of an object.
+/**
+  Calculates the relativistic mass of an object moving at a given velocity.
+
+  Parameters:
+  - `mass`: The rest mass of the object.
+  - `velocity`: The velocity of the object.
+
+  Returns:
+  - The relativistic mass of the object as a number.
+
+  Example:
+
+  ```sesi
+  let result = relativity(1.0, 100000000)
+  show result
+  ```
+*/
 export fn relativity(mass: any, velocity: any) -> number {
-    let c = 299792458 // Speed of light in m/s
+    let c = speedOfLight
     let v = n(velocity)
     if v >= c {
         TERM.error("Velocity must be less than the speed of light.")
@@ -1794,34 +5228,111 @@ export fn relativity(mass: any, velocity: any) -> number {
     return divide(n(mass), square_root(subtract(1, divide(square(v), square(c)))))
 }
 
-// Calculate the gravitational force between two objects.
+let G = 0.0000000000667430 // Gravitational constant in m^3 kg^-1 s^-2
+let c = speedOfLight // Speed of light in m/s
+
+/**
+  Calculates the gravitational force between two objects.
+
+  Parameters:
+  - `mass1`: The mass of the first object.
+  - `mass2`: The mass of the second object.
+  - `distance`: The distance between the two objects.
+
+  Returns:
+  - The gravitational force between the two objects as a number.
+
+  Example:
+
+  ```sesi
+  let result = gravitationalForce(5.972e24, 7.348e22, 384400000)
+  show result
+  ```
+*/
 export fn gravitationalForce(mass1: any, mass2: any, distance: any) -> number {
-    let G = 0.0000000000667430 // Gravitational constant in m^3 kg^-1 s^-2
     return divide(multiply(G, multiply(n(mass1), n(mass2))), square(n(distance)))
 }
 
-// Calculate the escape velocity of an object.
+/**
+  Calculates the escape velocity of an object.
+
+  Parameters:
+  - `mass`: The mass of the object.
+  - `radius`: The radius of the object.
+
+  Returns:
+  - The escape velocity of the object as a number.
+
+  Example:
+
+  ```sesi
+  let result = escapeVelocity(5.972e24, 6371000)
+  show result
+  ```
+*/
 export fn escapeVelocity(mass: any, radius: any) -> number {
-    let G = 0.0000000000667430 // Gravitational constant in m^3 kg^-1 s^-2
     return square_root(divide(multiply(2, multiply(G, n(mass))), n(radius)))
 }
 
-// Calculate the orbital period of an object.
+/**
+  Calculates the orbital period of an object.
+
+  Parameters:
+  - `mass`: The mass of the central object.
+  - `radius`: The radius of the orbit.
+
+  Returns:
+  - The orbital period of the object as a number.
+
+  Example:
+
+  ```sesi
+  let result = orbitalPeriod(5.972e24, 6371000)
+  show result
+  ```
+*/
 export fn orbitalPeriod(mass: any, radius: any) -> number {
-    let G = 0.0000000000667430 // Gravitational constant in m^3 kg^-1 s^-2
-    return multiply(2 * PI, square_root(divide(cube(n(radius)), multiply(G, n(mass)))))
+    return multiply(2 * pi, square_root(divide(cube(n(radius)), multiply(G, n(mass)))))
 }
 
-// Calculate the Schwarzschild radius of an object.
+/**
+  Calculates the Schwarzschild radius of an object.
+
+  Parameters:
+  - `mass`: The mass of the object.
+
+  Returns:
+  - The Schwarzschild radius of the object as a number.
+
+  Example:
+
+  ```sesi
+  let result = schwarzschildRadius(5.972e24)
+  show result
+  ```
+*/
 export fn schwarzschildRadius(mass: any) -> number {
-    let G = 0.0000000000667430 // Gravitational constant in m^3 kg^-1 s^-2
-    let c = 299792458 // Speed of light in m/s
     return divide(multiply(2, multiply(G, n(mass))), square(c))
 }
 
-// Calculate the time dilation of an object.
+/**
+  Calculates the time dilation of an object moving at a given velocity.
+
+  Parameters:
+  - `properTime`: The proper time experienced by the object.
+  - `velocity`: The velocity of the object.
+
+  Returns:
+  - The dilated time experienced by the object as a number.
+
+  Example:
+
+  ```sesi
+  let result = timeDilation(1.0, 100000000)
+  show result
+  ```
+*/
 export fn timeDilation(properTime: any, velocity: any) -> number {
-    let c = 299792458 // Speed of light in m/s
     let v = n(velocity)
     if v >= c {
         TERM.error("Velocity must be less than the speed of light.")
@@ -1829,7 +5340,6 @@ export fn timeDilation(properTime: any, velocity: any) -> number {
     }
     return multiply(n(properTime), square_root(subtract(1, divide(square(v), square(c)))))
 }
-
 
 let tool_refs = {}
 
@@ -1887,6 +5397,7 @@ fn getTools() {
     registerTool("round", "Round a value to the nearest integer.", round)
     registerTool("sign", "Return the sign of a number as -1, 0, or 1.", sign)
     registerTool("trunc", "Truncate a number toward zero.", trunc)
+    registerTool("hash", "Compute a hash value for the given input, optionally using a seed.", hash)
     registerTool("fractionalPart", "Return the signed fractional part of a number.", fractionalPart)
     registerTool("approxEqual", "Compare two numbers using an absolute tolerance.", approxEqual)
     registerTool("lerp", "Linearly interpolate between two values.", lerp)
@@ -1994,8 +5505,31 @@ fn getTools() {
     registerTool("getGB", "Get the size of a file in gigabytes (GB).", getGB)
     registerTool("getTB", "Get the size of a file in terabytes (TB).", getTB)
     registerTool("fileInBytes", "Convert a file to bytes.", fileInBytes)
+    registerTool("vec_add", "Add two vectors element by element.", vec_add)
+    registerTool("vec_sub", "Subtract two vectors element by element.", vec_sub)
+    registerTool("vec_scale", "Scale a vector by a scalar value.", vec_scale)
+    registerTool("vec_dot", "Calculate the dot product of two vectors.", vec_dot)
+    registerTool("vec_magnitude", "Calculate a vector's Euclidean magnitude.", vec_magnitude)
+    registerTool("vec_normalize", "Normalize a vector to unit length.", vec_normalize)
+    registerTool("vec_distance", "Calculate the Euclidean distance between two vectors.", vec_distance)
+    registerTool("vec_cross", "Calculate the cross product of two three-dimensional vectors.", vec_cross)
+    registerTool("vec_angle", "Calculate the angle between two vectors in radians.", vec_angle)
+    registerTool("vec_project", "Project one vector onto another.", vec_project)
     registerTool("mat_create", "Create a matrix with the specified number of rows and columns.", mat_create)
     registerTool("mat_create_scaled", "Create a random matrix in [-limit, limit].", mat_create_scaled)
+    registerTool("mat_identity", "Create a square identity matrix.", mat_identity)
+    registerTool("mat_trace", "Calculate the trace of a square matrix.", mat_trace)
+    registerTool("mat_determinant", "Calculate the determinant of a square matrix.", mat_determinant)
+    registerTool("mat_is_square", "Check whether a matrix is non-empty and square.", mat_is_square)
+    registerTool("mat_diagonal", "Extract a square matrix's main diagonal.", mat_diagonal)
+    registerTool("mat_minor", "Remove one row and column from a square matrix.", mat_minor)
+    registerTool("mat_cofactor", "Calculate one cofactor of a square matrix.", mat_cofactor)
+    registerTool("mat_adjugate", "Calculate the adjugate of a square matrix.", mat_adjugate)
+    registerTool("mat_inverse", "Calculate the inverse of a non-singular square matrix.", mat_inverse)
+    registerTool("mat_power", "Raise a square matrix to a non-negative integer power.", mat_power)
+    registerTool("mat_frobenius_norm", "Calculate a matrix's Frobenius norm.", mat_frobenius_norm)
+    registerTool("mat_is_symmetric", "Check whether a square matrix is symmetric.", mat_is_symmetric)
+    registerTool("mat_vector_multiply", "Multiply a matrix by a column vector.", mat_vector_multiply)
     registerTool("mat_transpose", "Transpose a matrix.", mat_transpose)
     registerTool("mat_dot", "Perform matrix multiplication (dot product) of two matrices.", mat_dot)
     registerTool("mat_add", "Add two matrices element-wise.", mat_add)

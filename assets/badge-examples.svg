@@ -1,10 +1,21 @@
-<svg width="200" height="32" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0" y="0" width="200" height="32" fill="#111827" ry="8" rx="8" />
-  <rect x="0" y="0" width="88" height="32" fill="#374151" ry="8" rx="8" />
-  <rect x="80" y="0" width="8" height="32" fill="#374151" />
-  <rect x="88" y="0" width="112" height="32" fill="#059669" ry="8" rx="8" />
-  <rect x="88" y="0" width="8" height="32" fill="#059669" />
-  <rect x="0" y="0" width="200" height="15" fill="#ffffff" ry="8" rx="8" opacity="0.08" />
-  <text x="12" y="21" font-size="14" fill="#ffffff" font-weight="600" font-family="system-ui, sans-serif">Examples</text>
-  <text x="100" y="21" font-size="14" fill="#ffffff" font-weight="700" font-family="system-ui, sans-serif">6 workflows</text>
+<svg width="213" height="28" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="surface" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#253142" />
+    <stop offset="100%" stop-color="#141c29" />
+  </linearGradient>
+    <linearGradient id="tint" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="41.31455399061033%" stop-color="#059669" stop-opacity="0" />
+    <stop offset="41.31455399061033%" stop-color="#059669" stop-opacity="0.27" />
+    <stop offset="100%" stop-color="#059669" stop-opacity="0.15" />
+  </linearGradient>
+  </defs>
+  <title>Examples: 6 workflows</title>
+  <rect x="0" y="0" width="213" height="28" fill="url(#surface)" rx="7" />
+  <rect x="0" y="0" width="213" height="28" fill="url(#tint)" rx="7" />
+  <line x1="88" y1="1" x2="88" y2="27" stroke="#ffffff" stroke-opacity="0.16" />
+  <rect x="0.5" y="0.5" width="212" height="27" fill="none" rx="6.5" stroke="#ffffff" stroke-opacity="0.19" />
+  <circle cx="99" cy="14" r="3.5" fill="#059669" stroke="#ffffff" stroke-opacity="0.44" stroke-width="1" />
+  <text x="44" y="18.5" font-size="13" fill="#dbe5f1" font-family="system-ui, -apple-system, sans-serif" font-weight="550" text-anchor="middle">Examples</text>
+  <text x="111" y="18.5" font-size="13" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-weight="700">6 workflows</text>
 </svg>

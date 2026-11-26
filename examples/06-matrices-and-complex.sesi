@@ -1,5 +1,5 @@
-// Use matrix exports for a tiny linear model, then transform a complex signal.
-allow "../main.sesi" in with {mat_dot, mat_transpose, mat_scale, mat_mse, complexNumber, complexMultiply, complexMagnitude, complexConjugate}
+// Use vector and matrix exports for linear algebra, then transform a complex signal.
+allow "../main.sesi" in with {mat_dot, mat_transpose, mat_scale, mat_mse, mat_determinant, mat_inverse, mat_power, mat_vector_multiply, vec_magnitude, vec_normalize, vec_angle, complexNumber, complexMultiply, complexMagnitude, complexConjugate}
 
 // Each row is [hours studied, practice tests completed].
 let samples = [[1, 2], [3, 4], [5, 1]]
@@ -22,6 +22,21 @@ let model_report = {
 
 show "LINEAR MODEL"
 show model_report | to_json
+
+let transform = [[4, 7], [2, 6]]
+let direction = [3, 4]
+let algebra_report = {
+    "determinant": transform | mat_determinant,
+    "inverse": transform | mat_inverse,
+    "squaredTransform": transform | mat_power(2),
+    "transformedDirection": transform | mat_vector_multiply(direction),
+    "directionMagnitude": direction | vec_magnitude,
+    "normalizedDirection": direction | vec_normalize,
+    "angleFromXAxis": direction | vec_angle([1, 0])
+}
+
+show "LINEAR ALGEBRA"
+show algebra_report | to_json
 
 // Multiplying by i rotates a complex number 90 degrees counterclockwise.
 let signal = 3 | complexNumber(4)

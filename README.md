@@ -4,12 +4,12 @@
 
 <p align="center">
   <img src="assets/badge-sesi.svg" alt="Sesi v1.9.0" height="25">
-  <a href="API.md"><img src="assets/badge-api.svg" alt="API: 195 exports" height="25"></a>
+  <a href="API.md"><img src="assets/badge-api.svg" alt="API: 200+ exports" height="25"></a>
   <a href="examples"><img src="assets/badge-examples.svg" alt="Examples: 6 workflows" height="25"></a>
   <img src="assets/badge-license.svg" alt="License: MIT" height="25">
 </p>
 
-A general-purpose math library for Sesi. It exports more than 190 helpers for everyday arithmetic, statistics, number theory, geometry, matrices, complex numbers, finance, and physics.
+A general-purpose math library for Sesi. It exports more than 200 helpers for everyday arithmetic, statistics, number theory, geometry, vectors, matrices, complex numbers, finance, and physics.
 
 See the complete [`API.md`](API.md) reference for every exported constant and function.
 
@@ -103,7 +103,8 @@ The following map helps locate the right part of the API. See [`API.md`](API.md)
 | Algebra and geometry        | `quadraticRoots`, `hypotenuse`, `distance`, `distance3D`, `midpoint`, `lineEquation`, area and volume helpers                               |
 | Finance                     | `simpleInterest`, `compoundAmount`, `continuousCompoundAmount`, `getLocalTax`, `getTotalWithTax`                                            |
 | Physics                     | `kineticEnergy`, `momentum`, `massEnergy`, `gravitationalForce`, `escapeVelocity`, `orbitalPeriod`, `timeDilation`                          |
-| Matrices                    | `mat_create`, `mat_transpose`, `mat_dot`, `mat_add`, `mat_sub`, `mat_scale`, `mat_sigmoid`, `mat_mse`                                       |
+| Vectors                     | `vec_add`, `vec_sub`, `vec_scale`, `vec_dot`, `vec_magnitude`, `vec_normalize`, `vec_distance`, `vec_cross`, `vec_angle`, `vec_project`              |
+| Matrices                    | `mat_create`, `mat_identity`, `mat_trace`, `mat_determinant`, `mat_inverse`, `mat_power`, `mat_frobenius_norm`, `mat_vector_multiply`, `mat_dot`      |
 | Complex numbers             | `complexNumber`, `complexAdd`, `complexSubtract`, `complexMultiply`, `complexDivide`, `complexMagnitude`, `complexConjugate`                |
 
 ## Behavior and units
@@ -122,7 +123,7 @@ Validate a small expression while developing:
 
 ```bash
 npm run eval '
-allow "./main.sesi" in as Math
+allow "main.sesi" in as Math
 show Math.gcd(84, 30)'
 ```
 
@@ -143,16 +144,6 @@ Run an example with local file access enabled if your Sesi environment requires 
 ```bash
 npm run sesi examples/01-order-summary.sesi
 ```
-
-## Publishing this library
-
-Because package resolution is Git-based:
-
-1. Publish the source to a public Git repository.
-2. Commit `main.sesi` at the repository root so the installed package has a clear entry point.
-3. Create a semantic version tag, for example `git tag v1.0.0`.
-4. Push the tag to the public remote.
-5. Give consumers the pinned command: `sesi install Misterscan/math#v1.0.0`.
 
 ## License
 

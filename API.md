@@ -1,6 +1,6 @@
 # Sesi Math API
 
-Public API reference for the 195 symbols exported by [`main.sesi`](main.sesi).
+Public API reference for the 218 symbols exported by [`main.sesi`](main.sesi).
 
 ## Importing
 
@@ -98,6 +98,7 @@ let result = power(2, 8)
 | `nthRoot`       | `nthRoot(value: any, degree: any) -> number`                                       | Returns a real nth root; invalid roots print an error and return `0`.                           |
 | `cubeRoot`      | `cubeRoot(value: any) -> number`                                                   | Returns the real cube root.                                                                     |
 | `cbrt`          | `cbrt(value: any) -> number`                                                       | Returns the cube root using the native math implementation.                                     |
+| `hash`          | `hash(value: any) -> number`                                                       | Returns a hash code for the given value.                                           |
 
 ## Trigonometry and logarithms
 
@@ -277,6 +278,23 @@ These functions print shapes directly and do not declare a return type.
 | `getTB`       | `getTB(value: any) -> string`    | Formats a numeric byte count or text file size in terabyte units with a `TB` suffix.                              |
 | `fileInBytes` | `fileInBytes(file: any) -> any`  | Returns a string containing byte data plus a size label for a path or array; read failures return an empty array. |
 
+## Vectors
+
+Vector operations accept numeric values and numeric strings. Unless stated otherwise, they return new arrays and do not mutate their inputs.
+
+| Export          | Signature                                             | Description                                                        |
+| --------------- | ----------------------------------------------------- | ------------------------------------------------------------------ |
+| `vec_add`       | `vec_add(a: array, b: array) -> array`                | Adds two equal-length vectors element by element.                  |
+| `vec_sub`       | `vec_sub(a: array, b: array) -> array`                | Subtracts `b` from `a` element by element.                         |
+| `vec_scale`     | `vec_scale(vector: array, scalar: any) -> array`      | Multiplies every vector component by a scalar.                     |
+| `vec_dot`       | `vec_dot(a: array, b: array) -> number`               | Returns the dot product of two equal-length vectors.               |
+| `vec_magnitude` | `vec_magnitude(vector: array) -> number`              | Returns a vector's Euclidean magnitude.                            |
+| `vec_normalize` | `vec_normalize(vector: array) -> array`               | Returns a unit-length vector; a zero vector returns an empty array.|
+| `vec_distance`  | `vec_distance(a: array, b: array) -> number`          | Returns the Euclidean distance between two vectors.                |
+| `vec_cross`     | `vec_cross(a: array, b: array) -> array`              | Returns the cross product of two three-dimensional vectors.        |
+| `vec_angle`     | `vec_angle(a: array, b: array) -> number`             | Returns the angle between two vectors in radians.                  |
+| `vec_project`   | `vec_project(vector: array, onto: array) -> array`    | Projects one vector onto another.                                  |
+
 ## Matrices
 
 Matrices are nested row arrays. Operations delegate dimension validation to Sesi's matrix built-ins.
@@ -285,6 +303,19 @@ Matrices are nested row arrays. Operations delegate dimension validation to Sesi
 | ------------------- | -------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | `mat_create`        | `mat_create(rows: any, cols: any, is_random: bool) -> array`   | Creates a zero matrix or a random matrix with values from `-1` to `1`. |
 | `mat_create_scaled` | `mat_create_scaled(rows: any, cols: any, limit: any) -> array` | Creates a random matrix with values from `-limit` to `limit`.          |
+| `mat_identity`      | `mat_identity(size: any) -> array`                             | Creates a square identity matrix.                                     |
+| `mat_trace`         | `mat_trace(a: array) -> number`                                | Returns the sum of a square matrix's main diagonal.                    |
+| `mat_determinant`   | `mat_determinant(a: array) -> number`                          | Returns a square matrix's determinant without mutating the input.      |
+| `mat_is_square`     | `mat_is_square(a: array) -> bool`                              | Tests whether a matrix is non-empty and square.                        |
+| `mat_diagonal`      | `mat_diagonal(a: array) -> array`                              | Returns a square matrix's main diagonal.                               |
+| `mat_minor`         | `mat_minor(a: array, row: any, column: any) -> array`          | Removes one indexed row and column.                                    |
+| `mat_cofactor`      | `mat_cofactor(a: array, row: any, column: any) -> number`      | Returns the signed determinant of an indexed minor.                    |
+| `mat_adjugate`      | `mat_adjugate(a: array) -> array`                              | Returns the transpose of a matrix's cofactor matrix.                   |
+| `mat_inverse`       | `mat_inverse(a: array) -> array`                               | Returns a non-singular square matrix's inverse.                        |
+| `mat_power`         | `mat_power(a: array, exponentValue: any) -> array`             | Raises a square matrix to a non-negative integer power.                |
+| `mat_frobenius_norm`| `mat_frobenius_norm(a: array) -> number`                       | Returns the square root of the sum of squared matrix elements.         |
+| `mat_is_symmetric`  | `mat_is_symmetric(a: array, tolerance: any = 1e-12) -> bool`   | Tests symmetry within an optional absolute tolerance.                  |
+| `mat_vector_multiply` | `mat_vector_multiply(a: array, vector: array) -> array`      | Multiplies a matrix by a column vector.                                |
 | `mat_transpose`     | `mat_transpose(a: array) -> array`                             | Transposes a matrix.                                                   |
 | `mat_dot`           | `mat_dot(a: array, b: array) -> array`                         | Performs matrix multiplication.                                        |
 | `mat_add`           | `mat_add(a: array, b: array) -> array`                         | Adds matrices element by element.                                      |

@@ -7,3 +7,4 @@ getting-started
 helpers/*-*
 sesi_modules
 sesi.json
+.DS_Store
